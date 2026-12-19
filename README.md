@@ -6,6 +6,7 @@ Plans and screen designs for a small online shop that sells personalised gift bu
 |---|---|
 | `application/Gift website FSD.md` | Product spec: offer, pricing rules, market and competitor review, shopper flows |
 | `application/design/` | Screen mockups (home, bundle, customise, checkout, ideas, planner, concierge, design request, proposal) |
+| [UX readiness review](application/UX-readiness.md) | Journey gaps, proposed acceptance checks and when to use design skills |
 | `research/` | Research notes (to be added) |
 
-Status: planning and design. Prices in the spec are illustrative until real costs are entered.
+Run the [interactive storefront](application/store/README.md) with `node application/store/server.mjs` and open [localhost:4173](http://127.0.0.1:4173). Use fictional checkout details. Prices are illustrative and live payments are disabled.

@@ -1,0 +1,45 @@
+# UX readiness before implementation
+
+**Keep the nine boards.** The largest launch risk is losing the shopper's choices between screens. Start with one complete purchase, including recovery and fulfilment. Use the [FSD](Gift%20website%20FSD.md#build-phases) for scope and the [canvas](design/canvas.json) for the visual baseline. The recommendations below are proposed checks. Record approved product decisions in the FSD.
+
+This review covers the repository README, the FSD including Jaya's journey, the canvas and all nine HTML sources. The knowledge README contains only “Improve” and research has no substantive files. The boards reference a missing local `support.js` and use DC components. Source inspection establishes links, styles and sample states. Rendered layout, interaction, persistence and accessibility still need testing in the design host or a working prototype.
+
+## Decisions before building the purchase flow
+
+| Priority | Evidence | Proposed resolution and acceptance check |
+|---|---|---|
+| Launch | [Home](design/Main.dc.html) sends the keychain, lamp and other individual cards to the same [lamp customiser](design/Customise.dc.html). Both starter sets lead to the same [sample bundle](design/Bundle.dc.html). | Carry product or set identity across navigation. Open the keychain from a shared link, personalise it, go back and reload. Verify the selected item, name, font, colour and amount survive. Switching to a set should show what changes and preserve compatible choices. |
+| Launch | [Jaya's flow](Gift%20website%20FSD.md#user-flow) uses a photo and an offer. Phase 2 adds coupons and Phase 3 adds photo products. Bundle says a photo is required yet links directly to checkout. | Use a non-photo set for Phase 1 and retain the existing example for later. Hide unavailable offers. If photos move forward, add consent, upload progress, retry, replace and remove. A missing required photo must block checkout even above the minimum. |
+| Launch | The boards use ₹999 but the [minimum is open](Gift%20website%20FSD.md#risks-and-open-questions). Bundle shows a qualifying total only. | Use one configurable minimum. Show the gap and a way to continue shopping. Test empty, ₹1 below, exactly at and above the threshold, then remove an item. Recheck the price before payment. Define whether discounts affect eligibility before enabling coupons. |
+| Launch | Customise and Bundle promise a proof before printing. [Fulfilment](Gift%20website%20FSD.md#order-operations-and-fulfilment) describes a finished photo before dispatch. Proposal adds approval before payment. | Decide which orders require each step, who approves, and what happens after silence or rejection. Separate the live preview, design approval and finished photo. Align copy, job release and promised dates across each applicable route. |
+| Launch | [Checkout](design/Checkout.dc.html) shows a ready-to-pay example, placeholder policy links and seller name. No order, policy or operator boards appear on the canvas. | Sketch unsupported PIN, missed cutoff, invalid fields, pending, failed and successful payment. Preserve entries on correction. Check pending status before retry, confirm only after verified payment and issue one order link. Show tracking and support. Complete seller and policy destinations. Map paid items to the admin list and printable job sheets. |
+| Before assisted selling | Home's “Help me choose” opens the lamp. Home shows recipient chips while the [shopper profile](Gift%20website%20FSD.md#understanding-the-shopper) also calls for occasion and budget. The FSD asks for persistent help and bundle controls, but checkout has its own payment bar. | Choose the launch filters and verify that chips reorder results. Route help to available guidance or hide it until ready. Specify which screens replace the bundle bar with Add or Pay. Keep one obvious primary action and ensure help never covers it. |
+
+## Preserve the assisted journeys
+
+| Existing route | What to verify when scheduled |
+|---|---|
+| [Concierge](design/Concierge.dc.html) → [Ideas](design/Ideas.dc.html) → Bundle | Separate the five-step questionnaire from paid chat. Carry answers into recommendations, allow skip and correction, and test a rejected idea, no matches and chat unavailable. Return to the same editable bundle. Reconcile the promise of device-only storage with any server-side chat before sending answers. |
+| Ideas → [Design request](design/DesignRequest.dc.html) → [Proposal](design/Proposal.dc.html) → Checkout | Add a waiting state between request and proposal. Validate contact permission, two revision rounds, decline, seven-day expiry and changed delivery dates. Confirm staffing before promising a 24-hour response. Pay for the approved version only. |
+| Concierge → [Planner](design/Planner.dc.html) → WhatsApp or callback | Preserve quantity, occasion and deadline on both routes. Provide a fallback when WhatsApp is unavailable. Confirm advance, capacity, response hours and sample approval before publishing. |
+
+The human design and bulk routes have no explicit launch phase. Keep them available for review until their operating rules and timing are agreed.
+
+## Skill adoption sequence
+
+No installation is required to use the checks here. Add one project-scoped skill at a time only when its output will be used. Review the version and generated files before committing. Avoid global setup and automatic edits to the original boards.
+
+| When | Skill and fit | Bounded first task | Stop when |
+|---|---|---|---|
+| Now, if ownership or branching remains unclear | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) has useful UX planning and ticket workflows. Full setup has limited value for one already specified store. | Use the existing FSD and the gaps above to walk through Jaya's purchase, payment recovery and operator handoff. Capture only unresolved decisions and acceptance criteria. Skip fresh discovery and a second product spec. | Every launch transition has a trigger, retained data, next state and recovery path. Skip installation if the team can settle these directly. |
+| After scope agreement, before component coding | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) is the strongest first installation candidate for responsive layout and form behaviour. Its search script requires Python 3. | Pilot on Home and Bundle. Use targeted UX and layout searches to fill gaps in a single shared design reference. Preserve typography and palette. Defer stack-specific guidance until Next.js or Astro is chosen. | The same product card, selection control, price summary and bottom bar work across widths and states. No parallel theme or page-by-page token sets. |
+| At the first rendered walkthrough before implementation, then on working slices | [Impeccable](https://github.com/pbakaus/impeccable) adds prioritised critique and technical auditing. | Start with a read-only `critique` of Customise → Bundle → Checkout. Use `audit` on running screens, then targeted `adapt`, `clarify` or `harden` for confirmed issues. Keep product context linked to the FSD and reuse the same design reference. | Each issue has a reproduction, severity and retest result. Polish only after purchase blockers are cleared. Skip duplicate planning and design generation. |
+
+## Design handoff and validation
+
+One concrete fix for the first component pass is the [customiser preview label](design/Customise.dc.html#L148). It includes the name and font but omits the selected colour required by the [UI rules](Gift%20website%20FSD.md#screens-and-ui). Include the colour name and verify the description updates when only the swatch changes.
+
+1. **Extract the existing visual rules.** Start with berry #8A1C4A, ink #1B1B1F, muted #5B5B66, blush #FBEFF3, Inter body and Space Grotesk headings. Map repeated spacing, radii, focus outlines and control sizes to shared styles. Keep labelled inputs, pressed states and the customiser's descriptive preview. Add error, disabled, loading and success examples.
+2. **Stress the layout.** All boards are 390 × 1240. Test at 320, 390 and 768 px and desktop, including a short phone with the keyboard open. Verify the FSD's two-column mobile and four-column desktop grid, text wrapping, sticky actions, safe-area clearance and last-field visibility at 200% zoom. Try a maximum-length name and a long address.
+3. **Check accessibility manually.** Follow the FSD's 44 px target and AA contrast goals. Check actual hit areas, including the checkout checkbox and label. Tab through controls, verify visible focus and error recovery, and listen for selected options, preview changes, price updates and payment status with a screen reader. Verify preview fallback when 3D is unavailable.
+4. **Run a phone task without coaching.** Ask a new shopper to customise a keychain, build a qualifying three-item gift, correct a delivery error and complete a test payment. Ask them to find the delivery estimate and order status. Have the operator reproduce the choices from the job sheets. Record where help was needed against the FSD funnel from first customisation to payment.
