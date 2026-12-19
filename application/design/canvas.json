@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Bundle.dc.html": {"h": 1240, "is_interactive": true, "title": "3 Bundle", "w": 390, "x": 940, "y": 0},
+    "Checkout.dc.html": {"h": 1240, "is_interactive": true, "title": "4 Checkout", "w": 390, "x": 1410, "y": 0},
+    "Concierge.dc.html": {"h": 1240, "is_interactive": true, "title": "A Tell us about them", "w": 390, "x": 0, "y": 1700},
+    "Customise.dc.html": {"h": 1240, "is_interactive": true, "title": "2 Customiser", "w": 390, "x": 470, "y": 0},
+    "Ideas.dc.html": {"h": 1240, "is_interactive": true, "title": "B Ideas for them", "w": 390, "x": 470, "y": 1700},
+    "DesignRequest.dc.html": {"h": 1240, "is_interactive": true, "title": "C Design it for me", "w": 390, "x": 940, "y": 1700},
+    "Proposal.dc.html": {"h": 1240, "is_interactive": true, "title": "D Your design proposal", "w": 390, "x": 1410, "y": 1700},
+    "Planner.dc.html": {"h": 1240, "is_interactive": true, "title": "E Event planner", "w": 390, "x": 1880, "y": 1700},
+    "Main.dc.html": {"h": 1240, "is_interactive": true, "title": "1 Home", "w": 390, "x": 0, "y": 0}
+  },
+  "createdOnFiles": {"at": "2026-12-13T12:00:00Z", "v": 1},
+  "designSystems": [],
+  "launch": {"view": "canvas"},
+  "notes": {
+    "t1": {"kind": "title1", "maxW": 1800, "text": "Catalogue flow: browse and build", "w": 240, "x": 0, "y": -300},
+    "t2": {"kind": "title1", "maxW": 1800, "text": "Concierge flow: understand first, then design for them", "w": 240, "x": 0, "y": 1393}
+  },
+  "order": ["Main.dc.html", "Customise.dc.html", "Bundle.dc.html", "Checkout.dc.html", "Concierge.dc.html", "Ideas.dc.html", "DesignRequest.dc.html", "Proposal.dc.html", "Planner.dc.html"],
+  "pages": [],
+  "title": "Gift store screens"
+}

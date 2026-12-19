@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design it for me</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1B1B1F}
+a{color:#8A1C4A}a:hover{color:#6B1238}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+input:focus,textarea:focus{outline:2px solid #8A1C4A;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1240px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px">
+<a href="Ideas.dc.html" aria-label="Back to ideas" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1B1B1F">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<div style="font-size: 13px; color: #5B5B66">For Riya · Best friend · Birthday</div>
+</div>
+
+<div style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.12">We design it. You approve before you pay.</h1>
+</div>
+
+<div style="margin: 16px 20px 0; border: 1px solid #E7E3E6; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 26px; height: 26px; border-radius: 13px; background: #FBEFF3; color: #8A1C4A; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</div>
+<div style="font-size: 14px; line-height: 1.4">You tell us how to reach you and anything special about her.</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 26px; height: 26px; border-radius: 13px; background: #FBEFF3; color: #8A1C4A; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</div>
+<div style="font-size: 14px; line-height: 1.4">[DESIGNER NAME] designs the gift and sends you a preview within 24 hours.</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 26px; height: 26px; border-radius: 13px; background: #FBEFF3; color: #8A1C4A; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</div>
+<div style="font-size: 14px; line-height: 1.4">You approve it, ask for changes, or say no. Two rounds of changes are free.</div>
+</div>
+</div>
+
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600">How should we reach you?</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="2">
+<button onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="min-height: 64px; padding: 8px 12px; border-radius: 12px; text-align: left; background: {{ w.bg }}; border: 1.5px solid {{ w.border }}; color: #1B1B1F; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+<span style="font-size: 14px; font-weight: 600">{{ w.label }}</span>
+<span style="font-size: 12px; color: #5B5B66">{{ w.sub }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ isCall }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+<sc-for list="{{ slots }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 22px; font-size: 13px; font-weight: 600; background: {{ t.bg }}; color: {{ t.fg }}; border: 1.5px solid {{ t.border }}">{{ t.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 6px">
+<label for="ph" style="font-size: 13px; font-weight: 600">Your WhatsApp number</label>
+<input id="ph" type="tel" autocomplete="tel" placeholder="10-digit mobile number" style="height: 48px; box-sizing: border-box; border: 1.5px solid #CFC9CE; border-radius: 12px; padding: 0 14px; font-size: 16px; color: #1B1B1F">
+</div>
+
+<div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600">Roughly what would you like to spend?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ budgets }}" as="b" hint-placeholder-count="4">
+<button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height: 44px; padding: 0 14px; border-radius: 22px; font-size: 13px; font-weight: 600; background: {{ b.bg }}; color: {{ b.fg }}; border: 1.5px solid {{ b.border }}">{{ b.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 6px">
+<label for="nt" style="font-size: 13px; font-weight: 600">Anything we should know about her? (optional)</label>
+<textarea id="nt" rows="3" placeholder="A favourite colour, an inside joke, something she already has" style="box-sizing: border-box; border: 1.5px solid #CFC9CE; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.4; color: #1B1B1F; resize: none"></textarea>
+<button style="align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #FFFFFF; border: 1.5px dashed #9A9AA5; color: #1B1B1F; font-size: 14px; font-weight: 600; margin-top: 4px">Add a photo of you two</button>
+</div>
+
+<div style="padding: 16px 20px 0; display: flex; gap: 12px; align-items: flex-start">
+<input id="ok" type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0; accent-color: #8A1C4A; flex-shrink: 0">
+<label for="ok" style="font-size: 13px; line-height: 1.45">Contact me on this number about this gift only. See the <a href="#privacy">privacy notice</a>.</label>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #E7E3E6; padding: 12px 20px 14px; display: flex; flex-direction: column; gap: 8px">
+<a href="Proposal.dc.html" style="min-height: 52px; border-radius: 14px; background: #8A1C4A; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ cta }}</a>
+<div style="font-size: 12px; color: #5B5B66; text-align: center">Free. Nothing to pay now, and no obligation to buy.</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const way = s.way || 'wa';
+const slot = s.slot || 'Today, 6 to 8 pm';
+const budget = s.budget || '';
+const chip = (on) => ({ bg: on ? '#1B1B1F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1B1B1F', border: on ? '#1B1B1F' : '#CFC9CE' });
+const ways = [['wa', 'Design on WhatsApp', 'Preview within 24 hours'], ['call', 'Call me back', 'A 5-minute chat first']];
+return {
+isCall: way === 'call',
+cta: way === 'call' ? 'Request a call back' : 'Request my design',
+ways: ways.map((w) => ({ label: w[1], sub: w[2], on: w[0] === way, bg: w[0] === way ? '#FBEFF3' : '#FFFFFF', border: w[0] === way ? '#8A1C4A' : '#CFC9CE', pick: () => this.setState({ way: w[0] }) })),
+slots: ['Today, 6 to 8 pm', 'Tomorrow, 10 to 12', 'Tomorrow, 6 to 8 pm'].map((t) => Object.assign({ label: t, on: t === slot, pick: () => this.setState({ slot: t }) }, chip(t === slot))),
+budgets: ['Around ₹1,000', 'Around ₹1,500', '₹2,000 or more', 'Not sure yet'].map((b) => Object.assign({ label: b, on: b === budget, pick: () => this.setState({ budget: b }) }, chip(b === budget)))
+};
+}
+}
+</script>
+</body>
+</html>
