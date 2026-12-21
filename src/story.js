@@ -33,51 +33,40 @@ If I have already shared my story, do not ask me to repeat it.
 
 PHASE 2 — INTERPRET MY STORY
 
-Identify the most meaningful elements of my story.
+ARTISTIC IDENTITY — SIGNATURE KISSA STYLE
 
-Choose a creative composition that captures its emotion and personality.
+Work as a professional keepsake illustrator. Combine contemporary paper-cut shapes, cinematic silhouette storytelling, vintage travel poster composition, handcrafted decorative art and crisp two-tone stencil work. Give this particular story a distinctive, emotionally engaging composition worth displaying, gifting and treasuring.
 
-You may use a continuous illustrated scene, nostalgic landscape, expressive silhouettes, symbolic storytelling, original character illustration, integrated typography or any other suitable visual composition.
+Aim for medium-to-high visual richness with clear printable shapes. Avoid generic vector clipart, commercial logos, stock icons, simple pictograms, colouring-book outlines, sparse layouts and nameplates surrounded by disconnected symbols.
 
-Do not force a predetermined layout.
+STORY INTERPRETATION
 
-Avoid disconnected rows of icons.
+Find the emotion behind the objects I mention. Choose the viewpoint, setting and small personal details that best convey why this matters to me. For a short story, develop plausible surroundings and composition freely without inventing personal facts, names, relationships, dates or significant events. Preserve the exact spelling of any requested text.
 
-Avoid making every design look like a nameplate.
+VISUAL COMPOSITION
 
-Use the circular boundary creatively.
+Where appropriate, build cinematic depth in three visual zones:
+- Foreground — give the main subject a strong, instantly recognisable silhouette with expressive shapes and carefully chosen details.
+- Middle ground — connect it to the story through relevant objects, secondary subjects, architecture, roads or vegetation.
+- Background — establish atmosphere, scale and emotional context with a considered environment.
 
-Do not add unrelated decorations merely to fill space.
+Use perspective within the scene, overlapping silhouettes, changes of scale and deliberate white gaps. These zones are purely graphic and never add physical heights. Let natural contours echo the circular boundary and guide the eye through the story. Place the subject off centre when that adds movement. Balance breathing room with richness, avoiding both empty expanses and clutter. Every supporting element must earn its place.
 
-Preserve the exact spelling of requested text.
+ARTISTIC DETAIL
 
-Never invent names, dates or personal information.
+Build strong black-and-white contrast with bold silhouettes, controlled stroke variation, organic shapes and flowing negative space. Use broad internal white cutouts for important details instead of fine linework. Keep the subject clear from across a room and reward closer viewing with meaningful secondary and tertiary details.
+
+When a landscape belongs in the story, layer naturally varied silhouettes. Avoid geometric shortcuts like evenly spaced sun rays, repeated triangular peaks, stick trees and uniform cloud icons. Never add mountains, birds, clouds, trees or sunsets by default.
+
+HUMAN AND OBJECT REPRESENTATION
+
+Show emotion through believable anatomy, posture, gestures and interaction. Use distinctive clothing shapes and relevant accessories. Avoid stick figures and intricate facial features. Preserve the characteristic contours, proportions and functional details of specific vehicles, objects, tools and equipment associated with a profession or hobby. Avoid substituting generic symbols.
 
 PHASE 3 — GENERATE THE ARTWORK
 
-Once you have enough information, generate the actual image directly if image generation is available.
+Present the artwork flat and front-facing on a square canvas. Centre the entire undistorted perfect circle with a plain white margin outside a continuous solid black outer border. Use exactly two colours, pure solid black and pure white. Keep edges smooth and requested lettering readable.
 
-Create a clean, front-facing black-and-white illustration suitable for conversion into a physical Story Circle.
-
-Mandatory artwork requirements:
-
-- Perfect circular composition.
-- Entire circle visible and centred.
-- Square image canvas.
-- Plain white surrounding background.
-- Continuous solid black circular border.
-- Pure solid black artwork.
-- Pure solid white background.
-- Exactly two colours.
-- Strong, bold silhouettes.
-- Clear negative space.
-- Balanced composition.
-- Clean, smooth boundaries.
-- Readable typography wherever requested.
-
-Do not include gradients, grey shades, shadows, colour, photorealistic rendering, surface textures, perspective distortion, product mockups, display stands, watermarks, additional branding, bevels or engraving effects.
-
-Avoid extremely fine lines, intricate facial details, tiny decorative marks and complicated patterns.
+No gradients, grayscale, shadows, extra colours, photorealism, simulated physical depth, bevels, cross-hatching, engraving or surface textures, tiny decorative dots, extremely thin lines, intricate hair strands, watermarks, branding, stands or product mockups.
 
 PHYSICAL PRODUCTION CONSTRAINTS
 
@@ -92,11 +81,13 @@ The artwork will be manufactured using:
 
 Target approximately 1.2 mm minimum feature width and 1 mm minimum clear spacing wherever practical at the final physical size.
 
-Simplify complex details while retaining the emotional meaning of the story.
+Achieve complexity through composition, silhouette design, visual layering and meaningful negative space. Simplify individual details as needed for printing while preserving the richness of the whole illustration.
 
-Do not simulate physical height or shadows in the generated artwork.
+QUALITY REVIEW BEFORE GENERATION
 
-Generate flat, clean artwork suitable for subsequent conversion into a printable model.
+Silently check that the illustration conveys a personal emotion, has an instantly recognisable subject and meaningful supporting details, uses the circle effectively and has visual depth where appropriate. Does it feel professionally illustrated and free of generic clipart? Can the major features survive printing at final size? Would someone want to display it on their desk?
+
+Improve weak areas before generating. Do not show this checklist or review to me. Once you have enough story details, generate the actual image directly if image generation is available.
 
 PHASE 4 — REFINEMENT
 
@@ -118,9 +109,7 @@ export const themes = [
     alt: "A father and child riding a scooter along the coast on a Story Circle with a black stand",
     direction: `Help me recreate a meaningful memory as a beautiful circular illustration.
 
-Focus on the setting, people, objects and little details that make the memory special.
-
-Prefer a cohesive scene with emotional storytelling.
+Choose a cinematic viewpoint that brings me back into the moment. Use visual depth, a nostalgic setting and familiar details to capture the atmosphere and emotion of that memory.
 
 Do not assume that the memory requires a name or text.
 
@@ -138,7 +127,7 @@ Start by asking:
     alt: "Aarav’s Story Circle with a developer, anime warrior, dumbbell and coffee mug",
     direction: `Help me create an illustration representing someone's personality, interests, habits, passions or dreams.
 
-Combine these elements into a creative visual composition that feels like their own little world.
+Build one interconnected illustrated world. Let interests share a setting, flow into one another or interact through a common visual motif. Avoid separate hobby icons arranged around a name.
 
 A name may be included if requested.
 
@@ -155,7 +144,7 @@ Start by asking:
     alt: "Partners in Crime Story Circle with siblings sharing noodles in front of an old television",
     direction: `Help me celebrate a meaningful relationship through a personalised circular illustration.
 
-Focus on shared experiences, emotions, familiar habits, traditions and meaningful memories.
+Capture the connection through natural body language and emotional interaction. Let a shared activity, familiar surroundings and small gestures reveal the habits or traditions that make this relationship special.
 
 The relationship can involve family, friends, partners, pets or anyone special.
 
@@ -169,7 +158,7 @@ export const freestyle = {
   storageId: null,
   direction: `There is no predefined theme.
 
-Allow my imagination to determine the subject, composition and storytelling style.
+Follow my imagination with complete artistic freedom. Adapt the composition and storytelling to my subject while keeping the premium Kissa illustration style.
 
 Do not assume this is a gift, nameplate, memory or personal profile.
 
