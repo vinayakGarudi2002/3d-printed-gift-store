@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env.local dev.js",
     "build": "vite build",
+    "build:pages": "vite build --mode pages",
     "test": "playwright test"
   },
   "dependencies": {

@@ -1,5 +1,7 @@
 # Kissa
 
-A visitor in Maharashtra wants a physical reminder of a person. The first product is a round 3D-printed story plaque with a stand. The primary outcome is one verified quotation request with artwork and delivery district. Price, timing and payment are agreed by WhatsApp after review.
+A visitor in Maharashtra wants a physical reminder of a person, relationship or experience. Our first product is a black-and-white 3D-printed Story Circle with a stand, from ₹799. The goal is a private quotation request with artwork and district, followed by a decision on WhatsApp.
 
-The visitor may arrive with a design, leave to use an image tool, or return for tracking. Keep prompt preparation and previews local. Ask for identity at submission and when opening private history. Preserve the draft during verification and failed submission. Treat payment, printing and delivery as separate facts.
+Visitors may arrive with artwork or start from The Passion Circle, Better Together, My Little World or a blank prompt. Keep prompts and previews local until submission. Ask for mobile and password at submission or when opening My Stories. A mobile number is unverified until a future verification step. Keep the file through authentication and retry.
+
+Preserve revisions on one reference. Collect half after approval, price agreement and location confirmation, then verify the balance before dispatch. Treat review, agreement, payment, printing and delivery as separate facts. See README.md for setup and supabase/README.md for operations.

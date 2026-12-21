@@ -10,7 +10,6 @@ import {
   Check,
   MapPin,
   Plus,
-  ZoomIn,
   PenLine,
   ImageUp,
   MessageCircle,
@@ -23,6 +22,18 @@ import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
+
+import { Circle, Photo, copyText } from "./Circle";
+import { themes, freestyle, startingPrice, storyPrompt } from "./story.js";
+const businessNumber = (
+  import.meta.env.VITE_BUSINESS_WHATSAPP || "918097015765"
+)
+  .trim()
+  .replace(/^\+/, "")
+  .replace(/[ ()-]/g, "");
+const whatsappUrl = /^[1-9]\d{7,14}$/.test(businessNumber)
+  ? `https://wa.me/${businessNumber}`
+  : "";
 
 function Mark() {
   return (
@@ -52,16 +63,33 @@ function Logo({ close }) {
 }
 const faq = [
   [
+    "Does my Story Circle need a name?",
+    "No. Your Story Circle can be entirely visual or include names, dates and messages. It's completely up to you.",
+  ],
+  [
+    "What kind of story can I create?",
+    "Anything meaningful to you, from childhood memories and relationships to hobbies, favourite places and dreams.",
+  ],
+  [
+    "Do I need design experience?",
+    "No. Copy one of our prompts, paste it into ChatGPT and describe your story in your own words.",
+  ],
+  [
+    "Will my final product look exactly like the generated image?",
+    "We review every design for printability. Minor adjustments may be required to preserve detail and produce a clean finish.",
+  ],
+
+  [
     "What will I receive?",
-    "A custom 3D-printed Story Circle with a display stand. We review your artwork with you before printing so you can agree on the details and size.",
+    "A personalised 3D-printed Story Circle with a display stand. We review your artwork with you before printing so you can agree on the details and size.",
   ],
   [
     "How much does a keepsake cost?",
-    "We quote each design individually based on size, detail and delivery. Requesting a quote is free. We share the price and timeline on WhatsApp before you decide.",
+    `Story Circles start at ${startingPrice}. Artwork complexity, customisation and delivery affect your final quote. Requesting a quote is free. We share the price and timeline on WhatsApp before you decide.`,
   ],
   [
-    "Can I use my own artwork?",
-    "Yes. Upload a clear, front-facing black-and-white design you have permission to use. Keep lines bold and check all the spelling. We’ll flag details that may be too fine to print.",
+    "Can I upload my own design?",
+    "Yes. Upload your artwork directly and we’ll review its suitability for production. Choose a clear, front-facing black-and-white design you have permission to use. Keep lines bold and check all the spelling. We’ll flag details that may be too fine to print.",
   ],
   [
     "Where do you deliver?",
@@ -69,192 +97,159 @@ const faq = [
   ],
   [
     "How do I pay and track my order?",
-    "Once you accept your quote, we send UPI details on WhatsApp. We check payments manually. Open My orders with the same WhatsApp number to see the latest updates.",
+    "Confirm your quote and delivery location with us on WhatsApp. Pay 50% by UPI before printing and the balance before dispatch. We check payments manually. Track progress in My Stories.",
   ],
   [
     "Who can see my design?",
-    "Your preview stays in this browser until submission. We keep the submitted image and WhatsApp number privately for your quotation and order. Contact us on WhatsApp about changes or deletion.",
+    "The preview stays on this device until submission. Your artwork is stored privately for you and Kissa. Contact us on WhatsApp about changes or deletion.",
   ],
 ];
-function Home({ open }) {
-  const [menu, setMenu] = useState(false);
-  const menuButton = useRef();
+function Home({ open, index, choose, create, returning }) {
+  const theme = themes[index];
   return (
     <>
-      <header
-        id="top"
-        onKeyDown={(e) => {
-          if (menu && e.key === "Escape") {
-            setMenu(false);
-            menuButton.current.focus();
-          }
-        }}
-      >
+      <header id="top">
         <div className="wrap nav">
           <Logo />
-          <nav
-            className={menu ? "expanded" : ""}
-            onClick={() => setMenu(false)}
-          >
+          <nav>
             <a href="#how">How it works</a>
-            <a href="#circle">The Story Circle</a>
             <a href="#faq">FAQs</a>
           </nav>
-          <button
-            className="outline"
-            onClick={() => {
-              setMenu(false);
-              open("orders");
-            }}
-          >
-            <UserRound size={18} />
-            My orders
-          </button>
-          <button
-            ref={menuButton}
-            className="mobile icon"
-            aria-expanded={menu}
-            aria-label="Menu"
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <Menu />}
+          <button className="outline" onClick={() => open("portal")}>
+            <UserRound size={18} /> My Stories
           </button>
         </div>
       </header>
       <main>
-        <section className="hero wrap">
-          <div className="lead">
-            <div className="eyebrow">
-              <span /> Personalised keepsakes
-            </div>
+        <section id="circle" className="intro wrap">
+          <div className="opening">
             <h1>
-              Your story,
-              <br />
-              made <em>tangible.</em>
+              What's your <em>Kissa?</em>
             </h1>
             <p>
-              Turn favourite memories, hobbies and little quirks into a
-              personalised 3D-printed Story Circle with a display stand.
+              Turn your memories, passions and the people you love into a
+              personalised Story Circle.
             </p>
-            <div className="actions">
-              <button className="primary" onClick={() => open("prompt")}>
-                Create your prompt <ArrowRight />
-              </button>
-              <button className="text" onClick={() => open("upload")}>
-                <Upload size={18} />
-                Upload design
+          </div>
+          <Circle index={index} choose={choose} />
+          <div className="invitation">
+            <div className="example" aria-live="polite" aria-atomic="true">
+              <h2>{theme.title}</h2>
+              <blockquote>“{theme.story}”</blockquote>
+            </div>
+            <button className="primary" onClick={() => create(theme)}>
+              Create your Kissa <Copy size={18} />
+            </button>
+            <small>Copy the prompt. Tell ChatGPT your story.</small>
+            <p className="cost">
+              From {startingPrice} · Display stand included
+            </p>
+            <div className="have">
+              Already have a design?{" "}
+              <button
+                className={returning ? "outline" : "text"}
+                onClick={() => open("upload")}
+              >
+                Upload here <Upload size={16} />
               </button>
             </div>
             <small>
-              <MapPin size={16} />
-              Delivery within Maharashtra only
+              <MapPin size={15} />
+              Delivery across Maharashtra, including Mumbai
             </small>
           </div>
-          <figure>
-            <img
-              src="/vinayak.jpg"
-              alt="Vinayak’s black and white Story Circle on its stand, with coding, anime and weightlifting illustrations"
-            />
-            <button
-              className="zoom"
-              aria-label="Enlarge VINAYAK example"
-              onClick={() => open("photo")}
-            >
-              <ZoomIn />
-            </button>
-          </figure>
         </section>
-        <section className="how" id="how">
-          <div className="wrap">
-            <h2>
-              <i />
-              How it <em>works</em>
-              <i />
-            </h2>
-            <div className="steps">
-              {[
-                [
-                  PenLine,
-                  "Start with your story",
-                  "Add a name and a few favourite things. Copy your prompt into ChatGPT or another image tool.",
-                  "Make my prompt",
-                  "prompt",
-                ],
-                [
-                  ImageUp,
-                  "Bring back your design",
-                  "Save the image you love. Upload it here, check the preview and choose your delivery district.",
-                  "Upload design",
-                  "upload",
-                ],
-                [
-                  MessageCircle,
-                  "Get a personal quote",
-                  "Verify your WhatsApp number. We’ll review your artwork and share a price before you commit.",
-                  "Quote details",
-                  "faq",
-                ],
-              ].map(([Icon, title, copy, label, target], i) => (
-                <article key={title}>
-                  <div className="stepIcon">
-                    <Icon />
-                    <span>0{i + 1}</span>
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                  {target === "faq" ? (
-                    <a
-                      className="text"
-                      href="#price"
-                      onClick={() =>
-                        (document.querySelector("#price").open = true)
-                      }
-                    >
-                      {label} <ArrowRight />
-                    </a>
-                  ) : (
-                    <button className="text" onClick={() => open(target)}>
-                      {label}
-                      <ArrowRight />
-                    </button>
-                  )}
-                </article>
-              ))}
+        <section className="free">
+          <div className="wrap pair">
+            <Photo
+              image="story-collection"
+              alt="Digital mockups of all three Story Circles on a wooden shelf"
+            />
+            <div>
+              <h2>
+                Have a different <em>story</em> in mind?
+              </h2>
+              <p>
+                A dream, a favourite place, a little inside joke or something
+                only you understand. Anything can be a Kissa.
+              </p>
+              <button className="outline" onClick={() => create(freestyle)}>
+                Create from scratch <Copy size={16} />
+              </button>
             </div>
           </div>
         </section>
-        <section id="circle" className="wrap feature">
-          <img
-            src="/vinayak.jpg"
-            loading="lazy"
-            alt="Close-up of the raised linework around Vinayak’s name"
-          />
+        <section className="wrap process" id="how">
+          <h2>
+            How it <em>works</em>
+          </h2>
+          <ol>
+            {[
+              [
+                "Tell your story",
+                "Copy a prompt, paste it into ChatGPT and share your story in your own words.",
+              ],
+              [
+                "Create your design",
+                "Generate and refine your artwork until it feels just right.",
+              ],
+              [
+                "Make it real",
+                "Upload your design. We'll review it, confirm your quote and bring your Story Circle to life.",
+              ],
+            ].map(([title, copy], i) => (
+              <li key={title}>
+                <h3>
+                  <span>0{i + 1}</span>
+                  {title}
+                </h3>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="wrap pair product">
           <div>
-            <div className="eyebrow">The Story Circle</div>
             <h2>
-              What makes it <em>yours?</em>
+              The <em>Story Circle</em>
             </h2>
             <p>
-              For Vinayak, it’s a laptop, a barbell and a favourite anime
-              character. For you, it might be a rainy train ride, your first
-              guitar and two cups of cutting chai.
+              A personalised 3D-printed keepsake with raised artwork in our
+              signature black and white finish.
             </p>
-            <p>
-              Pick the details someone would recognise even before they read the
-              name.
-            </p>
-            <button className="primary" onClick={() => open("prompt")}>
-              Tell your story <ArrowRight />
-            </button>
+            <ul>
+              <li>Approximately 150 mm in diameter</li>
+              <li>Display stand included</li>
+              <li>Starting from {startingPrice}</li>
+              <li>Delivery across Maharashtra, including Mumbai</li>
+            </ul>
+            <FinishNote />
           </div>
+          <Photo
+            image="story-finish-closeup"
+            alt="Angled digital mockup showing the raised artwork and white edge of the scooter Story Circle"
+          />
         </section>
-        <section id="faq" className="wrap faq">
+        <section className="ready">
+          <h2>
+            Ready to bring your <em>Kissa</em> to life?
+          </h2>
+          <p>Upload your favourite design and we'll take it from here.</p>
+          <button className="primary" onClick={() => open("upload")}>
+            <Upload size={18} />
+            Upload my design
+          </button>
+        </section>
+        <section className="wrap faq" id="faq">
           <h2>
             Good to <em>know</em>
           </h2>
           <div>
-            {faq.map(([q, a], i) => (
-              <details key={q} id={i === 1 ? "price" : undefined}>
+            {faq.map(([q, a]) => (
+              <details
+                key={q}
+                id={q.startsWith("How much") ? "price" : undefined}
+              >
                 <summary>
                   {q}
                   <Plus />
@@ -268,20 +263,34 @@ function Home({ open }) {
       <footer>
         <div className="wrap nav">
           <Logo />
-          <span>Personalised keepsakes · Maharashtra, India</span>
-          <a href="#top">Back to top ↑</a>
+          <a href={whatsappUrl}>WhatsApp Kissa ↗</a>
         </div>
       </footer>
     </>
   );
 }
-async function api(path, data, method = data ? "POST" : "GET") {
-  const res = await fetch("/api/" + path, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-    cache: "no-store",
-  });
+async function api(path, data, method = "POST") {
+  const multipart = data instanceof FormData;
+  const send = () =>
+    fetch("/api/" + path, {
+      method,
+      headers: multipart ? {} : { "Content-Type": "application/json" },
+      body: multipart ? data : JSON.stringify(data || {}),
+      cache: "no-store",
+    });
+  let res;
+  try {
+    res = await send();
+  } catch {
+    // Retrying a submission reuses its existing key, even if it already saved.
+    if (path === "submit") res = await send().catch(() => null);
+    if (!res)
+      throw new Error(
+        path === "submit"
+          ? "The connection dropped. Your artwork is still selected. Try submitting again."
+          : "Couldn’t connect to Kissa. Check your connection and try again.",
+      );
+  }
   const result = await res
     .json()
     .catch(() => ({ error: "Service unavailable. Please try again." }));
@@ -294,590 +303,749 @@ async function api(path, data, method = data ? "POST" : "GET") {
 function track(step) {
   performance.mark("kissa:" + step);
 }
-function Contact({ id, business }) {
-  const message =
-    "Hi Kissa, I’d like to discuss my Story Circle. Please look up my private design under request " +
-    id +
-    ".";
-  return business ? (
-    <a
-      className="primary"
-      target="_blank"
-      rel="noreferrer"
-      href={
-        "https://wa.me/" + business + "?text=" + encodeURIComponent(message)
-      }
-    >
-      Contact on WhatsApp <ArrowUpRight />
-    </a>
-  ) : (
-    <p>WhatsApp contact is unavailable in this environment.</p>
-  );
+const chat = (text) => whatsappUrl + "?text=" + encodeURIComponent(text);
+function status(s) {
+  if (s.cancelled) return "Cancelled";
+  if (s.delivery !== "Not dispatched") return s.delivery;
+  if (s.production !== "Not started") return s.production;
+  if (s.advance_at) return "Advance verified";
+  if (s.location_at && s.confirmed_at) return "Awaiting advance payment";
+  if (s.amount)
+    return s.confirmed_at ? "Confirm delivery location" : "Quotation available";
+  return s.review === "Accepted" ? "Artwork accepted" : s.review;
 }
-function Orders({ account, run, refresh, open, busy, logout }) {
-  const { profile, requests, business } = account;
-  const [name, setName] = useState(profile.name);
-  const [saved, setSaved] = useState(false);
+const money = (n) =>
+  "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+function Story({ s, account, revise, success, back }) {
+  const total = Math.round((s.amount + s.shipping) * 100),
+    advance = Math.ceil(total / 2);
+  const [version, setVersion] = useState(null);
   return (
     <>
-      <h2>My orders</h2>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          run(async () => {
-            await api("profile", { name: name.trim() }, "PATCH");
-            await refresh();
-            setSaved(true);
-          });
-        }}
-      >
-        <label>
-          Display name
-          <input
-            value={name}
-            maxLength={40}
-            required
-            onChange={(e) => {
-              setSaved(false);
-              setName(e.target.value);
-            }}
-          />
-        </label>
-        <div className="row">
-          <button disabled={busy || !name.trim()} className="outline">
-            {saved ? "Saved ✓" : "Save name"}
-          </button>
-          {profile.phone}
-        </div>
-      </form>
-      <div className="row">
-        <strong>
-          {requests.length} {requests.length === 1 ? "request" : "requests"}
-        </strong>
-        <button className="text" disabled={busy} onClick={() => run(refresh)}>
-          <RefreshCw size={16} />
-          Refresh
-        </button>
-      </div>
-      {!requests.length && (
-        <p>Your first design will appear here after you request a quote.</p>
+      <button className="text" onClick={back}>
+        <ArrowLeft /> My Stories
+      </button>
+      {success && (
+        <p role="status" className="note">
+          Your story is with us! We'll review your design and get back to you
+          soon.
+        </p>
       )}
-      {requests.map((r) => (
-        <article className="order" key={r.id}>
-          <div className="row">
-            <a href={r.image} target="_blank" rel="noreferrer">
-              <img loading="lazy" src={r.image} alt="View submitted design" />
-            </a>
-            <div>
-              <strong>Story Circle · {r.city}</strong>
-              <br />
-              {new Date(r.createdAt).toLocaleDateString("en-IN")}
-              <br />
-              Reference <code>{r.id}</code>
+      <h2>{status(s)}</h2>
+      <small>
+        {s.reference} · {s.city}
+      </small>
+      <p>
+        {s.cancelled ||
+          s.reason ||
+          (s.delivery === "Delivered"
+            ? "Your keepsake has arrived."
+            : s.delivery === "Dispatched"
+              ? "Your keepsake is on its way."
+              : s.paid_at
+                ? "Payment complete. Follow your story below."
+                : s.advance_at
+                  ? "We’ll share UPI details for the balance before dispatch."
+                  : s.confirmed_at && s.location_at
+                    ? "Pay the advance using the UPI details shared on WhatsApp. We’ll check it before production."
+                    : s.amount
+                      ? "Please confirm your quote and delivery location on WhatsApp."
+                      : s.review === "Accepted"
+                        ? "Your artwork is approved. Your quote will appear here."
+                        : "We’ll check the details and update you here.")}
+      </p>
+      {!s.cancelled && s.review === "Revision Required" && (
+        <button className="primary" onClick={revise}>
+          Upload revised artwork
+        </button>
+      )}
+      <img
+        className="preview saved"
+        src={account.images[version || s.artwork]}
+        alt="Submitted artwork"
+      />
+      {s.versions.length > 1 && (
+        <label>
+          Artwork versions
+          <select
+            value={version || s.artwork}
+            onChange={(e) => setVersion(e.target.value)}
+          >
+            {s.versions.map((v, i) => (
+              <option key={v.id} value={v.id}>
+                Version {i + 1} · {new Date(v.at).toLocaleDateString("en-IN")}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <a
+        href={chat(
+          "Hi Kissa! I’d like to discuss my Story Circle " + s.reference + ".",
+        )}
+        target="_blank"
+        rel="noreferrer"
+        className="primary"
+      >
+        <MessageCircle /> Quick Chat
+      </a>
+      {success && (
+        <button className="text" onClick={back}>
+          Wait for an update
+        </button>
+      )}
+      {s.amount && (
+        <section className="note">
+          <h3>Your quote</h3>
+          {Object.entries({
+            "Story Circle": s.amount,
+            Delivery: s.shipping,
+            Total: total / 100,
+            "50% advance": advance / 100,
+            "Balance after advance": (total - advance) / 100,
+            Outstanding: s.paid_at
+              ? 0
+              : (total - (s.advance_at ? advance : 0)) / 100,
+          }).map(([label, n]) => (
+            <div className="row" key={label}>
+              {label}
+              <b>{money(n)}</b>
             </div>
-          </div>
-          <dl>
-            {["quote", "payment", "production", "delivery"].map((k) => (
-              <div className="row" key={k}>
-                <dt>{k}</dt>
-                <dd>
-                  {r[k].replaceAll("_", " ")}{" "}
-                  {k === "quote" && r.amount != null && " · ₹" + r.amount}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <details>
-            <summary>
-              Status history <Plus />
-            </summary>
-            {r.history.map((h, i) => (
-              <p key={i}>
-                {new Date(h.at).toLocaleString("en-IN")} · {h.text}
-              </p>
-            ))}
-          </details>
-          <Contact id={r.id} business={business} />
-        </article>
-      ))}
-      <button className="primary" onClick={() => open("prompt")}>
-        New keepsake <Plus />
-      </button>
-      <button className="text" disabled={busy} onClick={logout}>
-        Sign out
-      </button>
+          ))}
+          <p>
+            Quote · {s.quote}
+            <br />
+            Location · {s.location_at ? "Confirmed" : "Pending"}
+            <br />
+            Payment · {s.payment}
+          </p>
+        </section>
+      )}
+      <h3>Story so far</h3>
+      <ol className="timeline">
+        {[...s.history].reverse().map((v, i) => (
+          <li key={i}>
+            {v.text}
+            <small>
+              {new Date(v.at).toLocaleString("en-IN", {
+                timeZone: "Asia/Kolkata",
+              })}{" "}
+              IST
+            </small>
+          </li>
+        ))}
+      </ol>
     </>
   );
 }
+function FinishNote() {
+  return (
+    <p className="finish">
+      Available in our signature black &amp; white finish. Looking for another
+      colour?{" "}
+      <a
+        target="_blank"
+        rel="noreferrer"
+        href={chat(
+          "Hi Kissa! Could I check colour availability for a Story Circle?",
+        )}
+      >
+        Chat with us on WhatsApp
+      </a>{" "}
+      to check availability.
+    </p>
+  );
+}
 function App() {
-  const [page, setPage] = useState("");
-  const [account, setAccount] = useState({ profile: null, requests: [] });
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [person, setPerson] = useState("");
-  const [story, setStory] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [image, setImage] = useState("");
-  const [city, setCity] = useState("");
-  const [phone, setPhone] = useState("");
-  const [code, setCode] = useState("");
-  const [devCode, setDevCode] = useState("");
-  const [quote, setQuote] = useState(false);
-  const [reference, setReference] = useState("");
-  const [delay, setDelay] = useState(0);
-  const draft = useRef(null);
-  const modal = useRef();
-  const field = useRef();
-  const prompt = `Create a square, print-ready black-and-white illustration for a circular keepsake. Put “${person.trim() || "[NAME]"}” in bold, perfectly spelled uppercase lettering across the centre. Arrange these personal details as simple original silhouettes above and below the name: ${story.trim() || "[THREE FAVOURITE THINGS]"}. Use solid black shapes on pure white, thick lines, clear gaps and a complete black circular border. Show the entire circle straight on with white margins. No shading, tiny details, extra words, stand or background scene.`;
-  function open(next) {
-    setError("");
-    setPage(next);
-    if (!next || next === "login") setQuote(false);
-    if (next === "prompt") setCopied(false);
-  }
-  async function refresh() {
-    const data = await api("me");
-    setAccount(data);
-    if (!data.profile && page === "orders") open("login");
-    return data;
-  }
-
-  useEffect(() => {
-    if (!page) {
-      modal.current.close();
-      return;
+  const [index, setIndex] = useState(0),
+    [mode, setMode] = useState(""),
+    [error, err] = useState(""),
+    [busy, wait] = useState(false);
+  const [account, setAccount] = useState(),
+    [active, select] = useState(),
+    [success, done] = useState(false),
+    [edit, setEdit] = useState(false);
+  const [selected, setSelected] = useState(freestyle);
+  const [returning, remember] = useState(() => {
+    try {
+      return localStorage.getItem("kissa-copied") === "1";
+    } catch {
+      return false;
     }
-    modal.current.showModal();
-    modal.current.scrollTop = 0;
-    modal.current.focus();
-  }, [page]);
-  useEffect(() => {
-    if (!delay) return;
-    const timer = setTimeout(() => setDelay(delay - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [delay]);
+  });
+  const [repeat, repeated] = useState(false);
+  async function create(theme) {
+    if (lock.current) return;
+    lock.current = true;
+    try {
+      setSelected(theme);
+      const ok = await copyText(storyPrompt(theme));
+      repeated(ok && (mode === "ready" || mode === "manual"));
+      go(ok ? "ready" : "manual");
+      if (ok) {
+        track("copied");
+        remember(true);
+        try {
+          localStorage.setItem("kissa-copied", "1");
+        } catch {}
+      }
+    } finally {
+      lock.current = false;
+    }
+  }
+  const [file, pick] = useState(),
+    [city, district] = useState(""),
+    [revision, revise] = useState(""),
+    [resume, pending] = useState(false);
+  const [phone, mobile] = useState(""),
+    [visible, show] = useState(false);
+  const dialog = useRef(),
+    lock = useRef(false);
+  const story = account?.stories.find((s) => s.id === active);
+  function go(next) {
+    err("");
+    setMode(next);
+    show(false);
+
+    setEdit(false);
+  }
   async function run(fn) {
-    if (busy) return;
-    setBusy(true);
-    setError("");
+    if (lock.current) return;
+    lock.current = true;
+    wait(true);
+    err("");
     try {
       await fn();
     } catch (e) {
-      if (modal.current?.querySelector(".loading"))
-        open(quote ? "upload" : "login");
-      if (e.status === 401 && page === "orders") {
-        setAccount({ profile: null });
-        open("login");
+      if (e.status === 401 && mode !== "login" && mode !== "register") {
+        setAccount(null);
+        pending(mode === "upload");
+        go(mode === "upload" && !account ? "register" : "login");
       }
-      setError(e.message || "Something went wrong. Try again.");
+      if (e.status !== 401 || mode === "login" || mode === "register")
+        err(e.message);
     } finally {
-      setBusy(false);
+      wait(false);
+      lock.current = false;
     }
   }
-  async function read(file) {
-    if (!file) return;
-    if (
-      !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-      file.size > 3145728
-    )
-      throw Error("Choose a JPG, PNG or WebP up to 3 MB.");
-    const data = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(Error("Unable to read this file."));
-      reader.readAsDataURL(file);
-    });
-    const preview = new Image();
-    preview.src = data;
-    await preview.decode().catch(() => {
-      throw Error("This image could not be opened. Try another file.");
-    });
-    if (preview.width * preview.height > 25000000)
-      throw Error("Please use an image under 25 megapixels.");
-    setImage(data);
-    draft.current = crypto.randomUUID();
-    track("preview");
+  async function refresh() {
+    const data = await api("stories");
+    setAccount(data);
+    return data;
   }
-  async function submit() {
+  function open(target) {
+    if (target === "portal") {
+      pending(false);
+      setAccount(null);
+      go("portal");
+      run(refresh);
+      return;
+    }
+    go(target);
+  }
+  useEffect(() => {
+    if (mode) {
+      dialog.current.showModal();
+      dialog.current.scrollTop = 0;
+      dialog.current.focus();
+    } else dialog.current.close();
+  }, [mode, active]);
+  useEffect(() => {
+    if (!["portal", "detail"].includes(mode) || !account) return;
+    function sync() {
+      if (!document.hidden && !edit) run(refresh);
+    }
+    window.addEventListener("focus", sync);
+    const timer = setInterval(sync, 60000);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", sync);
+    };
+  }, [mode, account, edit]);
+  useEffect(() => {
+    function clearPrivateData() {
+      setAccount(null);
+      select(null);
+      mobile("");
+      pick(null);
+      revise("");
+      go("");
+    }
+    function onStorage(e) {
+      if (e.key === "kissa-session-change") clearPrivateData();
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+  function notifyTabs() {
     try {
-      const { id } = await api("requests", {
-        image,
-        city,
-        clientId: draft.current,
-      });
-      setReference(id);
-      setImage("");
-      setCity("");
-      setPerson("");
-      setStory("");
-      setQuote(false);
-      track("quote_saved");
-      open("success");
-    } catch (e) {
-      if (e.status === 401) {
-        setQuote(true);
-        setAccount({ profile: null });
-        open("phone");
-        return;
-      }
-      open("upload");
-      throw e;
+      localStorage.setItem("kissa-session-change", String(Date.now()));
+    } catch {}
+  }
+  const [preview, previewUrl] = useState("");
+  useEffect(() => {
+    if (!file) return;
+    const url = URL.createObjectURL(file.blob);
+    previewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  async function submit() {
+    const form = new FormData();
+    Object.entries({
+      file: file.blob,
+      city,
+      key: file.key,
+      theme: selected.storageId || "",
+      revision,
+    }).forEach(([k, v]) => form.set(k, v));
+    const result = await api("submit", form);
+    track("submitted");
+    pick(null);
+    revise("");
+    pending(false);
+    select(result.id);
+    done(true);
+    go("detail");
+    try {
+      await refresh();
+    } catch {
+      // The saved request is confirmed even if loading its details fails.
     }
   }
-  async function send() {
-    const data = await api("otp", { phone });
-    setDevCode(data.code || "");
-    setCode("");
-    setDelay(60);
-    open("code");
+  function close() {
+    if (!busy) {
+      if (revision) {
+        pick(null);
+        revise("");
+      }
+      go("");
+    }
   }
-  async function verify() {
-    await api("verify", { phone, code });
-    setCode("");
-    setDevCode("");
-    open("loading");
-    const current = await refresh();
-    if (!current.profile) throw Error("Session expired. Please sign in again.");
-    if (quote) await submit();
-    else open("orders");
-  }
-  function showOrders() {
-    open("loading");
-    run(async () => {
-      const data = await refresh();
-      open(data.profile ? "orders" : "login");
-    });
-  }
+  const register = mode === "register";
   return (
     <>
-      <Home open={(next) => (next === "orders" ? showOrders() : open(next))} />
+      <Home
+        open={open}
+        index={index}
+        choose={setIndex}
+        create={create}
+        returning={returning}
+      />
       <dialog
-        ref={modal}
+        className={["ready", "manual"].includes(mode) ? "sheet" : ""}
+        ref={dialog}
         aria-label="Kissa studio"
         onCancel={(e) => {
           e.preventDefault();
-          if (!busy) open("");
+          close();
         }}
       >
-        <div className="row top">
-          <Logo
-            close={(e) => {
-              e.preventDefault();
-              if (!busy) open("");
-            }}
-          />
+        <div className="row">
+          {mode === "ready" || mode === "manual" ? (
+            <span />
+          ) : (
+            <Logo close={close} />
+          )}
           <button
             className="icon"
-            disabled={busy}
             aria-label="Close"
-            onClick={() => open("")}
+            disabled={busy}
+            onClick={close}
           >
             <X />
           </button>
         </div>
-        {page === "loading" && <p className="loading">Opening your account…</p>}
-        {page === "photo" && (
-          <img
-            className="preview"
-            src="/vinayak.jpg"
-            alt="Vinayak’s Story Circle with stand"
-          />
-        )}
-        {page === "prompt" && (
-          <>
-            <h2>
-              Tell your <em>story</em>
-            </h2>
-            <p>
-              Fill in the details here or replace the brackets after copying.
-              Leave private information out.
-            </p>
-            <label>
-              Name on the circle
-              <input
-                maxLength={32}
-                placeholder="Vinayak"
-                value={person}
-                onChange={(e) => {
-                  setPerson(e.target.value);
-                  setCopied(false);
-                }}
-              />
-            </label>
-            <label>
-              A few things they love
-              <input
-                maxLength={220}
-                placeholder="Coding, anime, weightlifting"
-                value={story}
-                onChange={(e) => {
-                  setStory(e.target.value);
-                  setCopied(false);
-                }}
-              />
-            </label>
-            <textarea
-              ref={field}
-              aria-label="Your prompt"
-              rows="5"
-              readOnly
-              value={prompt}
-            />
-            <button
-              className="primary"
-              onClick={() =>
-                run(async () => {
-                  try {
-                    await navigator.clipboard.writeText(prompt);
-                    setCopied(true);
-                    track("copy");
-                  } catch {
-                    field.current.focus();
-                    field.current.select();
-                    throw Error(
-                      "Prompt selected. Use your device’s Copy command.",
-                    );
-                  }
-                })
-              }
-            >
-              {copied ? <Check /> : <Copy />}
-              {copied ? "Prompt copied" : "Copy prompt"}
-            </button>
-            <p>
-              Paste into{" "}
-              <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">
-                ChatGPT ↗
-              </a>{" "}
-              or your favourite image tool. Save the artwork, check the
-              spelling, then return here.
-            </p>
-            <button className="text" onClick={() => open("upload")}>
-              Upload my design <ArrowRight />
-            </button>
-          </>
-        )}
-        {page === "upload" && (
-          <>
-            <h2>
-              Upload your <em>design</em>
-            </h2>
-            <p>
-              Use a clear, front-facing circle with bold black lines. Check the
-              name and edges before sending.
-            </p>
-            <label
-              className="drop"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                run(() => read(e.dataTransfer.files[0]));
-              }}
-            >
-              {image ? (
-                <img
-                  className="preview"
-                  src={image}
-                  alt="Your design preview"
-                />
+        <fieldset disabled={busy}>
+          {(mode === "ready" || mode === "manual") && (
+            <>
+              {mode === "ready" ? (
+                <>
+                  <h2>Your prompt is ready! ✨</h2>
+                  <ol>
+                    <li>Open ChatGPT.</li>
+                    <li>Paste the copied prompt and send it.</li>
+                    <li>Tell ChatGPT your story and create your design.</li>
+                  </ol>
+                </>
               ) : (
-                <Upload />
+                <>
+                  <h2>Copy your prompt</h2>
+                  <p>
+                    Automatic copying failed. Select the text below and choose
+                    Copy, or try again.
+                  </p>
+                  <textarea
+                    aria-label="Your prompt"
+                    readOnly
+                    rows={6}
+                    onFocus={(e) => e.target.select()}
+                    value={storyPrompt(selected)}
+                  />
+                  <button
+                    className="text"
+                    onClick={() =>
+                      dialog.current.querySelector("textarea").select()
+                    }
+                  >
+                    Select all
+                  </button>
+                </>
               )}
-              {image ? "Replace image" : "Choose an image or drop it here"}
-              <small>JPG, PNG or WebP · Up to 3 MB</small>
-              <input
-                type="file"
-                aria-label="Choose design"
-                disabled={busy}
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(e) => {
-                  const file = e.target.files[0];
-                  e.target.value = "";
-                  run(() => read(file));
-                }}
-              />
-            </label>
-            <label>
-              Delivery district · Maharashtra only
-              <select
-                value={city}
-                onChange={(e) => {
-                  setCity(e.target.value);
-                  draft.current = crypto.randomUUID();
-                }}
+              <a
+                className="primary"
+                href="https://chatgpt.com/"
+                target="_blank"
+                rel="noreferrer"
               >
-                <option value="">Choose your district</option>
-                {cities.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-            <p>
-              We’ll store your artwork privately and contact you on WhatsApp
-              with a price. No payment is due now.
-            </p>
-            <button
-              className="primary"
-              disabled={busy || !image || !city}
-              onClick={() => {
+                Open ChatGPT <ArrowUpRight />
+              </a>
+              <p>Love your design? Save the image and come back to Kissa.</p>
+              <div className="row">
+                <button className="text" onClick={() => go("upload")}>
+                  Upload my design
+                </button>
+                <button onClick={() => create(selected)}>
+                  <Copy size={16} />{" "}
+                  <span aria-live="polite">
+                    {repeat ? "Copied again" : "Copy again"}
+                  </span>
+                </button>
+              </div>
+            </>
+          )}
+          {mode === "upload" && (
+            <>
+              <h2>{revision ? "Revise your story" : "Share your design"}</h2>
+              <p>
+                {revision
+                  ? story?.reason
+                  : "Check the spelling and make sure the whole circle is visible."}
+              </p>
+              {file && (
+                <>
+                  <img
+                    className="preview"
+                    src={preview || undefined}
+                    alt="Your artwork preview"
+                  />
+                  <button className="text" onClick={() => pick(null)}>
+                    Remove image
+                  </button>
+                </>
+              )}
+              <label className="drop">
+                <ImageUp />
+                {file ? "Replace image" : "Choose or drop artwork"}
+                <small>PNG, JPEG or WebP · up to 4 MB</small>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => {
+                    const blob = e.target.files[0];
+                    e.target.value = "";
+                    if (blob)
+                      run(async () => {
+                        if (
+                          blob.size > 4194304 ||
+                          !["image/png", "image/jpeg", "image/webp"].includes(
+                            blob.type,
+                          )
+                        )
+                          throw Error("Choose a PNG, JPEG or WebP up to 4 MB.");
+                        const image = await createImageBitmap(blob).catch(
+                          () => null,
+                        );
+                        if (!image)
+                          throw Error(
+                            "This image could not be read. Try another file.",
+                          );
+                        image.close();
+                        pick({ blob, key: crypto.randomUUID() });
+                        track("preview");
+                      });
+                  }}
+                />
+              </label>
+              {!revision && (
+                <label>
+                  Delivery district · Maharashtra
+                  <select
+                    value={city}
+                    onChange={(e) => district(e.target.value)}
+                  >
+                    <option value="">Select your district</option>
+                    {cities.map((c) => (
+                      <option key={c}>{c}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <p>
+                From {startingPrice} · No payment now. We’ll save your artwork
+                privately with your account.
+              </p>
+              <button
+                className="primary"
+                disabled={!file || (!revision && !city)}
+                onClick={() => run(() => submit())}
+              >
+                Submit {revision ? "revision" : "for a quote"} <ArrowRight />
+              </button>
+              <FinishNote />
+              {revision && (
+                <button
+                  className="text"
+                  onClick={() => {
+                    pick(null);
+                    revise("");
+                    go("detail");
+                  }}
+                >
+                  Cancel revision
+                </button>
+              )}
+            </>
+          )}
+          {(register || mode === "login") && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const password = e.target.elements.password.value;
                 run(async () => {
-                  const user = await refresh();
-                  if (user.profile) await submit();
-                  else {
-                    setQuote(true);
-                    open("phone");
-                  }
+                  await api(mode, { phone, password });
+                  notifyTabs();
+                  track(mode);
+                  go(resume ? "upload" : "portal");
+                  if (resume) await submit();
+                  else await refresh();
                 });
               }}
             >
-              Request a quote <ArrowRight />
-            </button>
-            <button className="text" onClick={() => open("prompt")}>
-              <ArrowLeft />
-              Make a prompt
-            </button>
-          </>
+              <h2>{register ? "Create your account" : "Welcome back"}</h2>
+              <p>
+                {resume
+                  ? "Your artwork is ready. Sign in to submit it and track the quote."
+                  : "Sign in to view My Stories."}
+              </p>
+              <label>
+                Indian mobile number
+                <input
+                  required
+                  inputMode="numeric"
+                  autoComplete="username"
+                  placeholder="10 digits"
+                  pattern="[6-9][0-9]{9}"
+                  value={phone}
+                  onChange={(e) =>
+                    mobile(e.target.value.replace(/\D/g, "").slice(0, 10))
+                  }
+                />
+              </label>
+              <label>
+                Password · 8 characters or more
+                <input
+                  name="password"
+                  type={visible ? "text" : "password"}
+                  required
+                  minLength={8}
+                  autoComplete={register ? "new-password" : "current-password"}
+                />
+              </label>
+              <button
+                type="button"
+                className="text"
+                onClick={() => show(!visible)}
+              >
+                {visible ? "Hide" : "Show"} password
+              </button>
+              <button className="primary">
+                {register ? "Create account" : "Log in"}
+                {resume ? " & submit" : ""}
+              </button>
+              <button
+                type="button"
+                className="text"
+                onClick={() => go(register ? "login" : "register")}
+              >
+                {register
+                  ? "Already registered? Log in"
+                  : "New here? Create account"}
+              </button>
+              {!register && (
+                <p>
+                  <a
+                    href={chat("Hi Kissa, I need help recovering my account.")}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Forgot password?
+                  </a>{" "}
+                  We’ll check ownership on WhatsApp. Never share your password.
+                </p>
+              )}
+            </form>
+          )}
+          {mode === "detail" && success && !story && (
+            <>
+              <h2>Your story is with us!</h2>
+              <p>
+                We’ve saved your artwork. We’ll review it and get back to you
+                soon.
+              </p>
+              {!busy && (
+                <button className="primary" onClick={() => run(refresh)}>
+                  Load request details
+                </button>
+              )}
+            </>
+          )}
+          {mode === "detail" && story && (
+            <Story
+              key={active}
+              s={story}
+              account={account}
+              success={success}
+              back={() => go("portal")}
+              revise={() => {
+                pick(null);
+                revise(story.id);
+                go("upload");
+              }}
+            />
+          )}
+          {mode === "portal" && account && (
+            <>
+              <h2>
+                Hello, <em>{account.name}</em>
+              </h2>
+              <div className="row">
+                <button className="text" onClick={() => setEdit(!edit)}>
+                  Edit name
+                </button>
+                <button
+                  className="text"
+                  onClick={() =>
+                    run(async () => {
+                      await api("logout");
+                      notifyTabs();
+                      setAccount(null);
+                      mobile("");
+
+                      district("");
+                      pick(null);
+                      revise("");
+                      go("");
+                    })
+                  }
+                >
+                  Log out
+                </button>
+              </div>
+              {edit && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const name = e.target.elements.display.value;
+                    run(async () => {
+                      setAccount(await api("name", { name }));
+                      setEdit(false);
+                    });
+                  }}
+                >
+                  <label>
+                    Display name
+                    <input
+                      name="display"
+                      defaultValue={account.name}
+                      required
+                      maxLength={40}
+                    />
+                  </label>
+                  <button className="outline">Save name</button>
+                </form>
+              )}
+              <div className="row note">
+                {Object.entries({
+                  Stories: account.stories.length,
+                  Active: account.stories.filter(
+                    (s) => !s.cancelled && s.delivery !== "Delivered",
+                  ).length,
+                  Completed: account.stories.filter(
+                    (s) => s.delivery === "Delivered",
+                  ).length,
+                }).map(([k, v]) => (
+                  <div key={k}>
+                    <b>{v}</b>
+                    <small>{k}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="row">
+                <h3>My Stories</h3>
+                <button
+                  className="icon"
+                  aria-label="Refresh stories"
+                  onClick={() => run(refresh)}
+                >
+                  <RefreshCw size={18} />
+                </button>
+              </div>
+              {!account.stories.length && (
+                <p>
+                  Start with a memory, a person or anything you can imagine.
+                </p>
+              )}
+              {account.stories.map((s) => (
+                <button
+                  key={s.id}
+                  className="entry"
+                  onClick={() => {
+                    select(s.id);
+                    done(false);
+                    go("detail");
+                  }}
+                >
+                  <img src={account.images[s.artwork]} alt="" />
+                  <span>
+                    {status(s)}
+                    <small>{s.reference}</small>
+                    <small>{s.payment}</small>
+                  </span>
+                  <ArrowRight />
+                </button>
+              ))}
+              <button
+                className="primary"
+                onClick={() => {
+                  pick(null);
+                  revise("");
+                  go("");
+                  document.getElementById("circle").scrollIntoView();
+                }}
+              >
+                {account.stories.length
+                  ? "Create another story"
+                  : "Create your first story"}
+              </button>
+            </>
+          )}
+        </fieldset>
+        {busy && (
+          <p role="status" className="note waiting">
+            One moment…
+          </p>
         )}
-        {["login", "phone", "code"].includes(page) && (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              run(page === "code" ? verify : send);
-            }}
-          >
-            <h2>
-              {page === "code"
-                ? "Check WhatsApp"
-                : quote
-                  ? "Verify to submit"
-                  : "My orders"}
-            </h2>
-            {page === "code" ? (
-              <>
-                <p>
-                  Enter the code for +91 {phone}.{" "}
-                  {quote && "Verification submits your design for a quote."}
-                </p>
-                {devCode && (
-                  <p className="notice">
-                    Local development only · Code {devCode}
-                  </p>
-                )}
-                <label>
-                  Verification code
-                  <input
-                    required
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    pattern="[0-9]{6}"
-                    maxLength={6}
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                  />
-                </label>
-                <button disabled={busy} className="primary">
-                  {quote ? "Verify and submit" : "Verify and sign in"}
-                </button>
-                <div className="row">
-                  <button
-                    type="button"
-                    className="text"
-                    disabled={busy}
-                    onClick={() => open("phone")}
-                  >
-                    Change number
-                  </button>
-                  <button
-                    type="button"
-                    className="text"
-                    disabled={busy || delay > 0}
-                    onClick={() => run(send)}
-                  >
-                    Resend {delay > 0 && delay + "s"}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p>
-                  {quote
-                    ? "Verify your number to save your design and request a quote."
-                    : "Sign in with the WhatsApp number you used for your request."}{" "}
-                  New here? Verification creates your private profile.
-                </p>
-                <label>
-                  WhatsApp number (+91)
-                  <input
-                    type="tel"
-                    inputMode="numeric"
-                    required
-                    pattern="[6-9][0-9]{9}"
-                    title="Enter a 10-digit Indian mobile number"
-                    placeholder="10-digit mobile number"
-                    autoComplete="tel-national"
-                    value={phone}
-                    onChange={(e) =>
-                      setPhone(
-                        e.target.value
-                          .replace(/\D/g, "")
-                          .replace(/^91(?=\d{10}$)/, ""),
-                      )
-                    }
-                  />
-                </label>
-                <button className="primary" disabled={busy}>
-                  Send WhatsApp code <ArrowRight />
-                </button>
-                {quote && (
-                  <button
-                    type="button"
-                    className="text"
-                    onClick={() => open("upload")}
-                  >
-                    Review design
-                  </button>
-                )}
-              </>
+        {error && (
+          <div role="alert" className="error">
+            {error}
+            {mode === "portal" && (
+              <button onClick={() => run(refresh)}>Retry</button>
             )}
-          </form>
+          </div>
         )}
-        {page === "success" && (
-          <>
-            <h2>Request received</h2>
-            <code>{reference}</code>
-            <p>
-              We’ll review your design and share a quote on WhatsApp. You can
-              also send us this reference now. The chat opens with a draft
-              message and your artwork stays private.
-            </p>
-            <Contact business={account.business} id={reference} />
-            <button className="text" disabled={busy} onClick={showOrders}>
-              Wait for an update · View my orders <ArrowRight />
-            </button>
-          </>
-        )}
-        {page === "orders" && account.profile && (
-          <Orders
-            {...{ account, run, open, busy, refresh }}
-            logout={() =>
-              run(async () => {
-                await api("logout", {});
-                setAccount({ profile: null });
-                setPhone("");
-                setImage("");
-                setCity("");
-                setStory("");
-                setPerson("");
-                open("");
-              })
-            }
-          />
-        )}
-        <div role="status">{busy ? "One moment…" : ""}</div>
-        {error && <div role="alert">{error}</div>}
       </dialog>
     </>
   );
 }
-const root = createRoot(document.getElementById("root"));
-root.render(<App />);
+createRoot(document.getElementById("root")).render(<App />);

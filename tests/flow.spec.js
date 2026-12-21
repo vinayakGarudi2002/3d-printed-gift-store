@@ -1,133 +1,86 @@
 import { test, expect } from "@playwright/test";
-import { randomInt, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
-
-function phone() {
-  return "9" + randomInt(100000000, 999999999);
-}
-test("customer journey on mobile and desktop", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
-  for (const width of [1440, 320, 390]) {
-    await page.setViewportSize({ width, height: 844 });
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBe(width);
-  }
-  const button = (name) => page.getByRole("button", { name, exact: true });
-  await button("Create your prompt").click();
-  await page.getByLabel("Name on the circle").fill("Anya");
-  await button("Copy prompt").click();
-  await expect(button("Prompt copied")).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "Anya",
+import { randomUUID } from "node:crypto";
+test("private story journey", async ({ page: p }) => {
+  test.skip(
+    !process.env.KISSA_TEST_MOBILE,
+    "Requires a reserved test number and a configured Supabase project",
   );
-  await button("Upload my design").click();
-  const input = page.getByLabel("Choose design");
-  await input.setInputFiles({
-    name: "bad.png",
-    mimeType: "image/png",
-    buffer: Buffer.from("bad"),
+  test.setTimeout(140000);
+  const phone = process.env.KISSA_TEST_MOBILE,
+    password = randomUUID();
+  await p.goto("/");
+  const dialog = p.locator("dialog");
+  p.on("pageerror", (e) => console.log(e.message));
+  p.on("response", async (r) => {
+    if (r.url().includes("/api/"))
+      console.log(
+        r.url(),
+        r.status(),
+        r.status() >= 400 ? (await r.text()).slice(0, 120) : "",
+      );
   });
-  await expect(page.getByRole("alert")).toBeVisible();
-  await input.setInputFiles("public/vinayak.jpg");
-  await expect(page.getByAltText("Your design preview")).toBeVisible();
-  await expect(button("Request a quote")).toBeDisabled();
-  await page.getByRole("combobox").selectOption("Mumbai");
-  await button("Request a quote").click();
-  await page.getByLabel(/WhatsApp number/).fill(phone());
-  await button("Send WhatsApp code").click();
-  const otp = (await page.locator(".notice").innerText()).slice(-6);
-  await page.getByLabel("Verification code").fill(otp);
-  await button("Verify and submit").click();
-  await expect(page.getByText("Request received")).toBeVisible();
-  const id = await page.locator("code").innerText();
-  const link = page.getByRole("link", { name: "Contact on WhatsApp" });
-  await expect(link).toHaveAttribute(
-    "href",
-    new RegExp("^https://wa.me/.*" + id),
-  );
-  await page.getByText(/Wait for an update/).click();
-  await page.getByLabel("Display name").fill("Anya");
-  await button("Save name").click();
-  await expect(page.getByText(/Saved ✓/)).toBeVisible();
-  const db = new DatabaseSync(".local/test.sqlite");
-  db.prepare(
-    "update requests set payment='Verified',production='Printing',amount=950 where id=?",
-  ).run(id);
-  db.close();
-  await page.reload();
-  await button("My orders").click();
-  await expect(page.getByLabel("Display name")).toHaveValue("Anya");
-  await expect(page.getByText("Verified", { exact: true })).toBeVisible();
-  await page.getByText("Status history").click();
-  await expect(
-    page.locator("details p").filter({ hasText: /950.*Printing/ }),
-  ).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-});
-test("ownership, validation, OTP controls and safe retries", async ({
-  request,
-  playwright,
-  baseURL,
-}) => {
-  const second = await playwright.request.newContext({ baseURL });
-  const me = async (ctx) => (await ctx.get("/api/me")).json();
-  expect((await me(request)).dev).toBe(true);
-  async function login(ctx, number) {
-    const data = { phone: number };
-    const { code } = await (await ctx.post("/api/otp", { data })).json();
-    expect(code).toMatch(/^\d{6}$/);
-    expect((await ctx.post("/api/otp", { data })).status()).toBe(429);
-    const verify = (value) =>
-      ctx.post("/api/verify", { data: { ...data, code: value } });
-    expect((await verify("000000")).status()).toBe(401);
-    expect((await me(ctx)).profile).toBeNull();
-    expect((await verify(code)).ok()).toBeTruthy();
-    expect((await verify(code)).status()).toBe(401);
+  async function credentials() {
+    await p.getByLabel("Indian mobile number").fill(phone);
+    await p.locator("input[name=password]").fill(password);
+    await dialog.locator("form .primary").click();
   }
-  const data = {
-    image:
-      "data:image/jpeg;base64," +
-      readFileSync("public/vinayak.jpg").toString("base64"),
-    city: "Pune",
-    clientId: randomUUID(),
-    payment: "Verified",
-  };
-  const submit = (patch) =>
-    request.post("/api/requests", { data: { ...data, ...patch } });
-  expect((await submit()).status()).toBe(401);
-  const first = phone();
-  await login(request, first);
-  for (const patch of [
-    { city: "Delhi" },
-    { clientId: "bad" },
-    { image: "data:image/png;base64,AAAA" },
-  ])
-    expect((await submit(patch)).status()).toBe(400);
-  const results = await Promise.all([submit(), submit()]);
-  const ids = await Promise.all(results.map(async (r) => (await r.json()).id));
-  expect(ids[0]).toBeTruthy();
-  expect(ids[0]).toBe(ids[1]);
-  const { requests } = await me(request);
-  expect(requests).toHaveLength(1);
-  expect(requests[0].payment).toBe("Awaiting quote");
-  const url = requests[0].image;
-  expect((await request.get(url)).ok()).toBeTruthy();
-  await login(second, phone());
-  expect((await me(second)).requests).toHaveLength(0);
-  expect((await second.get(url)).status()).toBe(404);
-  await request.post("/api/logout", { data: {} });
-  expect((await request.get(url)).status()).toBe(401);
-  await second.dispose();
-  await new Promise((resolve) => setTimeout(resolve, 1100));
-  const retry = await request.post("/api/otp", { data: { phone: first } });
-  const { code } = await retry.json();
-  expect(
-    (await request.post("/api/verify", { data: { phone: first, code } })).ok(),
-  ).toBeTruthy();
-  expect((await me(request)).requests[0].id).toBe(ids[0]);
+  await p.getByText("Upload here").click();
+  await p.locator("[type=file]").setInputFiles("public/vinayak.jpg");
+  await p.locator("select").selectOption("Mumbai");
+  await p.getByText("Submit for a quote").click();
+  await credentials();
+  await expect(dialog).toContainText("Your story is with us", {
+    timeout: 25000,
+  });
+  await expect(p.getByText("Quick Chat")).toHaveAttribute(
+    "href",
+    /wa.me\/918097015765.*K-/,
+  );
+  await expect(p.locator(".preview")).toHaveJSProperty("complete", true);
+  await p.reload();
+  await p.getByText("My Stories").first().click();
+  await p.getByText("Edit name").click();
+  await p.getByLabel("Display name").fill("Kissa Test");
+  await p.getByText("Save name").click();
+  await expect(p.locator("dialog h2")).toContainText("Kissa Test");
+  await p.getByText("Log out").click();
+  await expect(dialog).not.toBeVisible();
+  await p.getByText("My Stories").first().click();
+  await p.getByText("New here? Create account").click();
+  await credentials();
+  await expect(dialog).toContainText("An account already exists");
+  await p.getByText("Already registered? Log in").click();
+  await credentials();
+  await expect(dialog.locator(".entry")).toHaveCount(1, { timeout: 20000 });
+  // A returning customer submits another design after a full page reload.
+  await p.reload();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.getByText("Upload here").click();
+  await p.locator("[type=file]").setInputFiles("public/world.webp");
+  await p.locator("select").selectOption("Mumbai");
+
+  // Lose the browser response after the server saves the first attempt.
+  await p.evaluate(() => {
+    const original = window.fetch.bind(window);
+    let dropReply = true;
+    window.fetch = async (input, options) => {
+      const response = await original(input, options);
+      if (dropReply && input === "/api/submit" && response.ok) {
+        dropReply = false;
+        throw new TypeError("Failed to fetch");
+      }
+      return response;
+    };
+  });
+  // The request is still confirmed if loading My Stories is interrupted.
+  await p.route("**/api/stories", (route) => route.abort("connectionreset"), {
+    times: 1,
+  });
+  await p.getByText("Submit for a quote").click();
+  await expect(dialog).toContainText("Your story is with us", {
+    timeout: 20000,
+  });
+  await p.getByText("Load request details").click();
+  await p.getByText("Wait for an update").click();
+  await expect(dialog.locator(".entry")).toHaveCount(2);
 });
