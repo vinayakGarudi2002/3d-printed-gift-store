@@ -84,3 +84,37 @@ test("private story journey", async ({ page: p }) => {
   await p.getByText("Wait for an update").click();
   await expect(dialog.locator(".entry")).toHaveCount(2);
 });
+
+test("signed-out mobile upload keeps artwork through sign-in", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const uploads = [];
+  await page.route("**/api/submit", async (route) => {
+    uploads.push(route.request().postData());
+    await route.fulfill({ json: { id: "test-story" } });
+  });
+  await page.route("**/api/login", (route) =>
+    route.fulfill({ json: { ok: true } }),
+  );
+  await page.route("**/api/stories", (route) =>
+    route.fulfill({ json: { name: "Kissa Test", stories: [], images: {} } }),
+  );
+  await page.goto("/");
+  await page.getByText("Upload here").click();
+  await page.locator("input[type=file]").setInputFiles("public/world.webp");
+  await page.locator("select").selectOption("Amravati");
+  await page.getByText("Submit for a quote").click();
+  await expect(
+    page.getByRole("heading", { name: "Create your account" }),
+  ).toBeVisible();
+  expect(uploads).toHaveLength(0);
+  await page.getByText("Already registered? Log in").click();
+  await page.getByLabel("Indian mobile number").fill("9000000000");
+  await page.locator("input[name=password]").fill("test-only-password");
+  await page.getByRole("button", { name: "Log in & submit" }).click();
+  await expect(page.getByText("Your story is with us!")).toBeVisible();
+  expect(uploads).toHaveLength(1);
+  expect(uploads[0]).toContain('filename="world.webp"');
+  expect(uploads[0]).toContain("Amravati");
+});

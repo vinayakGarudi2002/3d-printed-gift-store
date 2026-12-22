@@ -8,15 +8,27 @@ export default {
     if (
       req.method !== "POST" ||
       req.headers.get("origin") !== origin ||
-      !["login", "register", "logout", "name", "stories", "submit"].includes(
-        action,
-      )
+      ![
+        "login",
+        "register",
+        "logout",
+        "name",
+        "stories",
+        "submit",
+        "session",
+      ].includes(action)
     )
       return new Response(null, { status: 403 });
     const session =
       req.headers
         .get("cookie")
         ?.match(/(?:^|; )__Host-kissa=([0-9a-f-]{72})/)?.[1] || "";
+    // Only report cookie presence. Upstream still validates the session.
+    if (action === "session")
+      return Response.json(
+        { hasSession: Boolean(session) },
+        { headers: { "cache-control": "no-store" } },
+      );
     if (Number(req.headers.get("content-length")) > 4250000)
       return new Response(null, { status: 413 });
     try {

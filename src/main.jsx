@@ -271,29 +271,36 @@ function Home({ open, index, choose, create, returning }) {
 }
 async function api(path, data, method = "POST") {
   const multipart = data instanceof FormData;
-  const send = () =>
-    fetch("/api/" + path, {
+  const signal = AbortSignal.timeout(path === "submit" ? 45000 : 20000);
+  const send = async () => {
+    const res = await fetch("/api/" + path, {
       method,
       headers: multipart ? {} : { "Content-Type": "application/json" },
       body: multipart ? data : JSON.stringify(data || {}),
       cache: "no-store",
+      signal,
     });
-  let res;
+    const result = await res.json().catch((error) => {
+      if (signal.aborted) throw error;
+      return { error: "Service unavailable. Please try again." };
+    });
+    return { res, result };
+  };
+  let response;
   try {
-    res = await send();
+    response = await send();
   } catch {
     // Retrying a submission reuses its existing key, even if it already saved.
-    if (path === "submit") res = await send().catch(() => null);
-    if (!res)
+    if (path === "submit" && !signal.aborted)
+      response = await send().catch(() => null);
+    if (!response)
       throw new Error(
         path === "submit"
-          ? "The connection dropped. Your artwork is still selected. Try submitting again."
+          ? "We couldn’t finish the upload. Your artwork is still selected. Try submitting again."
           : "Couldn’t connect to Kissa. Check your connection and try again.",
       );
   }
-  const result = await res
-    .json()
-    .catch(() => ({ error: "Service unavailable. Please try again." }));
+  const { res, result } = response;
   if (!res.ok || result.error)
     throw Object.assign(new Error(result.error || "Please try again."), {
       status: res.status,
@@ -590,6 +597,14 @@ function App() {
     previewUrl(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
+  async function startSubmission() {
+    if (!account && !(await api("session")).hasSession) {
+      pending(true);
+      go("register");
+      return;
+    }
+    await submit();
+  }
   async function submit() {
     const form = new FormData();
     Object.entries({
@@ -788,7 +803,7 @@ function App() {
               <button
                 className="primary"
                 disabled={!file || (!revision && !city)}
-                onClick={() => run(() => submit())}
+                onClick={() => run(startSubmission)}
               >
                 Submit {revision ? "revision" : "for a quote"} <ArrowRight />
               </button>
