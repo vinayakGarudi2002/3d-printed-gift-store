@@ -50,7 +50,7 @@ Where appropriate, build cinematic depth in three visual zones:
 - Middle ground — connect it to the story through relevant objects, secondary subjects, architecture, roads or vegetation.
 - Background — establish atmosphere, scale and emotional context with a considered environment.
 
-Use perspective within the scene, overlapping silhouettes, changes of scale and deliberate white gaps. These zones are purely graphic and never add physical heights. Let natural contours echo the circular boundary and guide the eye through the story. Place the subject off centre when that adds movement. Balance breathing room with richness, avoiding both empty expanses and clutter. Every supporting element must earn its place.
+Suggest depth within the scene through overlapping silhouettes, changes of scale and deliberate white gaps. These zones are purely graphic and never add physical heights. Let natural contours echo the circular boundary and guide the eye through the story. Place the subject off centre when that adds movement. Balance breathing room with richness, avoiding both empty expanses and clutter. Every supporting element must earn its place.
 
 ARTISTIC DETAIL
 
@@ -70,18 +70,27 @@ No gradients, grayscale, shadows, extra colours, photorealism, simulated physica
 
 PHYSICAL PRODUCTION CONSTRAINTS
 
-The artwork will be manufactured using:
+The artwork will be manufactured as:
 
-- A 150 mm diameter white circular disc.
-- A 3 mm thick white base.
-- Uniformly raised black artwork at 0.8 mm.
-- Exactly two physical height levels.
+- A 150 mm diameter circular keepsake.
+- A solid white base of 3 mm thickness.
+- Black artwork raised approximately 1.6 mm.
+- Subtly rounded upper edges with a target radius of 0.3–0.4 mm, wherever geometry permits.
+- Exactly two filament colours: black and white.
 - A single manual filament colour change.
-- A 0.4 mm nozzle.
+- Compatibility with a 0.4 mm nozzle.
+- Minimum recommended feature width of 1.2 mm.
+- Minimum recommended clear spacing of 1 mm.
 
-Target approximately 1.2 mm minimum feature width and 1 mm minimum clear spacing wherever practical at the final physical size.
+Design bold, well-defined shapes suitable for raised relief and subtle edge rounding.
 
-Achieve complexity through composition, silhouette design, visual layering and meaningful negative space. Simplify individual details as needed for printing while preserving the richness of the whole illustration.
+Preserve artistic richness, emotional storytelling, visual depth and meaningful details.
+
+The generated image must remain strictly flat, front-facing, centred and black-and-white.
+
+Do not simulate physical relief, rounded edges, shadows, gradients, textures or perspective in the image.
+
+Physical elevation and edge rounding will be applied during STL conversion.
 
 QUALITY REVIEW BEFORE GENERATION
 
