@@ -923,7 +923,7 @@ function App() {
               <h2>{register ? "Create your account" : "Welcome back"}</h2>
               <p>
                 {resume
-                  ? "Your {product.name} artwork is ready. Sign in to submit it and track the quote."
+                  ? `Your ${product.name} artwork is ready. Sign in to submit it and track the quote.`
                   : "Sign in to view My Creations."}
               </p>
               <label>

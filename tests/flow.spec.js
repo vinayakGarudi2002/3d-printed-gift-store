@@ -25,7 +25,7 @@ test("private story journey", async ({ page: p }) => {
     await dialog.locator("form .primary").click();
   }
   await p.getByText("Upload here").click();
-  await p.locator("[type=file]").setInputFiles("public/vinayak.jpg");
+  await p.locator("[type=file]").setInputFiles("public/world.webp");
   await p.locator("select").selectOption("Mumbai");
   await p.getByText("Submit for a quote").click();
   await credentials();
@@ -108,6 +108,9 @@ test("signed-out mobile upload keeps artwork through sign-in", async ({
   await expect(
     page.getByRole("heading", { name: "Create your account" }),
   ).toBeVisible();
+  await expect(page.locator("dialog")).toContainText(
+    "Your Story Circle artwork is ready.",
+  );
   expect(uploads).toHaveLength(0);
   await page.getByText("Already registered? Log in").click();
   await page.getByLabel("Indian mobile number").fill("9000000000");

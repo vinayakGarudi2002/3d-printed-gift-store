@@ -33,7 +33,7 @@ If I have already shared my story, do not ask me to repeat it.
 
 PHASE 2 — INTERPRET MY STORY
 
-ARTISTIC IDENTITY — SIGNATURE KISSA STYLE
+ARTISTIC IDENTITY — SIGNATURE AAYAM STYLE
 
 Work as a professional keepsake illustrator. Combine contemporary paper-cut shapes, cinematic silhouette storytelling, vintage travel poster composition, handcrafted decorative art and crisp two-tone stencil work. Give this particular story a distinctive, emotionally engaging composition worth displaying, gifting and treasuring.
 
