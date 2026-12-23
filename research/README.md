@@ -11,6 +11,9 @@ The images are computer renders. Nothing here has been printed yet.
 
 ## Lion test print
 
+Easiest way: use `test steels/Aayam-Lion-Card.zip`. Its 3MF already has the settings and the pause.
+To set it up by hand from the STL:
+
 File: `03-character-cards/stl/Aayam-Lion-Card.stl` (85.6 x 54 x 4.3 mm, about 8 g)
 
 1. Use the A1 mini with a 0.4 mm nozzle, 0.16 mm first layer and 0.08 mm other layers. No supports, no ironing.
