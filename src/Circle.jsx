@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { themes } from "./story.js";
 
 export function Photo({ image, alt, priority = false }) {
   const wide = image === "story-collection";
@@ -21,14 +20,14 @@ export function Photo({ image, alt, priority = false }) {
       }
       sizes="(max-width: 800px) 92vw, 570px"
       width={width}
-      height={wide ? 1000 : 1200}
+      height={wide ? 1000 : image.startsWith("card-") ? 800 : 1200}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
     />
   );
 }
-export function Circle({ index, choose }) {
+export function Circle({ index, choose, themes, name }) {
   const touch = useRef();
   function move(i) {
     choose((i + themes.length) % themes.length);
@@ -38,7 +37,7 @@ export function Circle({ index, choose }) {
       className="showcase"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Story Circle examples"
+      aria-label={name + " examples"}
       tabIndex={0}
       onKeyDown={(e) => {
         if (["ArrowLeft", "ArrowRight"].includes(e.key)) {

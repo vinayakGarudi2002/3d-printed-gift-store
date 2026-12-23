@@ -36,4 +36,4 @@ app.post(
   },
 );
 app.use(vite.middlewares);
-app.listen(5173, "127.0.0.1", () => console.log("Kissa http://127.0.0.1:5173"));
+app.listen(5173, "127.0.0.1", () => console.log("Aayam http://127.0.0.1:5173"));

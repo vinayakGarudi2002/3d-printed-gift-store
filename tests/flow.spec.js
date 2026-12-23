@@ -29,7 +29,7 @@ test("private story journey", async ({ page: p }) => {
   await p.locator("select").selectOption("Mumbai");
   await p.getByText("Submit for a quote").click();
   await credentials();
-  await expect(dialog).toContainText("Your story is with us", {
+  await expect(dialog).toContainText("Your creation is with us", {
     timeout: 25000,
   });
   await expect(p.getByText("Quick Chat")).toHaveAttribute(
@@ -38,14 +38,14 @@ test("private story journey", async ({ page: p }) => {
   );
   await expect(p.locator(".preview")).toHaveJSProperty("complete", true);
   await p.reload();
-  await p.getByText("My Stories").first().click();
+  await p.getByText("My Creations").first().click();
   await p.getByText("Edit name").click();
   await p.getByLabel("Display name").fill("Kissa Test");
   await p.getByText("Save name").click();
   await expect(p.locator("dialog h2")).toContainText("Kissa Test");
   await p.getByText("Log out").click();
   await expect(dialog).not.toBeVisible();
-  await p.getByText("My Stories").first().click();
+  await p.getByText("My Creations").first().click();
   await p.getByText("New here? Create account").click();
   await credentials();
   await expect(dialog).toContainText("An account already exists");
@@ -72,12 +72,12 @@ test("private story journey", async ({ page: p }) => {
       return response;
     };
   });
-  // The request is still confirmed if loading My Stories is interrupted.
+  // The request is still confirmed if loading My Creations is interrupted.
   await p.route("**/api/stories", (route) => route.abort("connectionreset"), {
     times: 1,
   });
   await p.getByText("Submit for a quote").click();
-  await expect(dialog).toContainText("Your story is with us", {
+  await expect(dialog).toContainText("Your creation is with us", {
     timeout: 20000,
   });
   await p.getByText("Load request details").click();
@@ -113,7 +113,7 @@ test("signed-out mobile upload keeps artwork through sign-in", async ({
   await page.getByLabel("Indian mobile number").fill("9000000000");
   await page.locator("input[name=password]").fill("test-only-password");
   await page.getByRole("button", { name: "Log in & submit" }).click();
-  await expect(page.getByText("Your story is with us!")).toBeVisible();
+  await expect(page.getByText("Your creation is with us!")).toBeVisible();
   expect(uploads).toHaveLength(1);
   expect(uploads[0]).toContain('filename="world.webp"');
   expect(uploads[0]).toContain("Amravati");

@@ -11,7 +11,7 @@ test("copy each example and freestyle in one tap", async ({
     if (i === 1) await page.getByLabel("Next story").click();
     if (i === 2) await page.getByLabel("Show The People I Love").click();
     await page
-      .getByText(i === 3 ? "Create from scratch" : "Create your Kissa", {
+      .getByText(i === 3 ? "Create from scratch" : "Create your Story Circle", {
         exact: true,
       })
       .click();
@@ -43,7 +43,7 @@ test("failed copy provides selectable text and retry", async ({ page }) => {
     document.execCommand = () => false;
   });
   await page.goto("/");
-  await page.getByText("Create your Kissa").click();
+  await page.getByText("Create your Story Circle").click();
   const dialog = page.locator("dialog");
   await expect(dialog.getByRole("textbox")).toHaveValue(storyPrompt(themes[0]));
   await expect(dialog).not.toContainText("ready!");
@@ -85,7 +85,7 @@ for (const [width, height] of [
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
     if (width === 390) {
-      const box = await page.getByText("Create your Kissa").boundingBox();
+      const box = await page.getByText("Create your Story Circle").boundingBox();
       expect(box.y + box.height).toBeLessThan(height);
     }
     const slider = page.locator(".showcase");

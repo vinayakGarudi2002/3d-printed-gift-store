@@ -1143,3 +1143,130 @@ main .ready h2 {
     padding: 0 12px;
   }
 }
+.logo {
+  gap: 0;
+}
+.logo img {
+  width: 0.91em;
+  height: 0.91em;
+  margin-right: -0.045em;
+}
+.opening h1 {
+  font-size: clamp(38px, 5.05vw, 72px);
+  line-height: 0.98;
+}
+.opening p {
+  margin-bottom: 16px;
+}
+.switch {
+  display: flex;
+  overflow-x: auto;
+  padding: 4px;
+  background: #f0e9de;
+  border-radius: 32px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 22px;
+}
+.switch a {
+  display: grid;
+  place-items: center;
+  min-width: max-content;
+  padding: 0 22px;
+  height: 44px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 650;
+  border-radius: 26px;
+}
+.switch a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.switch a:focus-visible {
+  outline-offset: -3px;
+}
+.art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 12px auto;
+  background: white;
+  border: 1px solid #cfc3b4;
+}
+.art.card {
+  aspect-ratio: 85.6/54;
+  border-radius: 14px;
+}
+.art.circle {
+  aspect-ratio: 1;
+  width: min(80%, 36dvh);
+  border-radius: 50%;
+  margin-bottom: 28px;
+}
+.art.circle:after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  width: 55%;
+  height: 22px;
+  background: #28231e;
+  clip-path: polygon(
+    6% 0,
+    13% 0,
+    16% 58%,
+    84% 58%,
+    87% 0,
+    94% 0,
+    100% 100%,
+    0 100%
+  );
+}
+.art img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: transparent;
+}
+dialog textarea {
+  width: 100%;
+  border-radius: 10px;
+  padding: 10px;
+  resize: vertical;
+}
+@media (max-width: 820px) {
+  .opening h1 {
+    font-size: min(11.6vw, 61px);
+  }
+  .switch {
+    margin: 0 auto 14px;
+  }
+  .switch a {
+    padding: 0 4vw;
+    font-size: 14px;
+  }
+  .opening p {
+    margin-bottom: 10px;
+  }
+  .intro {
+    padding-top: 10px;
+  }
+  .nav .outline {
+    padding-inline: 13px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 820px) {
+  .showcase {
+    max-width: min(100%, 44svh);
+    margin: auto;
+  }
+  .intro blockquote {
+    margin-bottom: 10px;
+  }
+}
+.entry img {
+  object-fit: contain;
+}

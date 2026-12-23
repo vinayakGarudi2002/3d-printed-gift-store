@@ -1,5 +1,5 @@
 export const startingPrice = "₹799";
-export const basePrompt = `You are my creative partner for designing a personalised Kissa Story Circle, a circular keepsake that captures a meaningful story through beautiful black-and-white artwork.
+export const basePrompt = `You are my creative partner for designing a personalised Aayam Story Circle, a circular keepsake that captures a meaningful story through beautiful black-and-white artwork.
 
 Your job is to understand my story and transform it into a unique, emotionally meaningful and physically printable illustration.
 
@@ -104,9 +104,9 @@ After generating the image, allow me to request modifications through natural co
 
 Preserve elements I have approved unless I request changes.
 
-When I am satisfied, remind me briefly to save the image and return to Kissa to upload my design.
+When I am satisfied, remind me briefly to save the image and return to Aayam to upload my design.
 
-https://kissa-aia.pages.dev/`;
+https://aayam-aia.pages.dev/#circle`;
 
 export const themes = [
   {
@@ -167,13 +167,13 @@ export const freestyle = {
   storageId: null,
   direction: `There is no predefined theme.
 
-Follow my imagination with complete artistic freedom. Adapt the composition and storytelling to my subject while keeping the premium Kissa illustration style.
+Follow my imagination with complete artistic freedom. Adapt the composition and storytelling to my subject while keeping the premium Aayam illustration style.
 
 Do not assume this is a gift, nameplate, memory or personal profile.
 
 Start by asking:
 
-"What's your Kissa? Tell me anything you'd love to see inside your Story Circle."`,
+"Tell me anything you'd love to see inside your Story Circle."`,
 };
 export function storyPrompt(theme) {
   return basePrompt + "\n\n" + theme.direction;

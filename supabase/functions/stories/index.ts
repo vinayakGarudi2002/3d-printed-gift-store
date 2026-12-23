@@ -110,6 +110,34 @@ async function authenticate(
 async function submit(req: Request, user_id: string) {
   await limit("submit:" + user_id, 20);
   const form = await req.formData();
+  const product_type = form.get("product") ?? "STORY_CIRCLE";
+  if (product_type !== "STORY_CIRCLE" && product_type !== "BUSINESS_CARD")
+    fail("Choose a valid product.");
+  const selected = String(form.get("selected") || "");
+  const product_options: Record<string, unknown> = { selected };
+  if (!form.get("revision")) {
+    if (product_type === "BUSINESS_CARD") {
+      const quantity = Number(form.get("quantity"));
+      const colour = String(form.get("colour") || "");
+      const notes = String(form.get("notes") || "").trim();
+      const scale = Number(form.get("scale"));
+      if (
+        !Number.isSafeInteger(quantity) ||
+        quantity < 1 ||
+        !["", "Black", "White"].includes(colour) ||
+        notes.length > 600 ||
+        !Number.isInteger(scale) ||
+        scale < 60 ||
+        scale > 100 ||
+        !["", "forma", "frame", "iron", "freestyle"].includes(selected)
+      )
+        fail("Check the card quantity, finish and design details.");
+      Object.assign(product_options, { quantity, colour, notes, scale });
+    } else if (
+      !["", "memory", "world", "people", "freestyle"].includes(selected)
+    )
+      fail("Choose a valid example.");
+  }
   const file = form.get("file"),
     city = String(form.get("city")),
     theme = String(form.get("theme")) || null;
@@ -153,7 +181,7 @@ async function submit(req: Request, user_id: string) {
     revision &&
     (!story || story.cancelled || story.review !== "Revision Required")
   )
-    fail("Please refresh My Stories to see the latest review.", 409);
+    fail("Please refresh My Creations to see the latest review.", 409);
   const path = user_id + "/" + client_id;
   const upload = await bucket.upload(path, bytes, {
     contentType: type,
@@ -174,16 +202,16 @@ async function submit(req: Request, user_id: string) {
           .eq("user_id", user_id)
           .eq("review", "Revision Required")
           .is("cancelled", null)
-      : db
-          .from("requests")
-          .insert({
-            id: crypto.randomUUID(),
-            user_id,
-            client_id,
-            city,
-            theme,
-            artwork: client_id,
-          })
+      : db.from("requests").insert({
+          id: crypto.randomUUID(),
+          user_id,
+          client_id,
+          city,
+          theme,
+          product_type,
+          product_options,
+          artwork: client_id,
+        })
   )
     .select("id")
     .maybeSingle();
@@ -193,7 +221,10 @@ async function submit(req: Request, user_id: string) {
     return { id: retry.id };
   if (saved.error?.code === "23514")
     fail("Please select a Maharashtra district.");
-  fail("We couldn’t save this version. Refresh My Stories and try again.", 409);
+  fail(
+    "We couldn’t save this version. Refresh My Creations and try again.",
+    409,
+  );
 }
 Deno.serve(async (req) => {
   try {

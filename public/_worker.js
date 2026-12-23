@@ -58,7 +58,7 @@ export default {
       return new Response(upstream.body, { status: upstream.status, headers });
     } catch {
       return Response.json(
-        { error: "We could not reach Kissa. Please try again." },
+        { error: "We could not reach Aayam. Please try again." },
         { status: 502 },
       );
     }
