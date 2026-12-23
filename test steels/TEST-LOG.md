@@ -10,6 +10,7 @@ Test files stay in this folder. Print photos go in `../test prints/`.
 | 3 | Line spacing (waves, lines, spirals, sound wave) | `02_Waveform.3mf` | `1000061450.jpg` | 0.5 mm lines with 0.8 or 0.5 mm gaps are clean. 0.2 mm gaps are messy. | Done |
 | 4 | White shades, 0 to 10 layers | `Kissa-WOL3D-Shades-15L.zip` | `1000061497.jpg`, `1000061500.jpg` | About 4 useful shades: black, and 1, 2 or 4 white layers. More white adds almost nothing. | Done |
 | 5 | 37 mm face in 4 shades | `Aayam-Face-POC-37mm.zip` | | | To print |
+| 6 | Lion character card | `../research/03-character-cards/stl/Aayam-Lion-Card.stl` | | | To print |
 
 ## Rules learned so far
 
