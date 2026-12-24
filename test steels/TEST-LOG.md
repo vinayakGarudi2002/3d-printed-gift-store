@@ -11,7 +11,8 @@ Test files stay in this folder. Print photos go in `../test prints/`.
 | 4 | White shades, 0 to 10 layers | `Kissa-WOL3D-Shades-15L.zip` | `1000061497.jpg`, `1000061500.jpg` | About 4 useful shades: black, and 1, 2 or 4 white layers. More white adds almost nothing. | Done |
 | 5 | 37 mm face in 4 shades | `Aayam-Face-POC-37mm.zip` | | | To print |
 | 6 | Lion character card | `Aayam-Lion-Card.zip` | | | To print |
-| 7 | Nivi face, 3 gap sizes and a gap ruler | `Aayam-Nivi-Face-Test.zip` | | | To print |
+| 7 | Nivi face, 3 gap sizes and a gap ruler | `Aayam-Nivi-Face-Test.zip` | | | On hold, print test 8 first |
+| 8 | Nivi approach 1: one 73 mm face, white over black | `../research/Nivi approach 1/Nivi-Approach-1.zip` | | | To print |
 
 ## Rules learned so far
 
@@ -37,5 +38,15 @@ Test files stay in this folder. Print photos go in `../test prints/`.
 - Mouth line unbroken (0.3 / 0.4 / 0.5):
 - White dot in the eyes (both / one / none):
 - Best face from 1 metre (0.3 / 0.4 / 0.5):
+- Any setting changed:
+- Notes:
+
+## Test 8: fill in after printing
+
+- Date printed:
+- Eyelid, nose and mouth lines (clean / broken):
+- White dot in the eyes (both / one / none):
+- Hair strands (clean / some missing):
+- Looks like the art from 1 metre (yes / no):
 - Any setting changed:
 - Notes:
