@@ -8,6 +8,7 @@ The images are computer renders. Nothing here has been printed yet.
 | `01-line-art-story-cards` | Flat line art with a short message | One sheet, 6 designs |
 | `02-3d-story-cards` | Cards that do something: tilt, light, pop-up, two halves | One sheet and 8 images |
 | `03-character-cards` | Name + animal that shows who the person is | One sheet, 6 images and the lion STL |
+| `04-nivi-stacked-portrait` | Portrait from stacked pieces, and how the face stays accurate | Guide, 3 images. Test file: `test steels/Aayam-Nivi-Face-Test.zip` |
 
 ## Lion test print
 
