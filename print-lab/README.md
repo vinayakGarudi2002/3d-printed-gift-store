@@ -10,6 +10,7 @@ What the real prints have taught us: [`LEARNED.md`](LEARNED.md).
 | [1. Nivi stacked portrait](approach-1-nivi-stacked/README.md) | Line art + printed shades + stacked pieces, 170 mm | POCs planned | POC 1 on paper, then print POC 3 and POC 2 |
 | [2. Three boys](approach-2-three-boys/README.md) | Same mix on a wide plaque | Waiting for approach 1 | Decide approach 1 first |
 | [3. Nivi fit-together circle](approach-3-nivi-fit-together/README.md) | Every element of the client's drawing, 170 mm in 15 pieces | POCs planned | Print POC 1, the fit test |
+| [4. Three boys circle](approach-4-three-boys-circle/README.md) | Every element of the three boys picture, 170 mm in 9 parts | POCs planned | Print POC 1, the head and body |
 
 Stages, in order: `Idea` > `POCs planned` > `POCs running` > `Final test` > `Done` or `Stopped`.
 
@@ -35,6 +36,7 @@ print-lab/
       v2/                          only if v1 needs a fix
   approach-2-three-boys/           same layout
   approach-3-nivi-fit-together/    same layout, plus research/ (size tests, other version)
+  approach-4-three-boys-circle/    same layout, plus research/ (layouts, accuracy)
 archive/                           old work, kept for reference
 ```
 
