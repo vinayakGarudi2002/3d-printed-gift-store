@@ -20,8 +20,8 @@ Face area that differs from the traced picture, with the same line method.
 |---|---|---|---|
 | Faces: left / middle / right | 100 / 100 / 100% | 100 / 100 / 97% | 0.7 / 0.6 / 0.8% |
 | Heads with hair | 100 / 100 / 100% | 97 / 99 / 98% | 1.4 / 1.2 / 1.2% |
-| Shirts | 100 / 100 / 100% | 89 / 92 / 79% | 2.9 / 2.3 / 3.8% |
-| Trousers and shoes | 100 / 99 / 100% | 95 / 94 / 95% | 2.3 / 2.4 / 4.3% |
+| Shirts | 100 / 100 / 100% | 88 / 92 / 80% | 2.8 / 2.3 / 3.4% |
+| Trousers and shoes | 100 / 99 / 100% | 95 / 95 / 95% | 2.3 / 2.4 / 4.2% |
 | Football | 100% | 67% | 3.3% |
 
 - These numbers are for the complete design. The layout table is a quicker test of the faces alone.
@@ -30,14 +30,23 @@ Face area that differs from the traced picture, with the same line method.
 
 ## Nozzle paths
 
-Five parts were sliced in PrusaSlicer and compared with the same tracing.
+Six parts were sliced in PrusaSlicer and compared with the same tracing.
 
 | Part | Area that differs | Black lines kept | White gaps kept |
 |---|---|---|---|
 | Heads: left / middle / right | 2.4 / 2.3 / 2.1% | 98 / 99 / 100% | 96 / 98 / 98% |
-| Bodies: left / right | 3.3 / 5.4% | 99 / 98% | 93 / 87% |
+| Bodies: left / middle / right | 3.3 / 3.3 / 3.7% | 100 / 97 / 99% | 94 / 93 / 87% |
 
 The flower shirt is the weakest part. That is why it is in POC 1.
+
+## Necks
+
+The first version had the side bodies 4 to 5 mm away from the middle of the chin. That is fixed.
+
+| Neck away from the chin middle | Left boy | Right boy |
+|---|---|---|
+| First version | 4.1 mm | 4.6 mm |
+| Now | 0.3 mm | 0.2 mm |
 
 ## How the grey picture became line art
 

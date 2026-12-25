@@ -24,7 +24,7 @@ Print in this order.
 | POC | Question | Filament | Status | Result |
 |---|---|---|---|---|
 | [Approach 3 POC 1](../approach-3-nivi-fit-together/pocs/poc-1-fit-test/README.md) | Which gap fits best, and are 0.40 mm lines clean? Shared by both approaches | About 3.4 g | File ready, not printed | |
-| [1. Head and body](pocs/poc-1-head-and-body/README.md) | Does a one-piece face print clean at 46 mm, and do the smallest details on the flower shirt survive? | About 5.1 g | File ready, not printed | |
+| [1. Head and body](pocs/poc-1-head-and-body/README.md) | Does a one-piece face print clean at 46 mm, and do the smallest details on the flower shirt survive? | About 5.2 g | File ready, not printed | |
 | 2. Base corner: crowd, trees, grass and one pocket | Do the greys and the small crowd print clean, and does a part sit well in its pocket? | About 3 g, rough guess | Waits for the fit test | |
 
 POC 1 does not need the fit test result, so it can be printed at any time.

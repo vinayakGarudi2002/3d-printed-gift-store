@@ -16,8 +16,8 @@ This is the target. Update it after each POC. Everything here is a computer desi
 | 4 | Head, middle boy | 49 x 61 mm | White over black |
 | 5 | Head, right boy | 46 x 55 mm | White over black |
 | 6 | Body, left boy, with phone and thumbs-up | 33 x 69 mm | White over black |
-| 7 | Body, middle boy, with both sleeves | 70 x 91 mm | White over black |
-| 8 | Body, right boy, with flower shirt and thumbs-up | 35 x 69 mm | White over black |
+| 7 | Body, middle boy, with both sleeves | 75 x 91 mm | White over black |
+| 8 | Body, right boy, with flower shirt and thumbs-up | 35 x 67 mm | White over black |
 | 9 | Football | 23 x 23 mm | White over black |
 
 The middle boy's hands are printed on the two side bodies, because they lie on those shoulders.
@@ -50,6 +50,7 @@ Show the client the preview before printing.
 
 - Compared with a plain shrink, the heads are 20% bigger, the middle body 7% smaller and the side bodies 24% smaller.
 - The side boys stand further out and lower. The middle boy's sleeves are longer.
+- The side bodies are turned 4 degrees, feet inward, so the shoes stay inside the ring and the necks stay under the chins.
 - The floodlights moved up, between the heads.
 - The grey skin shading, the lines under the eyes and the marks at the inner eye corners are gone.
 - The tilak, the shirt flowers and their buttons, crowd, stands, trees, lamp poles, pitch lines and grass are redrawn simpler.
@@ -61,5 +62,4 @@ Show the client the preview before printing.
 - The gap between parts, and whether they are glued or press-fit.
 - The thickness of each part.
 - The grey shades.
-- The middle body, football, base and ring have not been sliced yet.
-- A tiny white speck under the middle boy's chin must be removed before his print file is made.
+- The football, base and ring have not been sliced yet.
