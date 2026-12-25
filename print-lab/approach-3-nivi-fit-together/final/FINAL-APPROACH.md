@@ -2,6 +2,8 @@
 
 This is the target. Update it after each POC. Everything here is a computer design. Nothing is printed yet.
 
+![The finished circle](preview.jpg)
+
 ![Every part with sizes](parts.png)
 
 ## Pieces
@@ -10,18 +12,30 @@ This is the target. Update it after each POC. Everything here is a computer desi
 |---|---|---|---|---|
 | 1 | Base with sky, rays, water and swirls | 1 | 170 x 170 mm | Greys, black lines |
 | 2 | Ring | 1 | 170 x 170 mm | Black |
-| 3 | Temple | 2 | 68 x 71 mm | Soft white over black |
+| 3 | Temple | 2 | 68 x 69 mm | Soft white over black |
 | 4 | Blessing hand | 1 | 68 x 26 mm | White over black |
 | 5 | Shirt | 1 | 58 x 48 mm | White over black |
-| 6 | Trousers | 2 | 28 x 25 mm | White over black |
-| 7 | Feet | 2 | 27 x 14 mm | White over black |
-| 8 | Baby's hands | 1 | 32 x 16 mm | White over black |
+| 6 | Trousers | 2 | 28 x 24 mm | White over black |
+| 7 | Feet | 2 | 27 x 16 mm | White over black |
+| 8 | Baby's hands | 1 | 32 x 18 mm | White over black |
 | 9 | Face and ears, eyes printed on | 1 | 49 x 58 mm | White over black |
 | 10 | Hair | 1 | 49 x 34 mm | Black, white strands |
 | 11 | Bow tie | 1 | 18 x 9 mm | Black, white creases |
 | 12 | Name | 1 | 69 x 31 mm | Black on a white plate |
 
 Total: 15 pieces. All fit the 180 mm bed. The base and the ring print in one piece each, so they have no seams.
+
+## Print plates
+
+The final zip will hold three plates, print steps, an assembly picture and backup STL files. It is not built yet.
+
+![The three print plates](plates.png)
+
+| Plate | Pieces | Filament | Pauses |
+|---|---|---|---|
+| 1. Base, with pockets for the pieces | 1 | Black, then white | 1 |
+| 2. Ring | 1 | Black | 0 |
+| 3. All loose pieces | 13 | Black, then white | 1 |
 
 ## How each piece is made
 
@@ -40,11 +54,13 @@ Show the client the preview before printing. These are design changes:
 - The name sits on a white plate over the ring. The swirls moved with it.
 - The sky and water are grey instead of white, so the white pieces stand out.
 - The open end of the sleeve has a black edge.
-- Small temple windows, hair strands and water ripples are simpler. About 13% of the thinnest water lines are gone.
+- The smallest temple windows, hair strands and water ripples are a little thicker. No black line is lost in the computer check.
 
 ## Still open
 
-- The pictures here still show the older, thicker lines. Redraw all pieces with the new line method after POC 1.
+- The hair joint cuts through a few white strands, so small marks show at the fringe.
+- The face and the shirt still need pockets for the hair and the bow tie.
+- The full circle has not been sliced yet.
 - The gap between pieces, and whether they are glued or press-fit.
 - The thickness of each piece.
-- Print time and filament. If every piece were 2 mm thick and solid, the circle would need about 95 g without purge.
+- Print time and filament. Rough guess: about 50 g without purge, if the pieces are as thin as in POC 1 and the ring is 3 mm thick.

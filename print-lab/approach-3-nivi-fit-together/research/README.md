@@ -22,20 +22,20 @@ The thinnest line that has printed clean is 0.5 mm. We scaled the drawing to fou
 
 ## Main plan: rearranged at 170 mm
 
-The numbers in this section are from the older line method.
-
-The baby is bigger, the name moves onto the ring, and the thinnest temple and water lines are removed before the rest is widened.
+The baby is bigger and the name moves onto the ring. Thin lines are widened to 0.40 mm.
 
 | Area | Black lines kept | White gaps kept | Area that differs |
 |---|---|---|---|
-| Face | 99% | 95% | 2.4% |
-| Hair | 100% | 74% | 9.4% |
-| Body | 100% | 98% | 1.5% |
-| Blessing hand | 100% | 95% | 1.4% |
-| Temple | 98% | 82% | 11.5% |
-| Water | 87% | 72% | 9.2% |
+| Face | 100% | 96% | 1.4% |
+| Hair | 100% | 92% | 4.6% |
+| Body | 100% | 99% | 0.9% |
+| Blessing hand | 100% | 97% | 0.7% |
+| Temple | 100% | 97% | 6.2% |
+| Water | 100% | 88% | 5.5% |
 
-- The face, body and blessing hand stay close to the drawing. The temple, hair and water are simpler.
+- These numbers use the new line method below. With the old lines, the temple differed by 11.5%, the hair by 9.4% and the water by 9.2%.
+- They compare the design with the drawing. The nozzle paths of the full circle are not checked yet.
+- The face, body and blessing hand stay close to the drawing. The temple, hair and water are a little simpler.
 - Each area is compared with the drawing at its new size. The change in layout is not counted.
 - 150 mm is not planned. The head would drop to about 43 mm and more gaps would close.
 
