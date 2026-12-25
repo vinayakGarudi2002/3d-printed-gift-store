@@ -1,4 +1,4 @@
-# Research: why a 300 mm circle in pieces
+# Research: how to keep every element
 
 All numbers are computer checks on the client's drawing. Nothing here is a print result.
 
@@ -6,7 +6,7 @@ All numbers are computer checks on the client's drawing. Nothing here is a print
 
 A [video](https://www.youtube.com/shorts/9NUJJDNE-ww) shows a model printed as separate one-colour parts that are then put together. We use the same idea for the big shapes. Fine face lines (nose, mouth, eyelids) stay printed on the face piece, because they are too thin to be loose parts.
 
-## What size keeps the detail
+## Plain scaling: what size keeps the detail
 
 The thinnest line that has printed clean is 0.5 mm. We scaled the drawing to four sizes, widened everything to 0.5 mm, and measured what was left.
 
@@ -14,13 +14,32 @@ The thinnest line that has printed clean is 0.5 mm. We scaled the drawing to fou
 |---|---|---|---|---|---|---|---|
 | 170 mm | 38 mm | 78% | 66% | 76% | 11.5% | 19.1% | 5.5% |
 | 260 mm | 59 mm | 99% | 93% | 93% | 2.8% | 5.5% | 1.8% |
-| **300 mm** | **68 mm, 66 mm after trimming** | **99%** | **97%** | **95%** | **1.6%** | **3.2%** | **1.1%** |
+| 300 mm | 68 mm, 66 mm after trimming | 99% | 97% | 95% | 1.6% | 3.2% | 1.1% |
 | 340 mm | 77 mm | 99% | 98% | 99% | 0.9% | 2.0% | 0.6% |
 
 - Black lines stay at 98% or more at every size. Small sizes fail because the white gaps close up.
-- 300 mm is the choice. 340 mm adds little, except on the face.
+- Plain scaling needs about 300 mm. That is too large for most homes, so we rearranged the drawing instead.
 
-## Check on the finished 300 mm design
+## Main plan: rearranged at 170 mm
+
+The baby is bigger, the name moves onto the ring, and the thinnest temple and water lines are removed before the rest is widened.
+
+| Area | Black lines kept | White gaps kept | Area that differs |
+|---|---|---|---|
+| Face | 99% | 95% | 2.4% |
+| Hair | 100% | 74% | 9.4% |
+| Body | 100% | 98% | 1.5% |
+| Blessing hand | 100% | 95% | 1.4% |
+| Temple | 98% | 82% | 11.5% |
+| Water | 87% | 72% | 9.2% |
+
+- The face, body and blessing hand stay close to the drawing. The temple, hair and water are simpler.
+- Each area is compared with the drawing at its new size. The change in layout is not counted.
+- 150 mm is not planned. The head would drop to about 43 mm and more gaps would close.
+
+## Other version: 300 mm
+
+The client's own layout with nothing moved, in 28 pieces. It keeps the most detail, but it is large, needs about 280 g by the same rough guess, and its base prints in four pieces with a seam that shows a little.
 
 | Area | Black lines kept | White areas kept | Area that differs |
 |---|---|---|---|
@@ -32,9 +51,13 @@ The thinnest line that has printed clean is 0.5 mm. We scaled the drawing to fou
 
 Part of the blessing hand's difference is the black edge we added around it.
 
+![300 mm version](300mm-preview.jpg)
+
+![300 mm parts](300mm-parts.png)
+
 ## Other version: big face
 
-We first tried a 170 mm circle zoomed in on the face. The head is 91 mm wide, and the main face area differs from the drawing by 0.4%. It has 9 pieces.
+The first try was a 170 mm circle zoomed in on the face. The head is 91 mm wide, and the main face area differs from the drawing by 0.4%. It has 9 pieces.
 
 It is the more accurate face, but it loses the blessing hand, rays, water, trousers and feet. It is not the choice, because the client's elements must stay. Keep it as the backup.
 
