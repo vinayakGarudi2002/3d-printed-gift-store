@@ -22,6 +22,8 @@ The thinnest line that has printed clean is 0.5 mm. We scaled the drawing to fou
 
 ## Main plan: rearranged at 170 mm
 
+The numbers in this section are from the older line method.
+
 The baby is bigger, the name moves onto the ring, and the thinnest temple and water lines are removed before the rest is widened.
 
 | Area | Black lines kept | White gaps kept | Area that differs |
@@ -36,6 +38,18 @@ The baby is bigger, the name moves onto the ring, and the thinnest temple and wa
 - The face, body and blessing hand stay close to the drawing. The temple, hair and water are simpler.
 - Each area is compared with the drawing at its new size. The change in layout is not counted.
 - 150 mm is not planned. The head would drop to about 43 mm and more gaps would close.
+
+## Line method: why the first files looked rough
+
+We sliced the 49 mm face and compared the nozzle paths with the client's drawing. The nozzle followed the file well. The file was the problem: every line had been made 0.5 mm wide with round ends.
+
+| Line method | Face area that differs, nozzle paths |
+|---|---|
+| Old: every line at least 0.5 mm, round ends | 4.7% |
+| **New: smooth curves, 0.40 mm in the middle, thin ends** | **1.3%** |
+| New, 0.30 mm in the middle | 0.9% |
+
+0.40 mm is the choice, because 0.30 mm is riskier to print. Neither is proven yet. Tools: `potrace` for smooth curves and PrusaSlicer to check the nozzle paths.
 
 ## Other version: 300 mm
 

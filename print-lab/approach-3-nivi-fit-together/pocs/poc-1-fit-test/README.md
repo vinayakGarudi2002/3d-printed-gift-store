@@ -1,10 +1,14 @@
-# POC 1: fit test
+# POC 1: fit test, version 2
 
-**Question:** which gap between pieces fits best: 0.10, 0.15 or 0.20 mm on every side?
+**Question:** which gap between pieces fits best: 0.10, 0.15 or 0.20 mm on every side? And do fine lines stay sharp?
 **File:** [`Nivi-A3-POC-1-Fit-Test.zip`](Nivi-A3-POC-1-Fit-Test.zip). Steps are in its `READ-ME.txt`.
-**Filament:** about 3.8 g, black only. No pause and no filament change.
+**Filament:** about 3.4 g, plus one purge. Black, then white, with one pause.
 
-![Preview drawn from the print file](preview.png)
+Version 2 replaces the all-black version 1, which showed only rough outlines. Do not print version 1.
+
+![Print plate and steps](preview.png)
+
+![Client's drawing, old test and new test](compare.png)
 
 ## Print
 
@@ -12,17 +16,17 @@ Three trays, each with three loose copies of the same piece. All shapes come fro
 
 | Piece | Size | What it tests |
 |---|---|---|
-| Foot, with the trouser cuff on the tray | 27 x 14 mm | A normal piece with small toe curves |
-| Fringe | 20 x 10 mm | Thin pointed hair tips |
-| Temple tower | 10 x 19 mm | The thinnest part of the design, the spire |
+| Foot, with the trouser cuff on the tray | 27 x 16 mm | A normal piece, with toes and lines |
+| Fringe | 21 x 13 mm | Hair strands. The thin tips are printed on the tray, not on the loose piece |
+| Temple tower | 9 x 17 mm | The smallest detail. The spire tip is printed on the tray |
 
-Loose pieces are 1.2 mm thick. One dot is 0.10 mm, two dots 0.15 mm, three dots 0.20 mm.
-22 layers, the same layer heights as the other face prints, so the result carries over.
+Dots are on the back: one dot is 0.10 mm, two dots 0.15 mm, three dots 0.20 mm.
+15 layers: 11 black and 4 white, one pause before layer 12 (1.04 mm). A seated piece stands 0.3 mm above its tray.
 
 ## Pass when
 
-- For each shape, at least one copy goes in with finger pressure and sits level with the tray.
-- No spire or hair tip breaks.
+- For each shape, at least one copy goes in with finger pressure and sits flat in the tray.
+- The lines inside the pieces are open and unbroken: toes, hair strands and dome lines.
 
 ## How to use the result
 
@@ -31,7 +35,7 @@ Loose pieces are 1.2 mm thick. One dot is 0.10 mm, two dots 0.15 mm, three dots 
 | One gap holds in all three trays | Use it everywhere. The pieces press in, and glue is only for safety |
 | Goes in, but is loose | Use the smallest gap that goes in, and glue the pieces |
 | 0.20 mm does not go in | Repeat with 0.25 and 0.30 mm |
-| A spire or hair tip breaks | Print that detail on the base instead of on the loose piece |
+| Fine lines close up | Widen the thinnest lines from 0.40 to 0.45 or 0.50 mm |
 
 ## Result
 
@@ -44,17 +48,26 @@ Write one of these in each box: holds / loose / does not go in.
 | Temple tower | | | |
 
 - Date:
-- Broken tips:
+- Lines (clear / some closed / many closed):
 - Any setting changed:
 - Photo: put it in [`output/`](output/README.md)
 
 **Decision (gap to use / repeat):**
 
-## Good to know
+## How close is it to the drawing
 
-- Very thin tips were rounded, and the spire was thickened to about 1.1 mm, so they can be loose parts. This changes 2.6% of the fringe shape and 1.8% of the tower shape. The final pieces need the same change.
-- This test is all black. The final pieces have thin white layers on top, which may change the fit a little. POC 2 checks that.
+The file was sliced and the nozzle paths were compared with the client's drawing.
+
+| Piece | Area that differs | Drawn black lines kept |
+|---|---|---|
+| Foot | 2.5% | 100% |
+| Fringe | 8.6% | 99% |
+| Temple tower | 11.9% | 98% |
+
+The tower and the fringe differ more because their lines are very small at this size. They get a little thicker, but almost none are lost.
 
 ## Not checked
 
-Checked by script, layer by layer, and the gaps were measured in the print file. Not opened in Bambu Studio and not printed yet.
+- Sliced in PrusaSlicer 2.7.2 with similar settings, not in Bambu Studio. Nothing is printed yet.
+- Thin lines are 0.40 mm wide in the middle and get thinner at the ends. Only 0.5 mm has printed clean so far, so this test also checks 0.40 mm.
+- The two smallest toes may show tiny dark specks where the white does not fully close.

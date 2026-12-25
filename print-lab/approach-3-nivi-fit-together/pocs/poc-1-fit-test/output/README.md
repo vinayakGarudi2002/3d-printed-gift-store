@@ -17,7 +17,7 @@ If GitHub says you need write access, ask the owner to add you.
 - Date:
 - Printed by:
 - Printer and nozzle:
-- Filament brand:
+- Filament brand, black / white:
 - Print time:
 
 Write in each box: holds / loose / does not go in
@@ -28,7 +28,7 @@ Write in each box: holds / loose / does not go in
 | Fringe | | | |
 | Temple tower | | | |
 
-- Broken tips (none / which):
+- Lines inside the pieces (clear / some closed / many closed):
 
 ## Settings I changed
 

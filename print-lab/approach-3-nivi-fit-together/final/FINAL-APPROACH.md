@@ -27,8 +27,8 @@ Total: 15 pieces. All fit the 180 mm bed. The base and the ring print in one pie
 
 - **White over black:** print the piece in black, then thin white layers on top. A black line is a gap in the white.
 - **Greys:** fewer white layers give a darker grey. Plan: 1 layer for water, 2 for sky, 3 for temple, 4 for the baby and blessing hand. The grey shades are estimates until approach 1 POC 2 is printed.
-- **Lines:** black lines and white gaps are about 0.5 mm or wider, the thinnest size that has printed clean. The white dots in the eyes are 0.8 mm.
-- **Joints:** pieces are cut along black lines, so most joints are hard to see.
+- **Lines:** traced as smooth curves. Thin lines are widened to 0.40 mm in the middle and keep their thin ends. 0.40 mm is not proven yet. POC 1 tests it.
+- **Joints:** the cut runs in the middle of the drawn black line. Thin tips, such as hair ends and spires, are printed on the piece next to them.
 - **Printed on, not loose:** eyes, rays, water lines and swirls. They are too small or thin to be pieces.
 
 ## Changes from the client's drawing
@@ -44,6 +44,7 @@ Show the client the preview before printing. These are design changes:
 
 ## Still open
 
+- The pictures here still show the older, thicker lines. Redraw all pieces with the new line method after POC 1.
 - The gap between pieces, and whether they are glued or press-fit.
 - The thickness of each piece.
 - Print time and filament. If every piece were 2 mm thick and solid, the circle would need about 95 g without purge.
