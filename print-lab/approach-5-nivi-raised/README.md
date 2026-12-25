@@ -11,14 +11,16 @@
 
 Print the files in this order. Look at each print before you start the next one.
 
-| File | What it prints | Colour change | Layers | Time | Filament |
-|---|---|---|---|---|---|
-| `Nivi-Raised-1-Child-Hand-Name.3mf` | 9 pieces: face, shirt, 2 trouser legs, 2 feet, baby's hands, blessing hand, name | Black, then white from layer 41 (3.36 mm) | 44 | 2 h 39 min | 31.7 g |
-| `Nivi-Raised-2-Base.3mf` | 1 piece: sky and water, with pockets | Black, then white from layer 16 (1.36 mm) | 17 | 1 h 55 min | 25.0 g |
-| `Nivi-Raised-3-Temple-Hair-Bow.3mf` | 4 pieces: 2 temple wings, hair, bow tie | Black, then white from layer 22 (1.84 mm) | 25 | 1 h 24 min | 13.8 g |
-| `Nivi-Raised-4-Ring.3mf` | 1 piece, open at the bottom | None, black only | 28 | 44 min | 5.1 g |
+| File | What it prints | Colour change | Layer height, mm | Layers | Time | Filament |
+|---|---|---|---|---|---|---|
+| `Nivi-Raised-1-Child-Hand-Name.3mf` | 9 pieces: face, shirt, 2 trouser legs, 2 feet, baby's hands, blessing hand, name | Black, then white from layer 22 (3.36 mm) | Black 0.16, white 0.08 | 25 | 1 h 50 min | 31.1 g |
+| `Nivi-Raised-2-Base.3mf` | 1 piece: sky and water, with pockets | Black, then white from layer 9 (1.36 mm) | Black 0.16, white 0.08 | 10 | 1 h 32 min | 25.0 g |
+| `Nivi-Raised-3-Temple-Hair-Bow.3mf` | 4 pieces: 2 temple wings, hair, bow tie | Black, then white from layer 12 (1.84 mm) | Black 0.16, white 0.08 | 15 | 1 h 04 min | 13.7 g |
+| `Nivi-Raised-4-Ring.3mf` | 1 piece, open at the bottom | None, black only | 0.20 | 12 | 24 min | 5.2 g |
 
-Total about 76 g, plus purge. Times and weights are from Bambu Studio.
+Total about 75 g plus purge, and about 4 h 50 min. Times and weights are from Bambu Studio.
+
+**Layer height:** already set inside the files. Black is a plain block, so it can be thick. White draws the picture, so it must stay 0.08. On the base, water is one 0.08 layer and sky is two. With 0.16 everywhere, both become the same grey, and the base saves only 2 minutes.
 
 1. Open the `.3mf` in Bambu Studio and choose the A1 mini.
 2. Do not change the size, the settings or the position. Do not use auto arrange.
