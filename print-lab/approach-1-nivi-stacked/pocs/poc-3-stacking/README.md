@@ -32,7 +32,7 @@ This is the goal: these parts glued to the pieces from POC 2.
 - Joints clean (yes / no):
 - Better head height (5 / 3.8 / neither):
 - Any setting changed:
-- Photo:
+- Photo: put it in [`output/`](output/README.md)
 
 **Decision (pass / repeat / stop):**
 

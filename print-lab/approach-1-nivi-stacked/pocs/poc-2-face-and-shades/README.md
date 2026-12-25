@@ -30,7 +30,7 @@
 - White eye dots (both / one / none):
 - Greys (good / too light / too dark):
 - Any setting changed:
-- Photo:
+- Photo: put it in [`output/`](output/README.md)
 
 **Decision (pass / repeat / use the backup):**
 
