@@ -45,7 +45,7 @@ Write the result at the end of this page.
 
 ## Not checked
 
-The file was checked by script, layer by layer. It has not been opened in Bambu Studio and has not been printed. Print time is not known.
+Opened and sliced in Bambu Studio 2.9.2.65 without errors, about 2 hours 22 minutes. It has not been printed yet.
 
 ## Result
 

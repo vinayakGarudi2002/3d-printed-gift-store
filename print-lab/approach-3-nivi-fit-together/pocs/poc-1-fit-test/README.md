@@ -68,6 +68,6 @@ The tower and the fringe differ more because their lines are very small at this 
 
 ## Not checked
 
-- Sliced in PrusaSlicer 2.7.2 with similar settings, not in Bambu Studio. Nothing is printed yet.
+- Opened and sliced in Bambu Studio 2.9.2.65 without errors, about 38 minutes. It has not been printed yet.
 - Thin lines are 0.40 mm wide in the middle and get thinner at the ends. Only 0.5 mm has printed clean so far, so this test also checks 0.40 mm.
 - The two smallest toes may show tiny dark specks where the white does not fully close.

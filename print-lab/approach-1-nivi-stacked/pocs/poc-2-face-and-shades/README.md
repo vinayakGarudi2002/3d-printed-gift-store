@@ -36,4 +36,4 @@
 
 ## Not checked
 
-Checked by script, layer by layer. Not opened in Bambu Studio and not printed yet.
+Opened and sliced in Bambu Studio 2.9.2.65 without errors, about 34 minutes. It has not been printed yet.

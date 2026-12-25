@@ -2,6 +2,13 @@
 
 Read AGENTS.md first. Work from /home/ubuntu/side-hustle/3d-printing on this VM. The shared checkout may be in use. Confirm the requested release before writing or publishing. A GitHub push and a Cloudflare Pages publish are separate operations.
 
+## Two kinds of work here
+
+| Work | Folder | Read |
+|---|---|---|
+| Website: storefront, Cloudflare, Supabase | `src/`, `public/`, `supabase/` | The rest of this guide, from "Start here" to "Supabase on this VM" |
+| 3D prints: designs, tests, print files | `print-lab/` | [3D print work](#3d-print-work) and [3D print tools on this VM](#3d-print-tools-on-this-vm) below, then [`print-lab/README.md`](print-lab/README.md) |
+
 ## Start here
 
 At the 2026-12-23 handoff, GitHub fresh-start contained 8a35bcc (sign-in product name and cleanup). Cloudflare production still reported 36f3ee2. The guide commit follows the sign-in change. Treat these as historical observations. Inspect the current branch and live deployment before retrying. If the requested change is already on GitHub, skip the push. If a later commit includes it, review the intervening diff before publishing.
@@ -234,6 +241,97 @@ Only when an authorized backend change requires it, deploy the existing stories 
 ```
 
 Check --help for newer --remote syntax. This function implements session authorization internally. Preserve the opaque HttpOnly cookie and x-kissa-session header contract. Keep privileged keys in the Edge runtime. SQL files in this repo are already applied to production. Never replay bootstrap SQL, reset the database or run fixture scripts against it. Use a small reviewed migration only where explicitly needed, verify aggregates before and after, and preserve existing RLS and private storage.
+
+## 3D print work
+
+Goal: turn a client's drawing or photo into a print that looks accurate, with a Bambu Lab A1 mini, a 0.4 mm nozzle, and black and white PLA only.
+
+Read in this order:
+
+1. [`print-lab/README.md`](print-lab/README.md): the tracker, the folder rules and the next step of each approach.
+2. [`print-lab/LEARNED.md`](print-lab/LEARNED.md): what real prints have shown. Only real print results go in this file.
+3. The README of the approach you work on. For the current one, see [approach 3](print-lab/approach-3-nivi-fit-together/README.md) and its [target](print-lab/approach-3-nivi-fit-together/final/FINAL-APPROACH.md).
+4. The `output/` folder of the POC, for new results from the person who prints.
+
+How the prints work:
+
+- **White over black.** The black layers print first. Then the printer pauses, the person loads white, and thin white layers print on top. A black line is a gap in the white.
+- **Layers.** First layer 0.16 mm, then 0.08 mm. 100% infill, Arachne walls, no ironing, no supports, no brim. Four white layers are enough.
+- **Line width.** 0.5 mm has printed clean, 0.2 mm was messy. 0.40 mm is used in approach 3 and is not proven yet.
+- **Accuracy.** Trace the drawing as smooth curves and let thin lines keep their thin ends. Do not force every line to one width. That was the cause of the rough first files.
+
+Rules for a print file:
+
+- Run `bambu.py check` on the final zip before you push it. The layer count and the pause must match the POC's README.
+- Say clearly what is a computer check and what is a real print.
+- The repo is public. Keep phone numbers, addresses and private photos out of it.
+- Do not add new folders inside a POC. Results go in its `output/` folder.
+
+The scripts that draw the models are on the owner's PC, not on this VM. This VM checks and slices finished files. Ask the owner for the scripts before you change a model.
+
+## 3D print tools on this VM
+
+The VM is ARM (aarch64), with 2 cores shared with live services. Run slicers with `nice -n 15`, one at a time. Never upgrade or restart anything else for print work.
+
+| Tool | Version | Use it for |
+|---|---|---|
+| Bambu Studio, Flatpak `com.bambulab.BambuStudio`, for user `ubuntu` | 2.9.2.65 | Final check. It is the same slicer the person who prints uses |
+| `prusa-slicer`, from apt | 2.7.2 | Nozzle paths as plain G-code, to compare with the drawing |
+| `potrace`, from apt | 1.16 | Turn a black and white picture into smooth curves |
+| `xvfb-run` | was here before | Gives Bambu Studio a virtual screen |
+
+### Check a print file in Bambu Studio
+
+```bash
+cd ~/side-hustle/3d-printing
+python3 print-lab/tools/bambu.py check print-lab/approach-3-nivi-fit-together/pocs/poc-1-fit-test/Nivi-A3-POC-1-Fit-Test.zip
+```
+
+Expect 15 layers, one pause before layer 12 (1.04 mm), about 3.4 g and `Success.` It takes about 15 seconds for a small file. It works on a `.3mf`, or on a `.zip` that holds one. It does not change the file, and Bambu Studio runs without network access.
+
+### Repair the settings in a print file
+
+```bash
+python3 print-lab/tools/bambu.py fix FILE.zip
+python3 print-lab/tools/bambu.py check FILE.zip
+```
+
+`fix` changes the file in place. It keeps the model, the pause and the chosen settings, and adds the full A1 mini settings. Use it on every new `.3mf` made by a script. Two problems it solves:
+
+- Bambu Studio's name for rectilinear infill is `zig-zag`. With `rectilinear` in the file it switches to `cubic` and then refuses 100% infill.
+- A project with only part of the settings crashes Bambu Studio on the command line (exit code 139).
+
+### Get the nozzle paths from PrusaSlicer
+
+```bash
+nice -n 15 prusa-slicer --load print-lab/tools/prusa-a1-mini.ini --center 90,90 --export-gcode -o out.gcode model.stl
+```
+
+The settings are close to the Bambu profile but not the same. Use it to measure lines. Do not print this G-code: it has no A1 mini start code and no pause.
+
+### Trace a drawing
+
+```bash
+potrace -b svg -o drawing.svg drawing.pbm
+```
+
+`potrace` reads PBM or BMP. Enlarge the drawing first (8 times was used for Nivi), then make it black and white.
+
+### Known limits
+
+- `machine_full` and `process_full` "can not find system preset file" lines, and "Invalid OpenGL version", appear in the log of a good run. Go by the exit code and `Success.`
+- Flatpak apps cannot see the host's `/tmp`. Keep files under the home folder.
+- The system Python has no numpy, scipy or Pillow. Use a virtual environment outside the repo if you need them.
+
+### Install again or remove
+
+```bash
+sudo NEEDRESTART_SUSPEND=1 apt-get install -y --no-install-recommends --no-upgrade flatpak prusa-slicer potrace xvfb
+flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak --user install -y flathub com.bambulab.BambuStudio
+```
+
+Do a dry run first with `apt-get install -s` and stop if it would upgrade or remove anything. To remove Bambu Studio, use `flatpak --user uninstall com.bambulab.BambuStudio`.
 
 ## Report back
 

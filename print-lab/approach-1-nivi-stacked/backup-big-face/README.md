@@ -60,7 +60,7 @@ At this size the full sitting baby would be about 183 mm tall. That does not fit
 
 ## Not checked
 
-The file was checked by script, layer by layer. It has not been opened in Bambu Studio and has not been printed.
+Opened and sliced in Bambu Studio 2.9.2.65 without errors, about 51 minutes. It has not been printed yet.
 
 ## Result
 

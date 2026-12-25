@@ -19,6 +19,7 @@ Stages, in order: `Idea` > `POCs planned` > `POCs running` > `Final test` > `Don
 print-lab/
   README.md                        this page: tracker and rules
   LEARNED.md                       what every real print has taught us
+  tools/                           check or repair a print file with Bambu Studio
   approach-1-nivi-stacked/
     README.md                      goal, POC results, decision
     art/                           the source drawing or photo
@@ -51,6 +52,7 @@ archive/                           old work, kept for reference
 - Folder names: small letters, dashes, a number first.
 - Every POC README has the same parts: question, print, pass, result, decision.
 - Old work goes to `archive/`. Nothing is deleted.
+- Check every print file with `tools/bambu.py` before pushing it. How to: [`AGENT_HANDOVER.md`](../AGENT_HANDOVER.md#3d-print-tools-on-this-vm).
 
 ## Old work
 
