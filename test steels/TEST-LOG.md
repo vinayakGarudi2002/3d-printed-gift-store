@@ -13,6 +13,7 @@ Test files stay in this folder. Print photos go in `../test prints/`.
 | 6 | Lion character card | `Aayam-Lion-Card.zip` | | | To print |
 | 7 | Nivi face, 3 gap sizes and a gap ruler | `Aayam-Nivi-Face-Test.zip` | | | On hold, print test 8 first |
 | 8 | Nivi approach 1: one 73 mm face, white over black | `../research/Nivi approach 1/Nivi-Approach-1.zip` | | | To print |
+| 9 | Three boys approach 1: wide plaque, 54 to 58 mm heads, white over black | `../research/Three boys approach 1/Three-Boys-Plaque.zip` | | | To print, after test 8 |
 
 ## Rules learned so far
 
@@ -48,5 +49,15 @@ Test files stay in this folder. Print photos go in `../test prints/`.
 - White dot in the eyes (both / one / none):
 - Hair strands (clean / some missing):
 - Looks like the art from 1 metre (yes / no):
+- Any setting changed:
+- Notes:
+
+## Test 9: fill in after printing
+
+- Date printed:
+- Eyelid, nose and mouth lines (clean / broken):
+- White dot in the eyes (all six / some missing):
+- Plaque flat after cooling (yes / bent):
+- Each boy looks like the art from 1 metre (yes / no):
 - Any setting changed:
 - Notes:
