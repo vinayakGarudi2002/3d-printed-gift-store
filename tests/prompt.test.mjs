@@ -8,7 +8,7 @@ test("copy each example and freestyle in one tap", async ({
   await page.goto("/#circle");
   const dialog = page.locator("dialog");
   for (const [i, theme] of [...themes, freestyle].entries()) {
-    if (i === 1) await page.getByLabel("Next story").click();
+    if (i === 1) await page.getByLabel("Next example").click();
     if (i === 2) await page.getByLabel("Show The People I Love").click();
     await page
       .getByText(i === 3 ? "Create from scratch" : "Create your Story Circle", {
@@ -42,7 +42,7 @@ test("failed copy provides selectable text and retry", async ({ page }) => {
     });
     document.execCommand = () => false;
   });
-  await page.goto("/");
+  await page.goto("/#circle");
   await page.getByText("Create your Story Circle").click();
   const dialog = page.locator("dialog");
   await expect(dialog.getByRole("textbox")).toHaveValue(storyPrompt(themes[0]));
@@ -79,20 +79,22 @@ for (const [width, height] of [
     });
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/#circle");
     await page.evaluate(() => document.fonts.ready);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
     if (width === 390) {
-      const box = await page.getByText("Create your Story Circle").boundingBox();
+      const box = await page
+        .getByText("Create your Story Circle")
+        .boundingBox();
       expect(box.y + box.height).toBeLessThan(height);
     }
     const slider = page.locator(".showcase");
     await slider.focus();
     await page.keyboard.press("ArrowLeft");
     await expect(page.locator("blockquote")).toContainText("Maggi");
-    await page.getByLabel("Next story").click();
+    await page.getByLabel("Next example").click();
     await expect(page.locator("blockquote")).toContainText("Dad");
     if (width === 390) {
       const session = await page.context().newCDPSession(page);

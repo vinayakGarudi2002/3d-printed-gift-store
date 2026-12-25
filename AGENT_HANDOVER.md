@@ -21,10 +21,10 @@ At the 2026-12-23 handoff, GitHub fresh-start contained 8a35bcc (sign-in product
 | Legacy address | https://kissa-aia.pages.dev/ · project kissa runs the redirect. Keep it intact. |
 | Supabase | https://supabase.com/dashboard/project/dxcibpvchcywuelviqgc · project name Kissa · production |
 | Storefront | src/main.jsx, src/Circle.jsx, src/style.css, index.html |
-| Product registry and prompts | src/products.js, src/story.js |
+| Product registry and prompts | src/products.js, src/story.js · order form rules shared with the server: supabase/functions/_shared/catalogue.js · steps in README.md, Adding a product |
 | Assets and API proxy | public/, public/_worker.js, public/_routes.json |
 | Authentication, uploads and requests | supabase/functions/stories/index.ts · private designs bucket |
-| Operations | README.md, supabase/README.md, supabase/schema.sql, phase2.sql and products.sql under supabase/ |
+| Operations | README.md, supabase/README.md, supabase/schema.sql, phase2.sql, products.sql and catalogue.sql under supabase/ |
 | Tests | playwright.config.js, tests/prompt.test.mjs, tests/cards.spec.js, tests/flow.spec.js |
 
 ## Shared checkout and release selection

@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
+import { readOptions, rulesFor } from "../_shared/catalogue.js";
 const options = {
   auth: {
     persistSession: false,
@@ -107,52 +108,9 @@ async function authenticate(
   );
   return Response.json({ ok: true }, { headers: { "x-kissa-session": token } });
 }
-async function submit(req: Request, user_id: string) {
-  await limit("submit:" + user_id, 20);
-  const form = await req.formData();
-  const product_type = form.get("product") ?? "STORY_CIRCLE";
-  if (product_type !== "STORY_CIRCLE" && product_type !== "BUSINESS_CARD")
-    fail("Choose a valid product.");
-  const selected = String(form.get("selected") || "");
-  const product_options: Record<string, unknown> = { selected };
-  if (!form.get("revision")) {
-    if (product_type === "BUSINESS_CARD") {
-      const quantity = Number(form.get("quantity"));
-      const colour = String(form.get("colour") || "");
-      const notes = String(form.get("notes") || "").trim();
-      const scale = Number(form.get("scale"));
-      if (
-        !Number.isSafeInteger(quantity) ||
-        quantity < 1 ||
-        !["", "Black", "White"].includes(colour) ||
-        notes.length > 600 ||
-        !Number.isInteger(scale) ||
-        scale < 60 ||
-        scale > 100 ||
-        !["", "forma", "frame", "iron", "freestyle"].includes(selected)
-      )
-        fail("Check the card quantity, finish and design details.");
-      Object.assign(product_options, { quantity, colour, notes, scale });
-    } else if (
-      !["", "memory", "world", "people", "freestyle"].includes(selected)
-    )
-      fail("Choose a valid example.");
-  }
-  const file = form.get("file"),
-    city = String(form.get("city")),
-    theme = String(form.get("theme")) || null;
-  const client_id = String(form.get("key")),
-    revision = String(form.get("revision") || "");
-  if (
-    !uuid.test(client_id) ||
-    (revision && !uuid.test(revision)) ||
-    !(file instanceof File) ||
-    file.size > 4194304 ||
-    file.size < 24
-  )
+async function store(file: File, path: string) {
+  if (file.size > 4194304 || file.size < 24)
     fail("Choose an image up to 4 MB.");
-  if (!["passion", "together", "world", null].includes(theme))
-    fail("Choose a valid theme.");
   const bytes = new Uint8Array(await file.arrayBuffer());
   const starts = (...n: number[]) => n.every((v, i) => bytes[i] === v);
   const type = starts(137, 80, 78, 71, 13, 10, 26, 10)
@@ -165,36 +123,73 @@ async function submit(req: Request, user_id: string) {
         : "";
   if (!type || file.type !== type)
     fail("Please use a valid PNG, JPEG or WebP.");
-  const lookup = async () =>
-    check(
-      await db
-        .from("requests")
-        .select("id,review,versions,cancelled")
-        .eq("user_id", user_id)
-        .eq(revision ? "id" : "client_id", revision || client_id)
-        .maybeSingle(),
-    );
-  const story = await lookup();
-  if (story?.versions.some((v: { id: string }) => v.id === client_id))
-    return { id: story.id };
-  if (
-    revision &&
-    (!story || story.cancelled || story.review !== "Revision Required")
-  )
-    fail("Please refresh My Creations to see the latest review.", 409);
-  const path = user_id + "/" + client_id;
   const upload = await bucket.upload(path, bytes, {
     contentType: type,
     upsert: false,
   });
   if (upload.error && Number(upload.error.statusCode) !== 409)
     throw upload.error;
+}
+async function submit(req: Request, user_id: string) {
+  await limit("submit:" + user_id, 20);
+  const form = await req.formData();
+  const city = String(form.get("city")),
+    theme = String(form.get("theme") || "") || null,
+    client_id = String(form.get("key")),
+    revision = String(form.get("revision") || "");
+  if (!uuid.test(client_id) || (revision && !uuid.test(revision)))
+    fail("Please refresh the page and try again.");
+  const lookup = async () =>
+    check(
+      await db
+        .from("requests")
+        .select("id,review,versions,cancelled,product_type,submission")
+        .eq("user_id", user_id)
+        .eq(revision ? "id" : "client_id", revision || client_id)
+        .maybeSingle(),
+    );
+  const alreadySaved = (r: Awaited<ReturnType<typeof lookup>>) =>
+    r?.submission === client_id ||
+    r?.versions.some((v: { id: string }) => v.id === client_id);
+  const story = await lookup();
+  if (story && alreadySaved(story)) return { id: story.id };
+  if (
+    revision &&
+    (!story || story.cancelled || story.review !== "Revision Required")
+  )
+    fail("Please refresh My Creations to see the latest review.", 409);
+  const product_type = String(
+    story?.product_type || form.get("product") || "STORY_CIRCLE",
+  );
+  const rules = rulesFor(product_type);
+  if (!rules) fail("Choose a valid product.");
+  // Pages opened before this release send revisions without the form answers.
+  const answered = !revision || form.has("answers");
+  const { options: product_options, error } = answered
+    ? readOptions(product_type, (name: string) => form.get(name))
+    : {};
+  if (error) fail(error);
+  if (!["passion", "together", "world", null].includes(theme))
+    fail("Choose a valid theme.");
+  const sent = form.get("file");
+  const file = sent instanceof File && sent.size > 0 ? sent : null;
+  if (file && rules.image === "none")
+    fail("This product does not need a picture.");
+  if (
+    !file &&
+    rules.image === "required" &&
+    !(revision && answered && rules.fields.length)
+  )
+    fail("Choose an image up to 4 MB.");
+  if (file) await store(file, user_id + "/" + client_id);
   const saved = await (
     revision
       ? db
           .from("requests")
           .update({
-            artwork: client_id,
+            ...(file ? { artwork: client_id } : {}),
+            ...(product_options ? { product_options } : {}),
+            submission: client_id,
             reason: null,
             review: "Awaiting Review",
           })
@@ -210,15 +205,14 @@ async function submit(req: Request, user_id: string) {
           theme,
           product_type,
           product_options,
-          artwork: client_id,
+          artwork: file ? client_id : null,
         })
   )
     .select("id")
     .maybeSingle();
   if (saved.data) return saved.data;
   const retry = await lookup();
-  if (retry?.versions.some((v: { id: string }) => v.id === client_id))
-    return { id: retry.id };
+  if (retry && alreadySaved(retry)) return { id: retry.id };
   if (saved.error?.code === "23514")
     fail("Please select a Maharashtra district.");
   fail(

@@ -1,4 +1,6 @@
-# Kissa
+# Aayam
+
+The shop lists Story Circles, Business Cards, Shoji Lamps and Photo Lithophanes, all in black and white, plus a custom request that we accept, send back for changes or decline with a reason. The notes below describe the Story Circle, our first product.
 
 A visitor in Maharashtra wants a physical reminder of a person, relationship or experience. Our first product is a black-and-white 3D-printed Story Circle with a stand, from ₹799. The goal is a private quotation request with artwork and district, followed by a decision on WhatsApp.
 

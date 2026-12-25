@@ -10,10 +10,9 @@ import {
   Check,
   MapPin,
   Plus,
-  PenLine,
   ImageUp,
+  Lightbulb,
   MessageCircle,
-  Menu,
   ArrowLeft,
   RefreshCw,
 } from "lucide-react";
@@ -24,7 +23,14 @@ import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
 
 import { Circle, Photo, copyText } from "./Circle";
-import { products, productOf, sharedFaq } from "./products.js";
+import {
+  products,
+  listed,
+  productOf,
+  sharedFaq,
+  homeSteps,
+} from "./products.js";
+import { readOptions } from "../supabase/functions/_shared/catalogue.js";
 const businessNumber = (
   import.meta.env.VITE_BUSINESS_WHATSAPP || "918097015765"
 )
@@ -37,7 +43,7 @@ const whatsappUrl = /^[1-9]\d{7,14}$/.test(businessNumber)
 
 function Logo({ close }) {
   return (
-    <a className="logo" aria-label="Aayam" onClick={close} href="#top">
+    <a className="logo" aria-label="Aayam" onClick={close} href="#">
       <img width="40" height="40" alt="" src="/aayam.svg" />
       ayam
     </a>
@@ -67,166 +73,380 @@ function Summary({ s }) {
     </small>
   );
 }
-function Home({ product, open, index, choose, create, returning }) {
-  const theme = product.examples[index];
+function Header({ open }) {
+  return (
+    <header id="top">
+      <div className="wrap nav">
+        <Logo />
+        <nav>
+          <a href="#">Products</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQs</a>
+        </nav>
+        <button className="outline" onClick={() => open("portal")}>
+          <UserRound size={18} /> My Creations
+        </button>
+      </div>
+    </header>
+  );
+}
+function Footer({ product }) {
+  return (
+    <footer>
+      <div className="wrap nav">
+        <Logo />
+        <a href={contact(product)}>WhatsApp Aayam ↗</a>
+      </div>
+    </footer>
+  );
+}
+function Tiles({ items }) {
+  return (
+    <ul className="tiles">
+      {items.map((p, i) => (
+        <li key={p.id}>
+          <a href={"#" + p.slug}>
+            <Photo {...p.tile} priority={i < 4} />
+            <h3>{p.name}</h3>
+            <p>{p.short}</p>
+            <b>{p.from}</b>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+function How({ steps }) {
+  return (
+    <section className="wrap process" id="how">
+      <h2>
+        How it <em>works</em>
+      </h2>
+      <ol>
+        {steps.map(([title, copy], i) => (
+          <li key={title}>
+            <h3>
+              <span>0{i + 1}</span>
+              {title}
+            </h3>
+            <p>{copy}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+function Faq({ items }) {
+  return (
+    <section className="wrap faq" id="faq">
+      <h2>
+        Good to <em>know</em>
+      </h2>
+      <div>
+        {items.map(([q, a]) => (
+          <details key={q} id={q.startsWith("How much") ? "price" : undefined}>
+            <summary>
+              {q}
+              <Plus />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+function CustomBand() {
+  return (
+    <section className="ready">
+      <h2>
+        Have something <em>else</em> in mind?
+      </h2>
+      <p>
+        Tell us your idea. We reply with a price, or tell you why we can’t make
+        it.
+      </p>
+      <a className="primary" href="#custom">
+        Request your own design <ArrowRight />
+      </a>
+    </section>
+  );
+}
+function Home({ open }) {
   return (
     <>
-      <header id="top">
-        <div className="wrap nav">
-          <Logo />
-          <nav>
-            <a href="#how">How it works</a>
-            <a href="#faq">FAQs</a>
-          </nav>
-          <button className="outline" onClick={() => open("portal")}>
-            <UserRound size={18} /> My Creations
-          </button>
-        </div>
-      </header>
+      <Header open={open} />
       <main>
-        <section id="products" className="intro wrap">
+        <section className="wrap shop" id="products">
           <div className="opening">
             <h1>
-              Your world.
-              <br />
-              <em>In a new dimension.</em>
+              Your world. <em>In a new dimension.</em>
             </h1>
             <p>
-              Turn your memories, passions and identity into something uniquely
-              yours.
+              Personalised pieces, 3D printed in black and white. Pick one and
+              make it yours.
             </p>
-            <div className="switch" role="group" aria-label="Choose a product">
-              {products
-                .filter((p) => p.available)
-                .map((p) => (
-                  <a
-                    key={p.id}
-                    href={"#" + p.slug}
-                    aria-current={product === p ? "true" : undefined}
-                  >
-                    {p.name}s
-                  </a>
-                ))}
-            </div>
           </div>
-          <Circle
-            key={product.id}
-            themes={product.examples}
-            name={product.name}
-            index={index}
-            choose={choose}
-          />
-          <div className="invitation">
-            <div className="example" aria-live="polite" aria-atomic="true">
-              <h2>{theme.title}</h2>
-              <blockquote>“{theme.story}”</blockquote>
+          <Tiles items={listed} />
+          <small>
+            <MapPin size={15} />
+            Delivery across Maharashtra, including Mumbai
+          </small>
+        </section>
+        <CustomBand />
+        <How steps={homeSteps} />
+        <Faq items={sharedFaq} />
+      </main>
+      <Footer product={productOf({ product_type: "CUSTOM" })} />
+    </>
+  );
+}
+function ProductPage({ product, open, index, choose, start, returning }) {
+  const theme = product.examples[index];
+  const design = product.flow === "design";
+  const custom = product.flow === "custom";
+  const others = listed.filter((p) => p !== product);
+  return (
+    <>
+      <Header open={open} />
+      <main>
+        <section className="intro wrap">
+          <div className="opening">
+            <a className="text back" href="#">
+              <ArrowLeft size={18} /> All products
+            </a>
+            <h1>{custom ? product.headline : product.name}</h1>
+            <p>{custom ? product.upload : product.short}</p>
+          </div>
+          {theme ? (
+            <Circle
+              themes={product.examples}
+              name={product.name}
+              index={index}
+              choose={choose}
+            />
+          ) : (
+            <div className="showcase ideas">
+              <h2>Some ideas</h2>
+              <ul>
+                {product.ideas.map((idea) => (
+                  <li key={idea}>
+                    <Lightbulb size={20} /> {idea}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <button className="primary" onClick={() => create(theme)}>
-              {product.cta} <Copy size={18} />
+          )}
+          <div className="invitation">
+            {theme && (
+              <div className="example" aria-live="polite" aria-atomic="true">
+                <h2>{theme.title}</h2>
+                <blockquote>“{theme.story}”</blockquote>
+              </div>
+            )}
+            <button className="primary" onClick={() => start(theme)}>
+              {product.cta} {design ? <Copy size={18} /> : <ArrowRight />}
             </button>
             <small>{product.helper}</small>
             <p className="cost">{product.price}</p>
-            <div className="have">
-              Already have a design?{" "}
-              <button
-                className={returning ? "outline" : "text"}
-                onClick={() => open("upload")}
-              >
-                Upload here <Upload size={16} />
-              </button>
-            </div>
+            {design && (
+              <div className="have">
+                Already have a design?{" "}
+                <button
+                  className={returning ? "outline" : "text"}
+                  onClick={() => open("upload")}
+                >
+                  Upload here <Upload size={16} />
+                </button>
+              </div>
+            )}
             <small>
               <MapPin size={15} />
               Delivery across Maharashtra, including Mumbai
             </small>
           </div>
         </section>
-        <section className="free">
-          <div className="wrap pair">
-            <Photo {...product.collection} />
-            <div>
-              <h2>
-                Have a different <em>{product.free}</em> in mind?
-              </h2>
-              <p>{product.intro}</p>
-              <button
-                className="outline"
-                onClick={() => create(product.freestyle)}
-              >
-                Create from scratch <Copy size={16} />
-              </button>
+        {!custom && (
+          <section className="free">
+            <div className="wrap pair">
+              <Photo {...product.collection} />
+              <div>
+                <h2>
+                  Have a different <em>{product.free}</em> in mind?
+                </h2>
+                <p>{product.intro}</p>
+                {design ? (
+                  <button
+                    className="outline"
+                    onClick={() => start(product.freestyle)}
+                  >
+                    Create from scratch <Copy size={16} />
+                  </button>
+                ) : (
+                  <a className="outline link" href="#custom">
+                    Request your own design <ArrowRight size={16} />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        </section>
-        <section className="wrap process" id="how">
-          <h2>
-            How it <em>works</em>
-          </h2>
-          <ol>
-            {product.steps.map(([title, copy], i) => (
-              <li key={title}>
-                <h3>
-                  <span>0{i + 1}</span>
-                  {title}
-                </h3>
-                <p>{copy}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="wrap pair product">
-          <div>
-            <h2>
-              The <em>{product.name}</em>
-            </h2>
-            <p>{product.description}</p>
-            <ul>
-              {product.specs.map((spec) => (
-                <li key={spec}>{spec}</li>
-              ))}
-              <li>Delivery across Maharashtra, including Mumbai</li>
-            </ul>
-            <FinishNote product={product} />
-          </div>
-          <Photo {...product.detail} />
-        </section>
-        <section className="ready">
-          <h2>
-            Ready to bring your <em>{product.name}</em> to life?
-          </h2>
-          <p>Upload your favourite design and we'll take it from here.</p>
-          <button className="primary" onClick={() => open("upload")}>
-            <Upload size={18} />
-            Upload my design
-          </button>
-        </section>
-        <section className="wrap faq" id="faq">
-          <h2>
-            Good to <em>know</em>
-          </h2>
-          <div>
-            {[...product.faq, ...sharedFaq].map(([q, a]) => (
-              <details
-                key={q}
-                id={q.startsWith("How much") ? "price" : undefined}
+          </section>
+        )}
+        <How steps={product.steps} />
+        {!custom && (
+          <>
+            <section className="wrap pair product">
+              <div>
+                <h2>
+                  The <em>{product.name}</em>
+                </h2>
+                <p>{product.description}</p>
+                <ul>
+                  {product.specs.map((spec) => (
+                    <li key={spec}>{spec}</li>
+                  ))}
+                  <li>Delivery across Maharashtra, including Mumbai</li>
+                </ul>
+                <FinishNote product={product} />
+              </div>
+              <Photo {...product.detail} />
+            </section>
+            <section className="ready">
+              <h2>
+                Ready to bring your <em>{product.name}</em> to life?
+              </h2>
+              <p>
+                {product.ready ||
+                  "Upload your favourite design and we'll take it from here."}
+              </p>
+              <button
+                className="primary"
+                onClick={() => (design ? open("upload") : start(theme))}
               >
-                <summary>
-                  {q}
-                  <Plus />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
+                {design ? <Upload size={18} /> : null}
+                {design ? "Upload my design" : product.cta}
+              </button>
+            </section>
+          </>
+        )}
+        <Faq items={[...product.faq, ...sharedFaq]} />
+        <section className="wrap shop more">
+          <h2>
+            More from <em>Aayam</em>
+          </h2>
+          <Tiles items={others} />
         </section>
       </main>
-      <footer>
-        <div className="wrap nav">
-          <Logo />
-          <a href={contact(product)}>WhatsApp Aayam ↗</a>
-        </div>
-      </footer>
+      <Footer product={product} />
     </>
+  );
+}
+function FinishNote({ product }) {
+  if (product.discuss)
+    return (
+      <p className="finish">
+        <a href={contact(product)} target="_blank" rel="noreferrer">
+          {product.discuss}
+        </a>
+      </p>
+    );
+  return (
+    <p className="finish">
+      Available in our signature black &amp; white finish. Looking for another
+      colour?{" "}
+      <a
+        target="_blank"
+        rel="noreferrer"
+        href={chat(
+          `Hi Aayam! Could I check colour availability for a ${product.name}?`,
+        )}
+      >
+        Chat with us on WhatsApp
+      </a>{" "}
+      to check availability.
+    </p>
+  );
+}
+// One question of the order form, drawn from the shared catalogue.
+function Field({ field, value, change }) {
+  const { id, type, label, hint, options, empty, min, max, rows = 3 } = field;
+  const props = {
+    value,
+    required: field.required,
+    onChange: (e) => change({ [id]: e.target.value }),
+  };
+  return (
+    <label>
+      {label}
+      {type === "range" && ` · ${value}${field.unit || ""}`}
+      {type === "select" ? (
+        <select {...props}>
+          <option value="">{empty || "Please choose"}</option>
+          {options.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
+        </select>
+      ) : type === "textarea" ? (
+        <textarea {...props} maxLength={max} rows={rows} placeholder={hint} />
+      ) : type === "text" ? (
+        <input {...props} maxLength={max} placeholder={hint} />
+      ) : (
+        <input {...props} type={type} min={min} max={max} />
+      )}
+    </label>
+  );
+}
+function Designs({ product, value, pick }) {
+  return (
+    <div className="designs" role="radiogroup" aria-label="Design">
+      {product.examples.map((t) => (
+        <label key={t.id}>
+          <input
+            type="radio"
+            name="design"
+            checked={value === t.id}
+            onChange={() => pick(t)}
+          />
+          <img src={"/" + t.image + "-small.webp"} alt="" />
+          {t.title}
+        </label>
+      ))}
+    </div>
+  );
+}
+// What the customer asked for, shown inside a saved request.
+function Answers({ s }) {
+  const product = productOf(s),
+    options = s.product_options || {};
+  const chosen = product.examples.find((t) => t.id === options.selected);
+  const rows = [
+    product.flow === "choose" && chosen && ["Design", chosen.title],
+    ...(product.rules?.fields || [])
+      .filter((f) => f.type !== "range" && options[f.id])
+      .map((f) => [f.label.replace(" (optional)", ""), options[f.id]]),
+  ].filter(Boolean);
+  if (!rows.length) return null;
+  return (
+    <dl className="answers">
+      {rows.map(([label, text]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+function Thumb({ s, images }) {
+  const product = productOf(s);
+  const example =
+    product.examples.find((t) => t.id === s.product_options?.selected) ||
+    product.tile;
+  if (s.artwork) return <img src={images[s.artwork]} alt="" />;
+  if (example) return <img src={"/" + example.image + "-small.webp"} alt="" />;
+  return (
+    <span className="thumb">
+      <Lightbulb />
+    </span>
   );
 }
 async function api(path, data, method = "POST") {
@@ -279,7 +499,10 @@ function status(s) {
   if (s.location_at && s.confirmed_at) return "Awaiting advance payment";
   if (s.amount)
     return s.confirmed_at ? "Confirm delivery location" : "Quotation available";
-  return s.review === "Accepted" ? "Artwork accepted" : s.review;
+  if (s.review === "Declined") return "Not possible";
+  if (s.review === "Accepted")
+    return s.artwork ? "Artwork accepted" : "Request accepted";
+  return s.review;
 }
 const money = (n) =>
   "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -287,6 +510,10 @@ function Story({ s, account, revise, success, back }) {
   const total = Math.round((s.amount + s.shipping) * 100),
     advance = Math.ceil(total / 2);
   const [version, setVersion] = useState(null);
+  const product = productOf(s);
+  const chosen = product.examples.find(
+    (t) => t.id === s.product_options?.selected,
+  );
   return (
     <>
       <button className="text" onClick={back}>
@@ -294,16 +521,12 @@ function Story({ s, account, revise, success, back }) {
       </button>
       {success && (
         <p role="status" className="note">
-          Your creation is with us! We'll review your design and get back to you
-          soon.
+          Your creation is with us! We'll review it and get back to you soon.
         </p>
       )}
       <h2>{status(s)}</h2>
       <Summary s={s} />
-      <p>
-        {s.product_options?.colour && s.product_options.colour + " base "}
-        {s.product_options?.notes}
-      </p>
+      <Answers s={s} />
       <small>
         {s.reference} · {s.city}
       </small>
@@ -323,20 +546,28 @@ function Story({ s, account, revise, success, back }) {
                     : s.amount
                       ? "Please confirm your quote and delivery location on WhatsApp."
                       : s.review === "Accepted"
-                        ? "Your artwork is approved. Your quote will appear here."
+                        ? "Your request is approved. Your quote will appear here."
                         : "We’ll check the details and update you here.")}
       </p>
       {!s.cancelled && s.review === "Revision Required" && (
         <button className="primary" onClick={revise}>
-          Upload revised artwork
+          {product.rules?.image === "required" && !product.rules.fields.length
+            ? "Upload revised artwork"
+            : "Update my request"}
         </button>
       )}
-      <img
-        className="preview saved"
-        style={{ objectFit: "contain" }}
-        src={account.images[version || s.artwork]}
-        alt="Submitted artwork"
-      />
+      {(s.artwork || chosen) && (
+        <img
+          className="preview saved"
+          style={{ objectFit: "contain" }}
+          src={
+            s.artwork
+              ? account.images[version || s.artwork]
+              : "/" + chosen.image + "-small.webp"
+          }
+          alt={s.artwork ? "Submitted artwork" : chosen.alt}
+        />
+      )}
       {s.versions.length > 1 && (
         <label>
           Artwork versions
@@ -353,7 +584,7 @@ function Story({ s, account, revise, success, back }) {
         </label>
       )}
       <a
-        href={contact(productOf(s), s)}
+        href={contact(product, s)}
         target="_blank"
         rel="noreferrer"
         className="primary"
@@ -369,7 +600,7 @@ function Story({ s, account, revise, success, back }) {
         <section className="note">
           <h3>Your quote</h3>
           {Object.entries({
-            [productOf(s).name]: s.amount,
+            [product.name]: s.amount,
             Delivery: s.shipping,
             Total: total / 100,
             "50% advance": advance / 100,
@@ -409,41 +640,17 @@ function Story({ s, account, revise, success, back }) {
     </>
   );
 }
-function FinishNote({ product }) {
-  if (product.quantity)
-    return (
-      <p className="finish">
-        <a href={contact(product)} target="_blank" rel="noreferrer">
-          Discuss your cards on WhatsApp
-        </a>
-      </p>
-    );
-  return (
-    <p className="finish">
-      Available in our signature black &amp; white finish. Looking for another
-      colour?{" "}
-      <a
-        target="_blank"
-        rel="noreferrer"
-        href={chat(
-          "Hi Aayam! Could I check colour availability for a Story Circle?",
-        )}
-      >
-        Chat with us on WhatsApp
-      </a>{" "}
-      to check availability.
-    </p>
-  );
-}
 function App() {
   const resolveProduct = () =>
     products.find((p) => p.available && location.hash === "#" + p.slug);
-  const [current, switchTo] = useState(() => resolveProduct() || products[0]);
+  const [current, switchTo] = useState(() => resolveProduct() || null);
   const [drafts, setDrafts] = useState({});
   useEffect(() => {
     function navigate() {
-      const next = resolveProduct() || (!location.hash ? products[0] : null);
-      if (next) {
+      // No product in the address means the catalogue. Links to a section of
+      // the open page, such as #faq, leave the page as it is.
+      const next = resolveProduct() || (location.hash ? undefined : null);
+      if (next !== undefined) {
         if (!lock.current) {
           go("");
           revise("");
@@ -456,6 +663,11 @@ function App() {
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
+  useEffect(() => {
+    document.title = current
+      ? current.name + " · Aayam"
+      : "Aayam · Personalised 3D printed gifts, lamps and cards";
+  }, [current]);
   const [mode, setMode] = useState(""),
     [error, err] = useState(""),
     [busy, wait] = useState(false);
@@ -498,25 +710,44 @@ function App() {
   const dialog = useRef(),
     lock = useRef(false);
   const story = account?.stories.find((s) => s.id === active);
-  const [dialogProduct, setDialogProduct] = useState(current);
-  const product = revision ? productOf(story) : mode ? dialogProduct : current;
+  const [dialogProduct, setDialogProduct] = useState(current || products[0]);
+  const product = revision
+    ? productOf(story)
+    : mode
+      ? dialogProduct
+      : current || products[0];
   const key = revision || product.id;
-  const {
-    index = 0,
-    selected,
-    file,
-    city = "",
-    quantity = "1",
-    colour = "",
-    notes = "",
-    scale = 100,
-  } = drafts[key] || {};
+  const draft = drafts[key] || {};
+  const { selected, file, city = "" } = draft;
+  const rules = product.rules || { image: "optional", fields: [] };
+  const before = revision ? story?.product_options : null;
+  // The answer typed now, the answer sent before, or the starting value.
+  const answer = (id) =>
+    id === "selected"
+      ? (selected?.id ?? before?.selected ?? "")
+      : (draft[id] ??
+        before?.[id] ??
+        rules.fields.find((f) => f.id === id)?.start ??
+        "");
+  const missing =
+    readOptions(product.id, answer).error ||
+    (rules.image === "required" &&
+      !file &&
+      !(revision && rules.fields.length) &&
+      "Please add your picture.") ||
+    (!revision && !city && "Please select your district.") ||
+    (revision && !draft.key && "Make your changes, then submit.");
+  // Every change gets a new key, so a retry of the same answers is saved once
+  // and changed answers are never mistaken for a retry.
   function change(patch) {
-    setDrafts((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }));
+    setDrafts((prev) => ({
+      ...prev,
+      [key]: { ...prev[key], ...patch, key: crypto.randomUUID() },
+    }));
   }
   const pick = (file) => change({ file });
   function go(next) {
-    if (!mode && next) setDialogProduct(current);
+    if (!mode && next) setDialogProduct(current || products[0]);
     err("");
     setMode(next);
     show(false);
@@ -614,14 +845,15 @@ function App() {
   }
   async function submit() {
     const form = new FormData();
+    if (file) form.set("file", file.blob);
     Object.entries({
-      file: file.blob,
       city,
-      key: file.key,
+      key: draft.key,
       theme: selected?.storageId || "",
       product: product.id,
-      selected: selected?.id || "",
-      ...(product.quantity ? { quantity, colour, notes, scale } : {}),
+      selected: answer("selected"),
+      ...Object.fromEntries(rules.fields.map((f) => [f.id, answer(f.id)])),
+      answers: "1",
       revision,
     }).forEach(([k, v]) => form.set(k, v));
     const result = await api("submit", form);
@@ -641,7 +873,7 @@ function App() {
   function close() {
     if (!busy) {
       if (revision) {
-        pick(null);
+        setDrafts((prev) => ({ ...prev, [key]: undefined }));
         revise("");
       }
       go("");
@@ -650,14 +882,23 @@ function App() {
   const register = mode === "register";
   return (
     <>
-      <Home
-        open={open}
-        index={drafts[current.id]?.index || 0}
-        product={current}
-        choose={(index) => change({ index })}
-        create={create}
-        returning={returning}
-      />
+      {current ? (
+        <ProductPage
+          key={current.id}
+          open={open}
+          index={drafts[current.id]?.index || 0}
+          product={current}
+          choose={(index) => change({ index })}
+          start={(theme) => {
+            if (current.flow === "design") return create(theme);
+            if (current.flow === "choose") change({ selected: theme });
+            open("upload");
+          }}
+          returning={returning}
+        />
+      ) : (
+        <Home open={open} />
+      )}
       <dialog
         className={["ready", "manual"].includes(mode) ? "sheet" : ""}
         ref={dialog}
@@ -691,11 +932,7 @@ function App() {
                   <ol>
                     <li>Open ChatGPT.</li>
                     <li>Paste the copied prompt and send it.</li>
-                    <li>
-                      {product.quantity
-                        ? "Describe your brand and create your card."
-                        : "Tell ChatGPT your story and create your design."}
-                    </li>
+                    <li>{product.sheet}</li>
                   </ol>
                 </>
               ) : (
@@ -746,119 +983,111 @@ function App() {
           )}
           {mode === "upload" && (
             <>
-              <h2>{revision ? "Revise your design" : "Share your design"}</h2>
+              <h2>
+                {revision
+                  ? rules.fields.length
+                    ? "Update your request"
+                    : "Revise your design"
+                  : product.ask || "Share your design"}
+              </h2>
               <p>{revision ? story?.reason : product.upload}</p>
+              {product.flow === "choose" && (
+                <Designs
+                  product={product}
+                  value={answer("selected")}
+                  pick={(theme) => change({ selected: theme })}
+                />
+              )}
               {file && (
                 <>
-                  <div className={"art " + product.preview}>
+                  <div
+                    className={["art", product.preview]
+                      .concat(
+                        product.preview === "panel"
+                          ? [answer("shape"), answer("colour")]
+                          : [],
+                      )
+                      .join(" ")}
+                  >
                     <img
                       style={{
                         transform:
-                          "scale(" +
-                          (revision
-                            ? story?.product_options?.scale || 100
-                            : scale) /
-                            100 +
-                          ")",
+                          "scale(" + (answer("scale") || 100) / 100 + ")",
                       }}
                       className="preview"
                       src={preview || undefined}
                       alt="Your artwork preview"
                     />
                   </div>
-                  {product.quantity && !revision && (
-                    <label>
-                      Artwork fit · {scale}%
-                      <input
-                        type="range"
-                        min="60"
-                        max="100"
-                        value={scale}
-                        onChange={(e) =>
-                          change({ scale: Number(e.target.value) })
-                        }
+                  {rules.fields
+                    .filter((f) => f.type === "range")
+                    .map((f) => (
+                      <Field
+                        key={f.id}
+                        field={f}
+                        value={answer(f.id)}
+                        change={change}
                       />
-                    </label>
-                  )}
+                    ))}
                   <button className="text" onClick={() => pick(null)}>
                     Remove image
                   </button>
                 </>
               )}
-              <label className="drop">
-                <ImageUp />
-                {file ? "Replace image" : "Choose or drop artwork"}
-                <small>PNG, JPEG or WebP · up to 4 MB</small>
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) => {
-                    const blob = e.target.files[0];
-                    e.target.value = "";
-                    if (blob)
-                      run(async () => {
-                        if (
-                          blob.size > 4194304 ||
-                          !["image/png", "image/jpeg", "image/webp"].includes(
-                            blob.type,
+              {rules.image !== "none" && (
+                <label className="drop">
+                  <ImageUp />
+                  {file
+                    ? "Replace image"
+                    : product.flow === "photo"
+                      ? "Choose or drop your photo"
+                      : rules.image === "optional"
+                        ? "Add a picture (optional)"
+                        : "Choose or drop artwork"}
+                  <small>PNG, JPEG or WebP · up to 4 MB</small>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(e) => {
+                      const blob = e.target.files[0];
+                      e.target.value = "";
+                      if (blob)
+                        run(async () => {
+                          if (
+                            blob.size > 4194304 ||
+                            !["image/png", "image/jpeg", "image/webp"].includes(
+                              blob.type,
+                            )
                           )
-                        )
-                          throw Error("Choose a PNG, JPEG or WebP up to 4 MB.");
-                        const image = await createImageBitmap(blob).catch(
-                          () => null,
-                        );
-                        if (!image)
-                          throw Error(
-                            "This image could not be read. Try another file.",
+                            throw Error(
+                              "Choose a PNG, JPEG or WebP up to 4 MB.",
+                            );
+                          const image = await createImageBitmap(blob).catch(
+                            () => null,
                           );
-                        image.close();
-                        pick({ blob, key: crypto.randomUUID() });
-                        track("preview");
-                      });
-                  }}
-                />
-              </label>
-              <small>
-                Your design will be reviewed for printability before production.
-              </small>
-              {product.quantity && !revision && (
-                <>
-                  <label>
-                    Quantity
-                    <input
-                      type="number"
-                      min="1"
-                      required
-                      value={quantity}
-                      onChange={(e) => change({ quantity: e.target.value })}
-                    />
-                  </label>
-                  <label>
-                    Preferred base colour
-                    <select
-                      value={colour}
-                      onChange={(e) => change({ colour: e.target.value })}
-                    >
-                      <option value="">As designed</option>
-                      <option>Black</option>
-                      <option>White</option>
-                    </select>
-                  </label>
-                  <label>
-                    Additional requirements (optional)
-                    <textarea
-                      maxLength={600}
-                      rows={3}
-                      value={notes}
-                      onChange={(e) => change({ notes: e.target.value })}
-                    />
-                  </label>
-                  <small>
-                    For a separate logo, send it on WhatsApp with your request
-                    ID.
-                  </small>
-                </>
+                          if (!image)
+                            throw Error(
+                              "This image could not be read. Try another file.",
+                            );
+                          image.close();
+                          pick({ blob });
+                          track("preview");
+                        });
+                    }}
+                  />
+                </label>
               )}
+              <small>We check every request by hand before we print.</small>
+              {rules.fields
+                .filter((f) => f.type !== "range")
+                .map((f) => (
+                  <Field
+                    key={f.id}
+                    field={f}
+                    value={answer(f.id)}
+                    change={change}
+                  />
+                ))}
               {!revision && (
                 <label>
                   Delivery district · Maharashtra
@@ -874,28 +1103,26 @@ function App() {
                 </label>
               )}
               <p>
-                {product.price} · No payment now. We’ll save your artwork
+                {product.price} · No payment now. We’ll save your request
                 privately with your account.
               </p>
               <button
                 className="primary"
-                disabled={
-                  !file ||
-                  (!revision &&
-                    (!city ||
-                      (product.quantity &&
-                        (!Number.isSafeInteger(+quantity) || +quantity < 1))))
-                }
+                disabled={Boolean(missing)}
                 onClick={() => run(startSubmission)}
               >
-                Submit {revision ? "revision" : "for a quote"} <ArrowRight />
+                {revision
+                  ? "Submit revision"
+                  : product.submit || "Submit for a quote"}{" "}
+                <ArrowRight />
               </button>
+              {missing && <small aria-live="polite">{missing}</small>}
               <FinishNote product={product} />
               {revision && (
                 <button
                   className="text"
                   onClick={() => {
-                    pick(null);
+                    setDrafts((prev) => ({ ...prev, [key]: undefined }));
                     revise("");
                     go("detail");
                   }}
@@ -923,7 +1150,7 @@ function App() {
               <h2>{register ? "Create your account" : "Welcome back"}</h2>
               <p>
                 {resume
-                  ? `Your ${product.name} artwork is ready. Sign in to submit it and track the quote.`
+                  ? `Your ${product.name} ${rules.image === "required" ? "artwork" : "request"} is ready. Sign in to submit it and track the quote.`
                   : "Sign in to view My Creations."}
               </p>
               <label>
@@ -988,7 +1215,7 @@ function App() {
             <>
               <h2>Your creation is with us!</h2>
               <p>
-                We’ve saved your artwork. We’ll review it and get back to you
+                We’ve saved your request. We’ll review it and get back to you
                 soon.
               </p>
               {!busy && (
@@ -1065,7 +1292,10 @@ function App() {
                 {Object.entries({
                   Creations: account.stories.length,
                   Active: account.stories.filter(
-                    (s) => !s.cancelled && s.delivery !== "Delivered",
+                    (s) =>
+                      !s.cancelled &&
+                      s.review !== "Declined" &&
+                      s.delivery !== "Delivered",
                   ).length,
                   Completed: account.stories.filter(
                     (s) => s.delivery === "Delivered",
@@ -1088,9 +1318,7 @@ function App() {
                 </button>
               </div>
               {!account.stories.length && (
-                <p>
-                  Start with a memory, a passion or your professional identity.
-                </p>
+                <p>Nothing here yet. Choose a product or tell us your idea.</p>
               )}
               {account.stories.map((s) => (
                 <button
@@ -1102,7 +1330,7 @@ function App() {
                     go("detail");
                   }}
                 >
-                  <img src={account.images[s.artwork]} alt="" />
+                  <Thumb s={s} images={account.images} />
                   <span>
                     {status(s)}
                     <Summary s={s} />
@@ -1110,7 +1338,7 @@ function App() {
                       <small>Quote {money(s.amount + s.shipping)}</small>
                     )}
                     <small>{s.reference}</small>
-                    <small>{s.payment}</small>
+                    {s.review !== "Declined" && <small>{s.payment}</small>}
                   </span>
                   <ArrowRight />
                 </button>
@@ -1120,7 +1348,8 @@ function App() {
                 onClick={() => {
                   revise("");
                   go("");
-                  document.getElementById("products").scrollIntoView();
+                  location.hash = "";
+                  window.scrollTo(0, 0);
                 }}
               >
                 {account.stories.length

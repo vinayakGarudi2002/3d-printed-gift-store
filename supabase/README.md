@@ -11,6 +11,10 @@ from public.requests r join public.profiles p on p.id=r.user_id order by created
 update public.requests set review='Under Review' where reference='K-EXAMPLE' returning *;
 -- If revision is needed, wait for resubmission on the same request.
 update public.requests set review='Revision Required',reason='Please increase the lettering size.' where reference='K-EXAMPLE' returning *;
+-- If we cannot make it. The customer sees "Not possible" and the reason.
+update public.requests set review='Declined',reason='The letters would be too thin to print at this size.' where reference='K-EXAMPLE' returning *;
+-- Changed your mind after declining
+update public.requests set review='Under Review',reason=null where reference='K-EXAMPLE' returning *;
 -- After review
 update public.requests set review='Accepted' where reference='K-EXAMPLE' returning *;
 update public.requests set amount=600, shipping=60 where reference='K-EXAMPLE' returning *;
@@ -30,4 +34,4 @@ update public.requests set delivery='Delivered' where reference='K-EXAMPLE' retu
 update public.requests set cancelled='Cancelled at your request.' where reference='K-EXAMPLE' returning *;
 ```
 
-Use Storage → designs → storage_path to download privately. Prior files use the same folder and each versions entry’s id. Only customer-safe language belongs in reasons and history. The confirmed price locks, with 50% of total rounded up to the next paise due as advance. The portal refreshes on focus, once per minute while visible and on manual refresh.
+What the customer asked for is in product_type and product_options. A request can have no picture, then artwork is empty. Use Storage → designs → storage_path to download privately. Prior files use the same folder and each versions entry’s id. Only customer-safe language belongs in reasons and history. The confirmed price locks, with 50% of total rounded up to the next paise due as advance. The portal refreshes on focus, once per minute while visible and on manual refresh.

@@ -73,14 +73,14 @@ export function Circle({ index, choose, themes, name }) {
       <div className="dots">
         <button
           className="prev"
-          aria-label="Previous story"
+          aria-label="Previous example"
           onClick={() => move(index - 1)}
         >
           <ArrowLeft />
         </button>
         <button
           className="next"
-          aria-label="Next story"
+          aria-label="Next example"
           onClick={() => move(index + 1)}
         >
           <ArrowRight />

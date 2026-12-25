@@ -8,7 +8,7 @@ test("private story journey", async ({ page: p }) => {
   test.setTimeout(140000);
   const phone = process.env.KISSA_TEST_MOBILE,
     password = randomUUID();
-  await p.goto("/");
+  await p.goto("/#circle");
   const dialog = p.locator("dialog");
   p.on("pageerror", (e) => console.log(e.message));
   p.on("response", async (r) => {
@@ -100,7 +100,7 @@ test("signed-out mobile upload keeps artwork through sign-in", async ({
   await page.route("**/api/stories", (route) =>
     route.fulfill({ json: { name: "Kissa Test", stories: [], images: {} } }),
   );
-  await page.goto("/");
+  await page.goto("/#circle");
   await page.getByText("Upload here").click();
   await page.locator("input[type=file]").setInputFiles("public/world.webp");
   await page.locator("select").selectOption("Amravati");

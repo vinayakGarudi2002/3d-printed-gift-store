@@ -33,7 +33,7 @@ test("card examples, direct link, history, isolated drafts and quote", async ({
   await page.getByLabel("Preferred base colour").selectOption("Black");
   await page.getByLabel("Additional requirements").fill("Team cards");
   await page.getByLabel("Close", { exact: true }).click();
-  await page.getByText("Story Circles", { exact: true }).click();
+  await page.goto("/#circle");
   await expect(page.locator(".cost")).toContainText("799");
   await upload.click();
   await expect(page.locator(".preview")).toHaveCount(0);
