@@ -26,7 +26,6 @@ test("private story journey", async ({ page: p }) => {
   }
   await p.getByText("Upload here").click();
   await p.locator("[type=file]").setInputFiles("public/world.webp");
-  await p.locator("select").selectOption("Mumbai");
   await p.getByText("Submit for a quote").click();
   await credentials();
   await expect(dialog).toContainText("Your creation is with us", {
@@ -57,7 +56,6 @@ test("private story journey", async ({ page: p }) => {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.getByText("Upload here").click();
   await p.locator("[type=file]").setInputFiles("public/world.webp");
-  await p.locator("select").selectOption("Mumbai");
 
   // Lose the browser response after the server saves the first attempt.
   await p.evaluate(() => {
@@ -103,7 +101,7 @@ test("signed-out mobile upload keeps artwork through sign-in", async ({
   await page.goto("/#circle");
   await page.getByText("Upload here").click();
   await page.locator("input[type=file]").setInputFiles("public/world.webp");
-  await page.locator("select").selectOption("Amravati");
+  await expect(page.locator("dialog select")).toHaveCount(0);
   await page.getByText("Submit for a quote").click();
   await expect(
     page.getByRole("heading", { name: "Create your account" }),
@@ -119,5 +117,4 @@ test("signed-out mobile upload keeps artwork through sign-in", async ({
   await expect(page.getByText("Your creation is with us!")).toBeVisible();
   expect(uploads).toHaveLength(1);
   expect(uploads[0]).toContain('filename="world.webp"');
-  expect(uploads[0]).toContain("Amravati");
 });

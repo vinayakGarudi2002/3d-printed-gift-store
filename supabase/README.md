@@ -18,9 +18,10 @@ update public.requests set review='Under Review',reason=null where reference='K-
 -- After review
 update public.requests set review='Accepted' where reference='K-EXAMPLE' returning *;
 update public.requests set amount=600, shipping=60 where reference='K-EXAMPLE' returning *;
--- After WhatsApp confirmation, check district and exact address
+-- After WhatsApp confirmation of the quote, district and exact address
 update public.requests set confirmed_at=now() where reference='K-EXAMPLE' returning *;
-update public.requests set location_at=now() where reference='K-EXAMPLE' returning *;
+-- Save the agreed Maharashtra district. The customer does not pick one online.
+update public.requests set city='Pune',location_at=now() where reference='K-EXAMPLE' returning *;
 -- Only after checking receipt of the advance in your bank account
 update public.requests set advance_at=now() where reference='K-EXAMPLE' returning *;
 update public.requests set production='Processing' where reference='K-EXAMPLE' returning *;

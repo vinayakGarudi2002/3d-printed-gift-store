@@ -29,7 +29,6 @@ test("card examples, direct link, history, isolated drafts and quote", async ({
     .locator("input[type=file]")
     .setInputFiles("public/card-forma-small.webp");
   await page.getByLabel("Quantity").fill("12");
-  await page.getByLabel("Delivery district").selectOption("Mumbai");
   await page.getByLabel("Preferred base colour").selectOption("Black");
   await page.getByLabel("Additional requirements").fill("Team cards");
   await page.getByLabel("Close", { exact: true }).click();
@@ -93,7 +92,7 @@ test("card examples, direct link, history, isolated drafts and quote", async ({
   );
   for (const part of ["Business Cards", "TEST-1", "Quantity: 12"])
     expect(link).toContain(part);
-  for (const part of ["BUSINESS_CARD", "Team cards", "Mumbai", "Black"])
+  for (const part of ["BUSINESS_CARD", "Team cards", "Black"])
     expect(data).toContain(part);
   await page.getByText("Wait for an update").click();
   await expect(page.locator(".entry").last()).toContainText("Story Circle");

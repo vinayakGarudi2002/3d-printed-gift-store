@@ -3,6 +3,8 @@
 // To add a product: add its rules here, then its words and pictures in
 // src/products.js. No database change is needed. See README.md.
 
+export const OWN_DESIGN = "own";
+
 // Add a colour here once it is in stock.
 export const colours = ["Black", "White"];
 
@@ -29,7 +31,8 @@ const choice = (id, label, options, more) => ({
   ...more,
 });
 
-// image: "required", "optional" or "none".
+// image: "required", "optional" or "own", needed only for the customer's own
+// design, chosen as OWN_DESIGN instead of one of ours.
 // designs: allowed example ids. designRequired: the customer must pick one.
 export const catalogue = {
   STORY_CIRCLE: {
@@ -59,8 +62,8 @@ export const catalogue = {
     ],
   },
   SHOJI_LAMP: {
-    image: "none",
-    designs: ["wave", "blossom", "mountain"],
+    image: "own",
+    designs: ["wave", "blossom", "mountain", OWN_DESIGN],
     designRequired: true,
     fields: [
       choice("size", "Size", ["Small", "Standard"], { required: true }),
@@ -115,6 +118,14 @@ export const catalogue = {
 
 export const rulesFor = (id) =>
   Object.hasOwn(catalogue, id) ? catalogue[id] : undefined;
+
+// Whether this order needs a picture: "required", "optional" or "none".
+export const pictureFor = (rules, selected) =>
+  rules.image !== "own"
+    ? rules.image
+    : selected === OWN_DESIGN
+      ? "required"
+      : "none";
 
 // Reads and checks the answers. get(name) returns the raw value.
 // Returns { options } when everything is fine, or { error } for the customer.

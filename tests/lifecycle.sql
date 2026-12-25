@@ -1,4 +1,4 @@
--- Use only in a disposable database with schema.sql, phase2.sql, products.sql and catalogue.sql loaded.
+-- Use only in a disposable database with schema.sql, phase2.sql, products.sql, catalogue.sql and location.sql loaded.
 begin;
 do $$
 declare uid uuid:=gen_random_uuid(); cid uuid:=gen_random_uuid(); rid uuid:=gen_random_uuid(); lid uuid:=gen_random_uuid();
@@ -28,7 +28,7 @@ begin
  update public.requests set delivery='Delivered' where id=rid;
  if not exists(select from public.requests where id=rid and payment='Fully Paid' and jsonb_array_length(versions)=2 and jsonb_array_length(history)=13) then raise exception 'Missing history'; end if;
  -- A product without a picture: details can be revised, then declined and reopened.
- insert into public.requests(id,user_id,client_id,city,product_type,product_options) values(lid,uid,lid,'Pune','SHOJI_LAMP','{"selected":"wave"}');
+ insert into public.requests(id,user_id,client_id,product_type,product_options) values(lid,uid,lid,'SHOJI_LAMP','{"selected":"wave"}');
  update public.requests set review='Revision Required',reason='Pick a size' where id=lid;
  begin
   update public.requests set review='Awaiting Review',reason=null where id=lid;
@@ -46,6 +46,12 @@ begin
  exception when raise_exception or check_violation then null; end;
  update public.requests set review='Under Review',reason=null where id=lid;
  update public.requests set review='Accepted',amount=250 where id=lid;
- if not exists(select from public.requests where id=lid and artwork is null and versions='[]' and history->0->>'text' like 'Request submitted%' and jsonb_array_length(history)=6) then raise exception 'Lamp history'; end if;
+ update public.requests set confirmed_at=now() where id=lid;
+ begin
+  update public.requests set location_at=now() where id=lid;
+  raise exception 'Expected rejection' using errcode='XX000';
+ exception when raise_exception or check_violation then null; end;
+ update public.requests set city='Pune',location_at=now() where id=lid;
+ if not exists(select from public.requests where id=lid and history->-1->>'text' like 'Pune%' and artwork is null and versions='[]' and history->0->>'text' like 'Request submitted%' and jsonb_array_length(history)=8) then raise exception 'Lamp history'; end if;
 end $$;
 rollback;

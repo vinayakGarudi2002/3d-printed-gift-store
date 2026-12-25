@@ -1362,7 +1362,7 @@ main .ideas h2 {
 }
 .designs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin: 16px 0;
 }
@@ -1384,11 +1384,11 @@ main .ideas h2 {
   margin: 0;
   cursor: pointer;
 }
-.designs input:checked + img {
+.designs input:checked + * {
   outline: 3px solid var(--rust);
   outline-offset: 2px;
 }
-.designs input:focus-visible + img {
+.designs input:focus-visible + * {
   outline: 3px solid #086773;
   outline-offset: 4px;
 }
@@ -1471,5 +1471,29 @@ main .ideas h2 {
   .ideas {
     max-width: none;
     margin-block: 6px 20px;
+  }
+}
+.ownDesign {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  background: #f6eee1;
+  border: 1px dashed var(--rust);
+  color: var(--rust);
+}
+.invitation .second {
+  display: flex;
+  margin-top: 14px;
+}
+@media (max-width: 820px) {
+  .invitation .second {
+    width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  .designs {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

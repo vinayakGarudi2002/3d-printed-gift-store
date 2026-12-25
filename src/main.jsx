@@ -16,7 +16,6 @@ import {
   ArrowLeft,
   RefreshCw,
 } from "lucide-react";
-import { cities } from "../server/cities.js";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -30,7 +29,10 @@ import {
   sharedFaq,
   homeSteps,
 } from "./products.js";
-import { readOptions } from "../supabase/functions/_shared/catalogue.js";
+import {
+  pictureFor,
+  readOptions,
+} from "../supabase/functions/_shared/catalogue.js";
 const businessNumber = (
   import.meta.env.VITE_BUSINESS_WHATSAPP || "918097015765"
 )
@@ -201,10 +203,20 @@ function Home({ open }) {
     </>
   );
 }
-function ProductPage({ product, open, index, choose, start, returning }) {
+function ProductPage({
+  product,
+  open,
+  index,
+  choose,
+  create,
+  order,
+  returning,
+}) {
   const theme = product.examples[index];
-  const design = product.flow === "design";
+  // Products that start with a prompt. The others start with a form.
+  const design = ["design", "choose"].includes(product.flow);
   const custom = product.flow === "custom";
+  const upload = () => (product.own ? order(product.own) : open("upload"));
   const others = listed.filter((p) => p !== product);
   return (
     <>
@@ -244,17 +256,33 @@ function ProductPage({ product, open, index, choose, start, returning }) {
                 <blockquote>“{theme.story}”</blockquote>
               </div>
             )}
-            <button className="primary" onClick={() => start(theme)}>
+            <button
+              className="primary"
+              onClick={() => (design ? create(theme) : upload())}
+            >
               {product.cta} {design ? <Copy size={18} /> : <ArrowRight />}
             </button>
             <small>{product.helper}</small>
+            {product.asIs && (
+              <button className="outline second" onClick={() => order(theme)}>
+                {product.asIs}
+              </button>
+            )}
+            {product.make && (
+              <button
+                className="outline second"
+                onClick={() => create(theme || product.freestyle)}
+              >
+                {product.make} <Copy size={16} />
+              </button>
+            )}
             <p className="cost">{product.price}</p>
             {design && (
               <div className="have">
                 Already have a design?{" "}
                 <button
                   className={returning ? "outline" : "text"}
-                  onClick={() => open("upload")}
+                  onClick={upload}
                 >
                   Upload here <Upload size={16} />
                 </button>
@@ -278,7 +306,7 @@ function ProductPage({ product, open, index, choose, start, returning }) {
                 {design ? (
                   <button
                     className="outline"
-                    onClick={() => start(product.freestyle)}
+                    onClick={() => create(product.freestyle)}
                   >
                     Create from scratch <Copy size={16} />
                   </button>
@@ -318,10 +346,7 @@ function ProductPage({ product, open, index, choose, start, returning }) {
                 {product.ready ||
                   "Upload your favourite design and we'll take it from here."}
               </p>
-              <button
-                className="primary"
-                onClick={() => (design ? open("upload") : start(theme))}
-              >
+              <button className="primary" onClick={upload}>
                 {design ? <Upload size={18} /> : null}
                 {design ? "Upload my design" : product.cta}
               </button>
@@ -410,6 +435,20 @@ function Designs({ product, value, pick }) {
           {t.title}
         </label>
       ))}
+      {product.own && (
+        <label>
+          <input
+            type="radio"
+            name="design"
+            checked={value === product.own.id}
+            onChange={() => pick(product.own)}
+          />
+          <span className="ownDesign">
+            <ImageUp size={30} />
+          </span>
+          {product.own.title}
+        </label>
+      )}
     </div>
   );
 }
@@ -419,7 +458,7 @@ function Answers({ s }) {
     options = s.product_options || {};
   const chosen = product.examples.find((t) => t.id === options.selected);
   const rows = [
-    product.flow === "choose" && chosen && ["Design", chosen.title],
+    product.flow === "choose" && ["Design", (chosen || product.own).title],
     ...(product.rules?.fields || [])
       .filter((f) => f.type !== "range" && options[f.id])
       .map((f) => [f.label.replace(" (optional)", ""), options[f.id]]),
@@ -436,12 +475,19 @@ function Answers({ s }) {
     </dl>
   );
 }
+// The customer's picture, unless they ordered one of our designs.
+const sentPicture = (s) =>
+  s.artwork &&
+  !(
+    productOf(s).flow === "choose" &&
+    productOf(s).examples.some((t) => t.id === s.product_options?.selected)
+  );
 function Thumb({ s, images }) {
   const product = productOf(s);
   const example =
     product.examples.find((t) => t.id === s.product_options?.selected) ||
     product.tile;
-  if (s.artwork) return <img src={images[s.artwork]} alt="" />;
+  if (sentPicture(s)) return <img src={images[s.artwork]} alt="" />;
   if (example) return <img src={"/" + example.image + "-small.webp"} alt="" />;
   return (
     <span className="thumb">
@@ -527,9 +573,7 @@ function Story({ s, account, revise, success, back }) {
       <h2>{status(s)}</h2>
       <Summary s={s} />
       <Answers s={s} />
-      <small>
-        {s.reference} · {s.city}
-      </small>
+      <small>{[s.reference, s.city].filter(Boolean).join(" · ")}</small>
       <p>
         {s.cancelled ||
           s.reason ||
@@ -556,16 +600,16 @@ function Story({ s, account, revise, success, back }) {
             : "Update my request"}
         </button>
       )}
-      {(s.artwork || chosen) && (
+      {(sentPicture(s) || chosen) && (
         <img
           className="preview saved"
           style={{ objectFit: "contain" }}
           src={
-            s.artwork
+            sentPicture(s)
               ? account.images[version || s.artwork]
               : "/" + chosen.image + "-small.webp"
           }
-          alt={s.artwork ? "Submitted artwork" : chosen.alt}
+          alt={sentPicture(s) ? "Submitted artwork" : chosen.alt}
         />
       )}
       {s.versions.length > 1 && (
@@ -688,7 +732,12 @@ function App() {
     if (lock.current) return;
     lock.current = true;
     try {
-      change({ selected: theme });
+      // Our example is only a starting point here. The order is for the picture
+      // the customer makes and uploads.
+      change({
+        inspiration: theme,
+        selected: product.flow === "design" ? theme : product.own,
+      });
       const ok = await copyText(product.prompt(theme));
       repeated(ok && (mode === "ready" || mode === "manual"));
       go(ok ? "ready" : "manual");
@@ -718,7 +767,7 @@ function App() {
       : current || products[0];
   const key = revision || product.id;
   const draft = drafts[key] || {};
-  const { selected, file, city = "" } = draft;
+  const { selected, file, inspiration } = draft;
   const rules = product.rules || { image: "optional", fields: [] };
   const before = revision ? story?.product_options : null;
   // The answer typed now, the answer sent before, or the starting value.
@@ -729,13 +778,13 @@ function App() {
         before?.[id] ??
         rules.fields.find((f) => f.id === id)?.start ??
         "");
+  const picture = pictureFor(rules, answer("selected"));
   const missing =
     readOptions(product.id, answer).error ||
-    (rules.image === "required" &&
+    (picture === "required" &&
       !file &&
-      !(revision && rules.fields.length) &&
+      !(revision && story?.artwork && rules.fields.length) &&
       "Please add your picture.") ||
-    (!revision && !city && "Please select your district.") ||
     (revision && !draft.key && "Make your changes, then submit.");
   // Every change gets a new key, so a retry of the same answers is saved once
   // and changed answers are never mistaken for a retry.
@@ -845,9 +894,8 @@ function App() {
   }
   async function submit() {
     const form = new FormData();
-    if (file) form.set("file", file.blob);
+    if (file && picture !== "none") form.set("file", file.blob);
     Object.entries({
-      city,
       key: draft.key,
       theme: selected?.storageId || "",
       product: product.id,
@@ -889,9 +937,9 @@ function App() {
           index={drafts[current.id]?.index || 0}
           product={current}
           choose={(index) => change({ index })}
-          start={(theme) => {
-            if (current.flow === "design") return create(theme);
-            if (current.flow === "choose") change({ selected: theme });
+          create={create}
+          order={(theme) => {
+            change({ selected: theme });
             open("upload");
           }}
           returning={returning}
@@ -947,7 +995,7 @@ function App() {
                     readOnly
                     rows={6}
                     onFocus={(e) => e.target.select()}
-                    value={product.prompt(selected || product.freestyle)}
+                    value={product.prompt(inspiration || product.freestyle)}
                   />
                   <button
                     className="text"
@@ -972,7 +1020,9 @@ function App() {
                 <button className="text" onClick={() => go("upload")}>
                   Upload my design
                 </button>
-                <button onClick={() => create(selected || product.freestyle)}>
+                <button
+                  onClick={() => create(inspiration || product.freestyle)}
+                >
                   <Copy size={16} />{" "}
                   <span aria-live="polite">
                     {repeat ? "Copied again" : "Copy again"}
@@ -998,7 +1048,7 @@ function App() {
                   pick={(theme) => change({ selected: theme })}
                 />
               )}
-              {file && (
+              {file && picture !== "none" && (
                 <>
                   <div
                     className={["art", product.preview]
@@ -1034,14 +1084,14 @@ function App() {
                   </button>
                 </>
               )}
-              {rules.image !== "none" && (
+              {picture !== "none" && (
                 <label className="drop">
                   <ImageUp />
                   {file
                     ? "Replace image"
                     : product.flow === "photo"
                       ? "Choose or drop your photo"
-                      : rules.image === "optional"
+                      : picture === "optional"
                         ? "Add a picture (optional)"
                         : "Choose or drop artwork"}
                   <small>PNG, JPEG or WebP · up to 4 MB</small>
@@ -1088,23 +1138,10 @@ function App() {
                     change={change}
                   />
                 ))}
-              {!revision && (
-                <label>
-                  Delivery district · Maharashtra
-                  <select
-                    value={city}
-                    onChange={(e) => change({ city: e.target.value })}
-                  >
-                    <option value="">Select your district</option>
-                    {cities.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
               <p>
                 {product.price} · No payment now. We’ll save your request
-                privately with your account.
+                privately with your account. We deliver within Maharashtra and
+                agree the address with you on WhatsApp.
               </p>
               <button
                 className="primary"
@@ -1150,7 +1187,7 @@ function App() {
               <h2>{register ? "Create your account" : "Welcome back"}</h2>
               <p>
                 {resume
-                  ? `Your ${product.name} ${rules.image === "required" ? "artwork" : "request"} is ready. Sign in to submit it and track the quote.`
+                  ? `Your ${product.name} ${picture === "required" ? "artwork" : "request"} is ready. Sign in to submit it and track the quote.`
                   : "Sign in to view My Creations."}
               </p>
               <label>

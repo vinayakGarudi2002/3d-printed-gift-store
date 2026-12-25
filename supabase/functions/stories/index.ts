@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
-import { readOptions, rulesFor } from "../_shared/catalogue.js";
+import { pictureFor, readOptions, rulesFor } from "../_shared/catalogue.js";
 const options = {
   auth: {
     persistSession: false,
@@ -133,7 +133,8 @@ async function store(file: File, path: string) {
 async function submit(req: Request, user_id: string) {
   await limit("submit:" + user_id, 20);
   const form = await req.formData();
-  const city = String(form.get("city")),
+  // The district is agreed on WhatsApp. Older open pages may still send one.
+  const city = String(form.get("city") || "") || null,
     theme = String(form.get("theme") || "") || null,
     client_id = String(form.get("key")),
     revision = String(form.get("revision") || "");
@@ -143,7 +144,9 @@ async function submit(req: Request, user_id: string) {
     check(
       await db
         .from("requests")
-        .select("id,review,versions,cancelled,product_type,submission")
+        .select(
+          "id,review,versions,cancelled,product_type,product_options,artwork,submission",
+        )
         .eq("user_id", user_id)
         .eq(revision ? "id" : "client_id", revision || client_id)
         .maybeSingle(),
@@ -173,12 +176,16 @@ async function submit(req: Request, user_id: string) {
     fail("Choose a valid theme.");
   const sent = form.get("file");
   const file = sent instanceof File && sent.size > 0 ? sent : null;
-  if (file && rules.image === "none")
-    fail("This product does not need a picture.");
+  const picture = pictureFor(
+    rules,
+    product_options?.selected ?? story?.product_options?.selected,
+  );
+  if (file && picture === "none")
+    fail("Choose “My own design” to send your own picture.");
   if (
     !file &&
-    rules.image === "required" &&
-    !(revision && answered && rules.fields.length)
+    picture === "required" &&
+    !(story?.artwork && answered && rules.fields.length)
   )
     fail("Choose an image up to 4 MB.");
   if (file) await store(file, user_id + "/" + client_id);
@@ -214,7 +221,7 @@ async function submit(req: Request, user_id: string) {
   const retry = await lookup();
   if (retry && alreadySaved(retry)) return { id: retry.id };
   if (saved.error?.code === "23514")
-    fail("Please select a Maharashtra district.");
+    fail("Please check your details and try again.");
   fail(
     "We couldn’t save this version. Refresh My Creations and try again.",
     409,

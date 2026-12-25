@@ -22,7 +22,7 @@ test("every product has words, pictures and form rules", () => {
     for (const part of ["name", "short", "from", "cta", "price", "chat"])
       expect(p[part], p.id + " " + part).toBeTruthy();
     expect(p.tile.image).toBeTruthy();
-    if (p.flow !== "photo")
+    if (p.rules.designs.length)
       for (const example of p.examples)
         expect(p.rules.designs).toContain(example.id);
   }
@@ -80,6 +80,24 @@ for (const [width, height] of [
       ).toBeLessThanOrEqual(width);
     }
   });
+for (const p of products.filter((p) => p.flow !== "design"))
+  test("make your own with a prompt: " + p.name, async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    const example = p.examples[1];
+    await page.goto("/#" + p.slug);
+    if (example) await page.getByLabel("Next example").click();
+    await page.getByText(p.make || p.cta, { exact: true }).click();
+    const dialog = page.locator("dialog");
+    await expect(dialog).toContainText("Your prompt is ready");
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toBe(p.prompt(example || p.freestyle));
+    expect(copied).toContain("/#" + p.slug);
+    await dialog.getByText("Upload my design").click();
+    await dialog.locator("input[type=file]").setInputFiles("public/world.webp");
+    await expect(dialog.locator(".preview")).toBeVisible();
+    if (p.own) await expect(dialog.getByLabel(p.own.title)).toBeChecked();
+    await expect(dialog.getByText("district")).toHaveCount(0);
+  });
 test("lamp needs no picture, custom idea keeps one optional", async ({
   page,
 }) => {
@@ -113,7 +131,7 @@ test("lamp needs no picture, custom idea keeps one optional", async ({
     });
   await page.goto("/#lamps");
   await page.getByLabel("Next example").click();
-  await page.locator(".invitation .primary").click();
+  await page.getByText("Order this design as it is").click();
   const dialog = page.locator("dialog");
   await expect(dialog.getByLabel("Blossom Branch")).toBeChecked();
   await expect(dialog.locator("input[type=file]")).toHaveCount(0);
@@ -122,7 +140,6 @@ test("lamp needs no picture, custom idea keeps one optional", async ({
   await expect(dialog).toContainText("Please fill in: Size");
   await dialog.getByLabel(/^Size/).selectOption("Standard");
   await dialog.getByLabel("Frame colour").selectOption("White");
-  await dialog.getByLabel("Delivery district").selectOption("Pune");
   request("r1", "SHOJI_LAMP", { selected: "blossom", size: "Standard" });
   await submit.click();
   await expect(dialog.locator(".answers")).toContainText("Blossom Branch");
@@ -134,7 +151,6 @@ test("lamp needs no picture, custom idea keeps one optional", async ({
   await page.getByText("Describe your idea").click();
   await expect(dialog.locator("input[type=file]")).toHaveCount(1);
   await dialog.getByLabel("What would you like").fill("A door name plate");
-  await dialog.getByLabel("Delivery district").selectOption("Pune");
   request(
     "r2",
     "CUSTOM",

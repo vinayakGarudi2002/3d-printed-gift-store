@@ -6,7 +6,10 @@
 //   photo   upload a photo
 //   choose  pick one of our designs, nothing to upload
 //   custom  describe an idea, picture optional
-import { rulesFor } from "../supabase/functions/_shared/catalogue.js";
+import {
+  OWN_DESIGN,
+  rulesFor,
+} from "../supabase/functions/_shared/catalogue.js";
 import { themes, freestyle, startingPrice, storyPrompt } from "./story.js";
 const cardPrompt = `You are my creative partner for designing a personalised Aayam Business Card.
 Transform my professional identity, personality or business into a distinctive, memorable and physically printable business card.
@@ -58,6 +61,58 @@ const ownDesign = [
   "Can I upload my own design?",
   "Yes. Upload your artwork directly and we’ll review its suitability for production. Choose a clear, front-facing black-and-white design you have permission to use. Keep lines bold and check all the spelling. We’ll flag details that may be too fine to print.",
 ];
+// The part of every prompt that keeps a picture printable.
+const promptEnd = (slug) => `
+
+When I approve the picture, remind me to save it and return to https://aayam-aia.pages.dev/#${slug} to upload it.
+
+Creative direction (inspiration only, adapt it freely to my idea):
+`;
+const lampPrompt =
+  `You are my creative partner for designing the picture on a personalised Aayam Shoji Lamp, a small table lamp with white panels that glow and raised black artwork.
+
+PHASE 1 — UNDERSTAND MY IDEA
+Unless I have already described it, ask me what I would love to see on my lamp. Let me answer in any language. Ask one question at a time and at most two more, only if you really need them. Names, dates and words are optional. Never invent them.
+
+PHASE 2 — DESIGN THE PANEL
+Create one original upright picture for a lamp panel. Let one strong subject fill the panel and leave open white space around it, because the white areas are where the light shines through. Do not copy existing artworks, characters or logos that I do not own.
+
+PHASE 3 — KEEP IT PRINTABLE
+Exactly two colours: pure black artwork on a pure white background. No grey, no gradients, no shading and no textures. The panel is about 9 cm wide and 13 cm tall, so use bold shapes and clear lines. Keep lines at least 0.8 mm thick and gaps at least 0.6 mm wide. Keep any lettering large and bold.
+
+PHASE 4 — FINAL PICTURE
+Generate a clean, flat, front-facing picture of the panel only, in upright 2:3 proportions. Do not draw the lamp, a frame, a room, hands or any measurements.` +
+  promptEnd("lamps");
+const lithophanePrompt =
+  `You are my creative partner for making a picture for a personalised Aayam Photo Lithophane, a thin white panel that shows a picture in shades of grey when light shines through it.
+
+PHASE 1 — UNDERSTAND MY IDEA
+Unless I have already described it, ask me which moment, place or person I would like to see. I may share a photo of my own as a starting point. Let me answer in any language. Ask one question at a time and at most two more, only if you really need them. Never invent names or dates.
+
+PHASE 2 — CREATE THE PICTURE
+Create one detailed picture with a clear main subject, soft natural light and real depth. If I share a photo of people, keep them exactly as they are.
+
+PHASE 3 — KEEP IT PRINTABLE
+Black and white only, in smooth shades of grey. Use a full range from white to dark grey with good contrast. Keep faces and the main subject large and bright. Avoid big areas of solid black, tiny details, noise and small text.
+
+PHASE 4 — FINAL PICTURE
+Generate the picture only, filling the whole image, in 3:2 proportions, upright or wide as I prefer. Do not draw a frame, a lamp, a room or any measurements.` +
+  promptEnd("lithophanes");
+const customPrompt =
+  `You are my creative partner for designing a personalised 3D printed piece made by Aayam.
+
+PHASE 1 — UNDERSTAND MY IDEA
+Unless I have already described it, ask me what I would like to have made, what it is for and roughly how big it should be. Let me answer in any language. Ask one question at a time and at most two more, only if you really need them. Never invent names, dates or logos.
+
+PHASE 2 — DESIGN IT
+Suggest one original design that is simple, strong and easy to recognise. Do not copy existing products, characters or logos that I do not own. Do not design weapons or parts of weapons.
+
+PHASE 3 — KEEP IT PRINTABLE
+Use black and white only. Each part should fit within about 17 cm on every side. Prefer solid shapes, a flat base and bold details. Avoid very thin parts, loose pieces and tiny text.
+
+PHASE 4 — FINAL PICTURE
+Generate one clear picture of the finished piece on a plain light background, without hands, people or a room. Then write two or three plain sentences that describe it, with its size, so I can paste them into my request.` +
+  promptEnd("custom");
 const lamps = [
   {
     id: "wave",
@@ -65,6 +120,8 @@ const lamps = [
     story: "A rolling sea that comes alive when the light goes on.",
     image: "lamp-wave",
     alt: "Black shoji lamp with white glowing panels showing a tall wave and blossom",
+    direction:
+      "Use the energy of the sea: one tall curling wave built from flowing parallel lines, with a round sun above it.",
   },
   {
     id: "blossom",
@@ -72,6 +129,8 @@ const lamps = [
     story: "Spring on your table, all year long.",
     image: "lamp-blossom",
     alt: "Black shoji lamp with white glowing panels showing a blossom branch and bamboo",
+    direction:
+      "Use a calm nature scene: one branch reaching across the panel, with simple open flowers and a few falling petals.",
   },
   {
     id: "mountain",
@@ -79,6 +138,8 @@ const lamps = [
     story: "Two peaks, a still lake and a calm evening.",
     image: "lamp-mountain",
     alt: "Black shoji lamp with white glowing panels showing mountains, a lake and bamboo",
+    direction:
+      "Use a quiet landscape: bold mountain peaks, a round moon, a row of trees and still water.",
   },
 ];
 const lithophanes = [
@@ -88,6 +149,8 @@ const lithophanes = [
     story: "Our bench, our tree, our evening.",
     image: "litho-bench",
     alt: "Backlit photo panel in a black frame showing two people on a bench under a tree",
+    direction:
+      "A tender moment between people who matter to me, in a place we both know, with soft evening light.",
   },
   {
     id: "place",
@@ -95,6 +158,8 @@ const lithophanes = [
     story: "The lake we promised to go back to.",
     image: "litho-lake",
     alt: "Wide backlit photo panel in a black frame showing a mountain lake",
+    direction:
+      "A wide view of a place I love, with layers of distance, open sky and calm light.",
   },
   {
     id: "city",
@@ -102,6 +167,8 @@ const lithophanes = [
     story: "The city, the moon and nowhere to be.",
     image: "litho-city",
     alt: "Backlit photo panel in a black frame showing a city skyline at night",
+    direction:
+      "A night I want to remember, with glowing windows or lamps, a bright moon and soft reflections.",
   },
 ];
 export const products = [
@@ -287,12 +354,23 @@ export const products = [
     short: "A soft night light with picture panels.",
     from: "Custom quote",
     examples: lamps,
-    cta: "Choose this lamp",
-    helper: "Pick a design, a size and a frame colour.",
+    freestyle: {
+      id: "freestyle",
+      direction: "There is no theme. Start from my own idea, whatever it is.",
+    },
+    prompt: (t) => lampPrompt + t.direction,
+    sheet: "Describe the picture you want on your lamp.",
+    own: {
+      id: OWN_DESIGN,
+      title: "My own design",
+    },
+    cta: "Create your own lamp",
+    helper: "Copy the prompt. Tell ChatGPT what you want on it.",
+    asIs: "Order this design as it is",
     price: "Custom quote · Based on size and quantity",
     free: "picture",
     intro:
-      "A temple, your pet, your home town. Tell us what you want on the panels and we’ll tell you if we can make it.",
+      "A temple, your pet, your home town. Start with your own idea and turn it into the picture on your lamp.",
     collection: lamps[1],
     detail: lamps[2],
     description:
@@ -302,14 +380,20 @@ export const products = [
       "Black or white frame, white panels, black artwork",
       "Made for a low-voltage USB LED light",
     ],
-    upload: "Choose your design and tell us how you would like it.",
+    upload: "Pick one of our designs, or upload your own.",
     ask: "Order your lamp",
-    ready: "Choose a design and we’ll send you a quote.",
+    ready: "Upload your own design or order one of ours.",
     chat: "a Shoji Lamp",
     discuss: "Ask about lamps on WhatsApp",
     steps: [
-      ["Choose your lamp", "Pick a design, a size and a frame colour."],
-      ["Get your quote", "We check your order and confirm the price with you."],
+      [
+        "Pick or create",
+        "Order one of our designs as it is, or copy a prompt and make your own in ChatGPT.",
+      ],
+      [
+        "Send your request",
+        "Upload your design if you made one. We check it and confirm the price with you.",
+      ],
       ["Light it up", "We print, assemble and deliver your lamp."],
     ],
     faq: [
@@ -319,7 +403,7 @@ export const products = [
       ],
       [
         "Can I have my own picture on the panels?",
-        "Yes, if it can be printed well. Send us your idea with a custom request and we’ll check it.",
+        "Yes. Copy our prompt, make your picture in ChatGPT and upload it. We check that it prints well before you pay.",
       ],
       [
         "Which colours can I choose?",
@@ -338,8 +422,15 @@ export const products = [
     short: "Your photo, hidden in white until light shines through.",
     from: "Custom quote",
     examples: lithophanes,
+    freestyle: {
+      id: "freestyle",
+      direction: "There is no theme. Start from my own idea, whatever it is.",
+    },
+    prompt: (t) => lithophanePrompt + t.direction,
+    sheet: "Describe the picture, or share a photo to start from.",
     cta: "Upload your photo",
     helper: "Send one clear photo. We do the rest.",
+    make: "No photo? Create one with ChatGPT",
     price: "Custom quote · Based on size and quantity",
     free: "shape",
     intro:
@@ -360,7 +451,10 @@ export const products = [
     chat: "a Photo Lithophane",
     discuss: "Ask about photos on WhatsApp",
     steps: [
-      ["Send your photo", "Upload one clear photo and choose a size."],
+      [
+        "Send your photo",
+        "Upload one clear photo, or copy our prompt and create a picture in ChatGPT.",
+      ],
       [
         "Get your quote",
         "We check the photo, suggest changes if needed and confirm the price.",
@@ -398,8 +492,15 @@ export const products = [
       "A gift that no shop sells",
     ],
     headline: "Have something else in mind?",
+    freestyle: {
+      id: "freestyle",
+      direction: "There is no theme. Start from my own idea, whatever it is.",
+    },
+    prompt: (t) => customPrompt + t.direction,
+    sheet: "Describe what you want us to make.",
     cta: "Describe your idea",
     helper: "A picture helps, but you don’t need one.",
+    make: "Design it with ChatGPT first",
     price: "Free to ask · We reply with a price or tell you why we can’t",
     upload:
       "Tell us what you have in mind. We check every request before you pay anything.",
