@@ -19,7 +19,7 @@
 | Background: temple and hand | 14 black + 2 white | 0 |
 | Background: water | 14 black + 1 white | 0 |
 | Baby, head 38 mm wide | 14 black + 4 white | 5 mm |
-| Name | Black | 3.5 mm |
+| Name | Black | 3.6 mm |
 | Ring, 170 mm | Black | 6 mm |
 
 White layers are 0.08 mm each. Background and baby need one filament change each.
@@ -31,7 +31,7 @@ White layers are 0.08 mm each. Background and baby need one filament change each
 | Smallest clean gap on the face | 0.3 or 0.4 mm | POC 2 | |
 | Head width | 38 mm | POC 1 and 2 | |
 | White layers for temple and water | 2 and 1 | POC 2 | |
-| Heights of baby, name and ring | 5, 3.5 and 6 mm | POC 1 and 3 | |
+| Heights of baby, name and ring | 5, 3.6 and 6 mm | POC 1 and 3 | |
 | Name spelling | "Nivi" as in the drawing | Customer | |
 
 The drawing has no grey on the skin, so the face stays plain white. Skin shading needs the original photo.

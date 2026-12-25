@@ -1,11 +1,24 @@
 # POC 2: face and shades
 
 **Question:** does a 38 mm face print clean, and do the greys look right?
-**Print:** two Nivi faces at real size, one with 0.3 mm gaps and one with 0.4 mm gaps, plus a 40 mm patch of temple and water. 5 black layers, one change, then 1 to 4 white layers.
-**Filament:** about 3 g (estimate), plus one purge.
-**File:** not made yet.
+**File:** [`Nivi-POC-2-Face-And-Shades.zip`](Nivi-POC-2-Face-And-Shades.zip). Steps are in its `READ-ME.txt`.
+**Filament:** about 3.6 g, plus one purge. Print POC 3 first, so black is already loaded.
 
-**Pass when**
+![Preview drawn from the print file](preview.png)
+
+## Print
+
+| Piece | What it tests | Layers |
+|---|---|---|
+| Head with one notch | 0.3 mm gaps. 1.2% of the face differs from the art (simulated) | 5 black + 4 white |
+| Head with two notches | 0.4 mm gaps. 2.2% of the face differs from the art (simulated) | 5 black + 4 white |
+| Background, temple | Light grey | 5 black + 2 white |
+| Background, water | Darker grey | 5 black + 1 white |
+
+9 layers, one pause before layer 6 (0.56 mm). The base is thinner than in the final piece, only to save filament.
+
+## Pass when
+
 - The eyelid, nose and mouth lines are open and unbroken on at least one face.
 - Both white eye dots are there.
 - Temple and water are two clearly different greys, and both are darker than the face.
@@ -20,3 +33,7 @@
 - Photo:
 
 **Decision (pass / repeat / use the backup):**
+
+## Not checked
+
+Checked by script, layer by layer. Not opened in Bambu Studio and not printed yet.

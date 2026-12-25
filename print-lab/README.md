@@ -7,7 +7,7 @@ What the real prints have taught us: [`LEARNED.md`](LEARNED.md).
 
 | Approach | Goal | Stage | Next step |
 |---|---|---|---|
-| [1. Nivi stacked portrait](approach-1-nivi-stacked/README.md) | Line art + printed shades + stacked pieces, 170 mm | POCs planned | POC 1, paper check |
+| [1. Nivi stacked portrait](approach-1-nivi-stacked/README.md) | Line art + printed shades + stacked pieces, 170 mm | POCs planned | POC 1 on paper, then print POC 3 and POC 2 |
 | [2. Three boys](approach-2-three-boys/README.md) | Same mix on a wide plaque | Waiting for approach 1 | Decide approach 1 first |
 
 Stages, in order: `Idea` > `POCs planned` > `POCs running` > `Final test` > `Done` or `Stopped`.

@@ -1,13 +1,28 @@
 # POC 3: stacking
 
 **Question:** do the heights, shadows and glue joints look premium?
-**Print:** a short piece of the ring (6 mm), the letter "N" (3.5 mm) and small spacers (3.5 mm). All black, no filament change.
-**Filament:** about 3 g (estimate).
-**File:** not made yet.
+**File:** [`Nivi-POC-3-Stacking.zip`](Nivi-POC-3-Stacking.zip). Steps are in its `READ-ME.txt`.
+**Filament:** about 3.1 g, all black, no filament change. Print this before POC 2.
 
-Then glue the better face from POC 2 on the spacers, over the temple patch, with the "N" and the ring piece. This makes a mini sample of the final product.
+![Computer preview of the glued mini sample](mini-sample.png)
 
-**Pass when**
+This is the goal: these parts glued to the pieces from POC 2.
+
+## Print
+
+| Part | Height | Use |
+|---|---|---|
+| Ring piece | 6 mm | Glue on the black curved edge of the background |
+| Letter N | 3.6 mm | Glue on the lower edge |
+| 3 square spacers | 4.2 mm | Head top at 5 mm, as in the final draft |
+| 3 round spacers | 3.0 mm | Head top at 3.8 mm, to compare |
+
+![Parts on the plate](parts.png)
+
+30 layers of 0.2 mm. Try both spacer heights without glue first. With the round spacers, keep the N clear of the head, because the N is taller than those spacers.
+
+## Pass when
+
 - The parts sit flat and straight, and no spacer or glue is visible from the front.
 - The shadow makes the face stand out from 1 metre.
 
@@ -15,8 +30,12 @@ Then glue the better face from POC 2 on the spacers, over the temple patch, with
 
 - Date:
 - Joints clean (yes / no):
-- Heights (good / too low / too high):
+- Better head height (5 / 3.8 / neither):
 - Any setting changed:
 - Photo:
 
 **Decision (pass / repeat / stop):**
+
+## Not checked
+
+Checked by script, layer by layer. Not opened in Bambu Studio and not printed yet.
