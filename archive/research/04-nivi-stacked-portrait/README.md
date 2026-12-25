@@ -1,6 +1,8 @@
-# Nivi: stacked portrait
+# Nivi: stacked portrait (archived)
 
-Art: `tests/IMG-20261224-WA0002.jpg`. Printer: Bambu Lab A1 mini, 0.4 mm nozzle, black and white PLA.
+Replaced by [the new approach](../../../print-lab/approach-1-nivi-stacked/README.md).
+
+Art: [`nivi-drawing.jpg`](../../../print-lab/approach-1-nivi-stacked/art/nivi-drawing.jpg). Printer: Bambu Lab A1 mini, 0.4 mm nozzle, black and white PLA.
 All pictures here are computer simulations. Nothing has been printed yet (24 Dec 2026).
 
 **Short answer:** stacking gives the premium look. White over black gives the accurate face. They are two separate things.

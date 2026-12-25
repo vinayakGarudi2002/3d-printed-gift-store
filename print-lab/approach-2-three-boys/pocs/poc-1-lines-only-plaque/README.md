@@ -1,4 +1,6 @@
-# Three boys approach 1: wide plaque, white over black
+# POC 1: lines-only wide plaque
+
+**Question:** do three 54 to 58 mm faces print clean on one plaque with line art only, no shades?
 
 Print this one file: [`Three-Boys-Plaque.zip`](Three-Boys-Plaque.zip). Steps are in its `READ-ME.txt`.
 
@@ -8,7 +10,7 @@ This is a computer preview drawn from the print file. Nothing has been printed y
 
 ## The approach
 
-Same method as [`Nivi approach 1`](../Nivi%20approach%201/README.md): a black plate, one pause, then 4 white layers. Black lines are gaps where no white is printed.
+Same method as the [big Nivi face](../../../approach-1-nivi-stacked/backup-big-face/README.md): a black plate, one pause, then 4 white layers. Black lines are gaps where no white is printed.
 
 Three faces share one plate, so each face gets less room. A wide plaque with the boys cut at the waist gives the biggest heads in one piece:
 
@@ -37,10 +39,22 @@ It fits the 180 mm plate with 3.5 mm free on the left and right, so do not move 
 
 ## Print order
 
-Print `Nivi approach 1` first. It uses about 11 g and tests the same line rules.
+Wait for approach 1. Its POC 2 tests finer lines with about 3 g.
 
-Write the result in `test steels/TEST-LOG.md`, test 9.
+Write the result at the end of this page.
 
 ## Not checked
 
 The file was checked by script, layer by layer. It has not been opened in Bambu Studio and has not been printed. Print time is not known.
+
+## Result
+
+- Date:
+- Eyelid, nose and mouth lines (clean / broken):
+- White dot in the eyes (all six / some missing):
+- Plaque flat after cooling (yes / bent):
+- Looks like the art from 1 metre (yes / no):
+- Any setting changed:
+- Photo:
+
+**Decision (pass / repeat / stop):**

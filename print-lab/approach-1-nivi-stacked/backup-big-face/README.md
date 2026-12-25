@@ -1,4 +1,6 @@
-# Nivi approach 1: one big face, white over black
+# Backup: one big Nivi face, white over black
+
+Use this if the 38 mm face in POC 2 is messy. It was called "Nivi approach 1" before 25 Dec 2026, so the zip still has that name.
 
 Print this one file: [`Nivi-Approach-1.zip`](Nivi-Approach-1.zip). Steps are in its `READ-ME.txt`.
 
@@ -16,7 +18,7 @@ Left: the art. Right: a computer simulation of the print. Nothing has been print
 
 ## Why this has the best chance
 
-It uses only things that already printed well in `test steels/TEST-LOG.md`:
+It uses only things that already printed well in the [old test log](../../../archive/test%20steels/TEST-LOG.md):
 
 | Choice in this file | What the earlier tests showed |
 |---|---|
@@ -37,7 +39,7 @@ Simulated difference from the art, measured on the same part of the face:
 
 - Lines and hair strands thinner than about 0.5 mm were widened. Very small specks were removed, so the hair has fewer strands.
 - The white dot in each eye was enlarged to 0.9 mm so it sticks.
-- Everything else is traced from `tests/IMG-20261224-WA0002.jpg`. The face was not redrawn.
+- Everything else is traced from [`art/nivi-drawing.jpg`](../art/nivi-drawing.jpg). The face was not redrawn.
 
 ## File facts
 
@@ -49,13 +51,25 @@ Simulated difference from the art, measured on the same part of the face:
 - Both white eye dots are there.
 - From 1 metre it looks like the art.
 
-Write the result in `test steels/TEST-LOG.md`, test 8.
+Write the result at the end of this page.
 
 ## If it works
 
-Use this face as the front piece of the stacked portrait in `../04-nivi-stacked-portrait`.
+Use this face as the front piece of the stacked portrait in [`final/FINAL-APPROACH.md`](../final/FINAL-APPROACH.md).
 At this size the full sitting baby would be about 183 mm tall. That does not fit a 170 mm ring, so the design becomes head and shoulders, with the temple behind and the name below.
 
 ## Not checked
 
 The file was checked by script, layer by layer. It has not been opened in Bambu Studio and has not been printed.
+
+## Result
+
+- Date:
+- Eyelid, nose and mouth lines (clean / broken):
+- White dot in the eyes (both / one / none):
+- Hair strands (clean / some missing):
+- Looks like the art from 1 metre (yes / no):
+- Any setting changed:
+- Photo:
+
+**Decision (pass / repeat / stop):**

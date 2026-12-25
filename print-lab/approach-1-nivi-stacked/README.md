@@ -1,7 +1,7 @@
 # Approach 1: Nivi stacked portrait
 
 **Goal:** an accurate, premium-looking Nivi piece, 170 mm wide, in black and white PLA with a 0.4 mm nozzle and no light.
-**Stage:** POCs planned. The target is in [`final/FINAL-APPROACH.md`](final/FINAL-APPROACH.md).
+**Stage:** POCs planned. The target is in [`final/FINAL-APPROACH.md`](final/FINAL-APPROACH.md). Source drawing: [`art/nivi-drawing.jpg`](art/nivi-drawing.jpg).
 
 ![Computer preview of the target](final/preview.jpg)
 
@@ -21,7 +21,7 @@ Print POC 3 before POC 2. POC 3 is all black and POC 2 starts black, so both nee
 | If | Then |
 |---|---|
 | All three pass | Build `final/v1` |
-| The face is messy at 38 mm | Use the backup: head and shoulders with a 73 mm face (`research/Nivi approach 1`) |
+| The face is messy at 38 mm | Use the backup: head and shoulders with a 73 mm face ([`backup-big-face`](backup-big-face/README.md)) |
 | Only the greys are wrong | Change the number of white layers and reprint the patch |
 | Only the depth is wrong | Change the spacer height and repeat POC 3 |
 
